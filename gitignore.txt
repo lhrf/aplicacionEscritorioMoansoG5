@@ -1,0 +1,16 @@
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+*.cache
+*.log
+*.tmp
+TestResults/
+packages/
+*.nupkg
+.idea/
+Thumbs.db
+Desktop.ini
