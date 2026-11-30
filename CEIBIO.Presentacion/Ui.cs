@@ -1,4 +1,6 @@
 using System.Drawing.Printing;
+using System.Globalization;
+using System.Text;
 using CEIBIO.Negocio;
 
 namespace CEIBIO.Presentacion
@@ -9,6 +11,12 @@ namespace CEIBIO.Presentacion
         {
             MessageBox.Show(r.Mensaje, r.Exito ? "CEIBIO" : "Atención", MessageBoxButtons.OK,
                 r.Exito ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+            return r.Exito;
+        }
+
+        public static bool Correcto(Respuesta r)
+        {
+            if (!r.Exito) MessageBox.Show(r.Mensaje, "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return r.Exito;
         }
 
@@ -35,6 +43,59 @@ namespace CEIBIO.Presentacion
                 Error(ex);
             }
         }
+
+        private static readonly Dictionary<Button, (Color Fondo, Color Texto, Color Borde)> colores = new();
+
+        public static void Preparar(Control raiz)
+        {
+            foreach (Control c in raiz.Controls)
+            {
+                if (c is Button b && b.FlatStyle == FlatStyle.Flat && !colores.ContainsKey(b))
+                {
+                    colores[b] = (b.BackColor, b.ForeColor, b.FlatAppearance.BorderColor);
+                    b.EnabledChanged += (s, e) => PintarBoton(b);
+                    b.Disposed += (s, e) => colores.Remove(b);
+                    PintarBoton(b);
+                }
+                if (c.HasChildren) Preparar(c);
+            }
+        }
+
+        private static void PintarBoton(Button b)
+        {
+            if (!colores.TryGetValue(b, out var original)) return;
+            if (b.Enabled)
+            {
+                b.BackColor = original.Fondo;
+                b.ForeColor = original.Texto;
+                b.FlatAppearance.BorderColor = original.Borde;
+            }
+            else
+            {
+                b.BackColor = Color.FromArgb(236, 238, 241);
+                b.ForeColor = Color.FromArgb(120, 128, 138);
+                b.FlatAppearance.BorderColor = Color.FromArgb(214, 218, 223);
+            }
+        }
+
+        public static bool Coincide(string? busqueda, params string?[] campos)
+        {
+            var terminos = Normalizar(busqueda).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (terminos.Length == 0) return true;
+            string texto = Normalizar(string.Join(" ", campos));
+            return terminos.All(t => texto.Contains(t));
+        }
+
+        private static string Normalizar(string? texto)
+        {
+            if (string.IsNullOrWhiteSpace(texto)) return string.Empty;
+            var sb = new StringBuilder();
+            foreach (char c in texto.Trim().ToLowerInvariant().Normalize(NormalizationForm.FormD))
+                if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark) sb.Append(c);
+            return sb.ToString();
+        }
+
+        public static void AlEscribir(TextBox caja, Action accion) => caja.TextChanged += (s, e) => Intentar(accion);
 
         public static string Soles(decimal valor) => "S/ " + valor.ToString("0.00");
 
@@ -130,7 +191,7 @@ namespace CEIBIO.Presentacion
             return false;
         }
 
-        public static void Seleccionar<T>(DataGridView grilla, Func<T, bool> condicion) where T : class
+        public static bool Seleccionar<T>(DataGridView grilla, Func<T, bool> condicion) where T : class
         {
             foreach (DataGridViewRow fila in grilla.Rows)
             {
@@ -139,9 +200,10 @@ namespace CEIBIO.Presentacion
                     grilla.ClearSelection();
                     fila.Selected = true;
                     grilla.CurrentCell = fila.Cells.Cast<DataGridViewCell>().FirstOrDefault(c => c.Visible) ?? fila.Cells[0];
-                    return;
+                    return true;
                 }
             }
+            return false;
         }
 
         public static void Columnas(DataGridView grilla, params string[] titulos)
@@ -153,14 +215,50 @@ namespace CEIBIO.Presentacion
 
         public static T? Seleccionado<T>(DataGridView grilla) where T : class => grilla.CurrentRow?.Tag as T;
 
-        public static void Combo<T>(ComboBox combo, IEnumerable<T> lista, string mostrar, string valor)
+        private static readonly HashSet<ComboBox> combosCargando = new();
+
+        public static void Combo<T>(ComboBox combo, IEnumerable<T> lista, string mostrar, string valor, int indice = -1)
         {
-            combo.DataSource = null;
-            combo.Items.Clear();
-            combo.DisplayMember = mostrar;
-            combo.ValueMember = valor;
-            combo.DataSource = lista.ToList();
-            combo.SelectedIndex = -1;
+            combosCargando.Add(combo);
+            try
+            {
+                combo.DataSource = null;
+                combo.Items.Clear();
+                combo.DisplayMember = mostrar;
+                combo.ValueMember = valor;
+                var datos = lista.ToList();
+                combo.DataSource = datos;
+                combo.SelectedIndex = indice >= 0 && indice < datos.Count ? indice : -1;
+            }
+            finally
+            {
+                combosCargando.Remove(combo);
+            }
+        }
+
+        public static void Opciones(ComboBox combo, IEnumerable<string> lista, int indice = -1)
+        {
+            combosCargando.Add(combo);
+            try
+            {
+                combo.DataSource = null;
+                combo.Items.Clear();
+                combo.Items.AddRange(lista.Cast<object>().ToArray());
+                combo.SelectedIndex = indice >= 0 && indice < combo.Items.Count ? indice : -1;
+            }
+            finally
+            {
+                combosCargando.Remove(combo);
+            }
+        }
+
+        public static void AlCambiar(ComboBox combo, Action accion)
+        {
+            combo.SelectedIndexChanged += (s, e) =>
+            {
+                if (combosCargando.Contains(combo)) return;
+                Intentar(accion);
+            };
         }
 
         public static T? ItemCombo<T>(ComboBox combo) where T : class => combo.SelectedItem as T;
@@ -194,7 +292,25 @@ namespace CEIBIO.Presentacion
                 control.Text = "";
         }
 
-        public static string? Pedir(string titulo, string etiqueta)
+        private static Button BotonDialogo(string texto, DialogResult resultado, Point ubicacion, int ancho, bool principal)
+        {
+            var b = new Button
+            {
+                Text = texto,
+                DialogResult = resultado,
+                Location = ubicacion,
+                Size = new Size(ancho, 34),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = principal ? Color.FromArgb(11, 61, 110) : Color.White,
+                ForeColor = principal ? Color.White : Color.FromArgb(11, 61, 110),
+                Cursor = Cursors.Hand
+            };
+            b.FlatAppearance.BorderColor = Color.FromArgb(11, 61, 110);
+            b.FlatAppearance.BorderSize = principal ? 0 : 1;
+            return b;
+        }
+
+        public static string? Pedir(string titulo, string etiqueta, int maximo = 200)
         {
             using var f = new Form
             {
@@ -206,10 +322,10 @@ namespace CEIBIO.Presentacion
                 ClientSize = new Size(420, 170),
                 Font = new Font("Segoe UI", 10F)
             };
-            var lbl = new Label { Text = etiqueta, AutoSize = true, Location = new Point(15, 15) };
-            var txt = new TextBox { Location = new Point(15, 42), Size = new Size(390, 60), Multiline = true };
-            var ok = new Button { Text = "Aceptar", DialogResult = DialogResult.OK, Location = new Point(205, 118), Size = new Size(95, 34) };
-            var cancel = new Button { Text = "Cancelar", DialogResult = DialogResult.Cancel, Location = new Point(310, 118), Size = new Size(95, 34) };
+            var lbl = new Label { Text = etiqueta, AutoSize = false, Location = new Point(15, 10), Size = new Size(390, 42) };
+            var txt = new TextBox { Location = new Point(15, 54), Size = new Size(390, 56), Multiline = true, MaxLength = maximo };
+            var ok = BotonDialogo("Aceptar", DialogResult.OK, new Point(205, 122), 95, true);
+            var cancel = BotonDialogo("Cancelar", DialogResult.Cancel, new Point(310, 122), 95, false);
             f.Controls.AddRange(new Control[] { lbl, txt, ok, cancel });
             f.AcceptButton = ok;
             f.CancelButton = cancel;
@@ -234,8 +350,8 @@ namespace CEIBIO.Presentacion
             var lst = new ListBox { Location = new Point(15, 15), Size = new Size(490, 280) };
             foreach (var item in items) lst.Items.Add(texto(item));
             lst.SelectedIndex = 0;
-            var ok = new Button { Text = "Seleccionar", DialogResult = DialogResult.OK, Location = new Point(300, 310), Size = new Size(100, 34) };
-            var cancel = new Button { Text = "Cancelar", DialogResult = DialogResult.Cancel, Location = new Point(405, 310), Size = new Size(100, 34) };
+            var ok = BotonDialogo("Seleccionar", DialogResult.OK, new Point(300, 310), 100, true);
+            var cancel = BotonDialogo("Cancelar", DialogResult.Cancel, new Point(405, 310), 100, false);
             lst.DoubleClick += (s, e) => { f.DialogResult = DialogResult.OK; };
             f.Controls.AddRange(new Control[] { lst, ok, cancel });
             f.AcceptButton = ok;

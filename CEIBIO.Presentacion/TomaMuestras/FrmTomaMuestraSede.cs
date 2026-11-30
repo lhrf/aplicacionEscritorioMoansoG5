@@ -5,91 +5,120 @@ namespace CEIBIO.Presentacion.TomaMuestras
 {
     public partial class FrmTomaMuestraSede : Form
     {
-        private readonly TomaMuestraNegocio negocio = new();
-        private Atencion? atencion;
+        private readonly MuestraNegocio negocio = new();
+        private List<Atencion> cola = new();
         private Muestra? muestra;
+        private List<TuboRequerido> tubos = new();
 
         public FrmTomaMuestraSede()
         {
             InitializeComponent();
-            Ui.SoloLectura(txtNumeroAtencion, txtPaciente, txtBox, textBox1);
-            btnIniciar.Click += BtnIniciar_Click;
-            btnImprimirEtiquetas.Click += (s, e) => ImprimirEtiquetas();
-            btnRechazo.Click += BtnRechazo_Click;
-            btnValidar.Click += BtnValidar_Click;
+            Ui.Preparar(this);
+            Ui.AlEscribir(txtBuscar, Filtrar);
+            Ui.AlSeleccionar(dgvCola, MostrarSeleccion);
+            btnIniciar.Click += (s, e) => Ui.Intentar(Iniciar);
+            btnEtiquetas.Click += (s, e) => Ui.Intentar(Etiquetas);
+            btnRechazar.Click += (s, e) => Ui.Intentar(Rechazar);
+            btnConfirmar.Click += (s, e) => Ui.Intentar(Confirmar);
+            btnActualizar.Click += (s, e) => Ui.Intentar(Cargar);
             btnCerrar.Click += (s, e) => Close();
-            Ui.AlDobleClic(dataGridView1, () => BtnRechazo_Click(btnRechazo, EventArgs.Empty));
-            txtNumeroAtencion.DoubleClick += (s, e) => Ui.Intentar(ElegirAtencion);
-            Load += (s, e) => Ui.Intentar(ElegirAtencion);
+            Load += (s, e) => Ui.Intentar(Cargar);
         }
 
-        private void ElegirAtencion()
+        private void Cargar()
         {
-            var lista = negocio.ListarEnToma();
-            if (lista.Count == 0)
+            cola = negocio.ColaSede();
+            Filtrar();
+        }
+        private void Filtrar()
+        {
+            int id = Ui.Seleccionado<Atencion>(dgvCola)?.IdAtencion ?? 0;
+            var lista = cola.Where(a => Ui.Coincide(txtBuscar.Text, a.Dni, a.NombrePaciente, a.TurnoTexto, a.NumeroAtencion)).ToList();
+            Ui.Llenar(dgvCola, lista, a => new object?[]
             {
-                Ui.Aviso("No hay pacientes asignados a un box para la toma de muestra.");
-                Mostrar(null);
+                a.TurnoTexto + (a.FechaTurno.HasValue && a.FechaTurno.Value.Date != DateTime.Today ? " (" + a.FechaTurno.Value.ToString("dd/MM") + ")" : ""),
+                a.NumeroAtencion, a.NombrePaciente, a.Dni, a.Examenes, a.HorasAyuno.HasValue ? a.HorasAyuno + " h" : ""
+            });
+            if (id > 0) Ui.Seleccionar<Atencion>(dgvCola, a => a.IdAtencion == id);
+            grpCola.Text = "Pacientes en espera (" + (lista.Count == cola.Count ? lista.Count.ToString() : lista.Count + " de " + cola.Count) + ")";
+            MostrarSeleccion();
+        }
+
+        private void MostrarSeleccion()
+        {
+            var sel = Ui.Seleccionado<Atencion>(dgvCola);
+            if (sel == null)
+            {
+                muestra = null;
+                tubos = new();
+                txtPaciente.Clear();
+            }
+            else
+            {
+                muestra = negocio.ObtenerActual(sel.IdAtencion);
+                tubos = negocio.ListarTubos(sel.IdAtencion);
+                txtPaciente.Text = sel.TurnoTexto + " - " + sel.NombrePaciente;
+            }
+            Ui.Llenar(dgvTubos, tubos, t => new object?[] { t.Tubo, t.ColorTapa, t.Examenes });
+            txtCodigo.Text = muestra?.Codigo ?? "Sin generar";
+            txtEstado.Text = muestra?.Estado ?? "";
+            dtpHora.Value = DateTime.Now;
+            bool generada = muestra != null && muestra.Estado == EstadoMuestra.Generada;
+            btnIniciar.Enabled = sel != null && muestra == null;
+            btnEtiquetas.Enabled = generada;
+            btnRechazar.Enabled = generada;
+            btnConfirmar.Enabled = generada;
+            dtpHora.Enabled = generada;
+        }
+
+        private void Iniciar()
+        {
+            var sel = Ui.Seleccionado<Atencion>(dgvCola);
+            if (sel == null)
+            {
+                Ui.Aviso("Seleccione al paciente.");
                 return;
             }
-            Mostrar(Ui.Elegir("Seleccionar paciente", lista, a => "Box " + a.NumeroBox + " - " + a.NumeroAtencion + " - " + a.NombrePaciente));
+            var r = negocio.Iniciar(sel.IdAtencion);
+            if (!Ui.Correcto(r)) return;
+            MostrarSeleccion();
+            Etiquetas();
         }
 
-        private void Mostrar(Atencion? a)
+        private void Etiquetas()
         {
-            atencion = a;
-            txtNumeroAtencion.Text = a?.NumeroAtencion ?? "";
-            txtPaciente.Text = a?.NombrePaciente ?? "";
-            txtBox.Text = a?.NumeroBox ?? "";
-            muestra = a == null ? null : negocio.ObtenerMuestra(a.IdAtencion);
-            textBox1.Text = muestra?.Codigo ?? "";
-            var tubos = a == null ? new List<TuboRequerido>() : negocio.ListarTubosRequeridos(a.IdAtencion);
-            Ui.Llenar(dataGridView1, tubos, t => new object?[] { t.NombreExamen, t.Tipo, t.ColorTapa, t.Estado });
-            dateTimePicker1.Value = DateTime.Now;
-            btnIniciar.Enabled = a != null && muestra == null;
-            btnImprimirEtiquetas.Enabled = muestra != null;
-            btnRechazo.Enabled = muestra != null;
-            btnValidar.Enabled = muestra != null;
-        }
-
-        private void BtnIniciar_Click(object? sender, EventArgs e)
-        {
-            if (atencion == null) return;
-            var r = negocio.IniciarToma(atencion.IdAtencion);
-            if (!Ui.Mostrar(r)) return;
-            Mostrar(atencion);
-            ImprimirEtiquetas();
-        }
-
-        private void ImprimirEtiquetas()
-        {
-            if (atencion == null) return;
-            var etiquetas = negocio.ListarEtiquetas(atencion.IdAtencion);
-            if (etiquetas.Count == 0) return;
-            Ui.Imprimir("Etiquetas " + etiquetas[0].Codigo,
-                string.Join(Environment.NewLine + new string('-', 40) + Environment.NewLine, etiquetas.Select(x => x.Texto)));
-        }
-
-        private void BtnRechazo_Click(object? sender, EventArgs e)
-        {
-            if (atencion == null || muestra == null) return;
-            var tubo = Ui.Seleccionado<TuboRequerido>(dataGridView1);
-            if (tubo == null) { Ui.Aviso("Seleccione el tubo o recipiente rechazado."); return; }
-            using var f = new FrmRechazoMuestra(muestra, tubo);
-            if (f.ShowDialog(this) == DialogResult.OK)
+            if (muestra == null)
             {
-                foreach (DataGridViewRow fila in dataGridView1.Rows)
-                    if (fila.Tag == tubo) fila.Cells[3].Value = "Rechazado - repetir";
-                ImprimirEtiquetas();
+                Ui.Aviso("Primero inicie la toma.");
+                return;
             }
+            Ui.Imprimir("Etiquetas " + muestra.Codigo, MuestraNegocio.TextoEtiquetas(muestra, tubos));
         }
 
-        private void BtnValidar_Click(object? sender, EventArgs e)
+        private void Rechazar()
         {
-            if (atencion == null) return;
-            if (dateTimePicker1.Value > DateTime.Now) { Ui.Aviso("La hora de extracción no puede ser posterior a la hora actual."); return; }
-            if (!Ui.Confirmar("¿Confirma que la recolección de las muestras de " + atencion.NombrePaciente + " está completa?")) return;
-            if (Ui.Mostrar(negocio.ValidarRecoleccion(atencion.IdAtencion, dateTimePicker1.Value))) Ui.Intentar(ElegirAtencion);
+            if (muestra == null)
+            {
+                Ui.Aviso("Primero inicie la toma.");
+                return;
+            }
+            using var f = new FrmRechazoMuestra(muestra.Codigo + " - " + muestra.NombrePaciente, Catalogo.MotivosRechazoToma, "Rechazo en la toma de muestra",
+                "La muestra conserva su código: vuelva a extraerla");
+            if (f.ShowDialog(this) != DialogResult.OK) return;
+            Ui.Correcto(negocio.RechazarEnToma(muestra, f.Motivo, f.Observacion));
+            MostrarSeleccion();
+        }
+
+        private void Confirmar()
+        {
+            if (muestra == null)
+            {
+                Ui.Aviso("Primero inicie la toma.");
+                return;
+            }
+            var hora = DateTime.Today.Add(dtpHora.Value.TimeOfDay);
+            if (!Ui.Confirmar("¿Confirma que extrajo todos los tubos de la muestra " + muestra.Codigo + "?")) return;
+            if (Ui.Correcto(negocio.ConfirmarToma(muestra, hora))) Cargar();
         }
     }
 }

@@ -6,7 +6,7 @@ namespace CEIBIO.Presentacion
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-            Application.Run(new CEIBIO.Presentacion.Seguridad.FrmLogin());
+            Application.Run(new Inicio.FrmPrincipal());
         }
     }
 }

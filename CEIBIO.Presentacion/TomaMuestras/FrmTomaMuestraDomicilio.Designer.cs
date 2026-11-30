@@ -1,16 +1,9 @@
-﻿namespace CEIBIO.Presentacion.TomaMuestras
+namespace CEIBIO.Presentacion.TomaMuestras
 {
     partial class FrmTomaMuestraDomicilio
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,496 +15,562 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            panel1 = new Panel();
-            label1 = new Label();
-            flowLayoutPanel1 = new FlowLayoutPanel();
-            btnCerrar = new Button();
-            btnRegistrarRetorno = new Button();
-            button3 = new Button();
-            button5 = new Button();
-            button6 = new Button();
-            groupBox1 = new GroupBox();
-            dataGridView1 = new DataGridView();
-            colNAtencion = new DataGridViewTextBoxColumn();
+            pnlEncabezado = new Panel();
+            lblTitulo = new Label();
+            flpBotones = new FlowLayoutPanel();
+            grpBuscar = new GroupBox();
+            lblBuscarEtiqueta = new Label();
+            txtBuscar = new TextBox();
+            grpVisitas = new GroupBox();
+            dgvVisitas = new DataGridView();
+            DataGridViewCellStyle estiloVisitas = new DataGridViewCellStyle();
+            DataGridViewCellStyle alternaVisitas = new DataGridViewCellStyle();
+            colAtencion = new DataGridViewTextBoxColumn();
             colPaciente = new DataGridViewTextBoxColumn();
             colDireccion = new DataGridViewTextBoxColumn();
+            colReferencia = new DataGridViewTextBoxColumn();
+            colTelefono = new DataGridViewTextBoxColumn();
+            colFecha = new DataGridViewTextBoxColumn();
             colExamenes = new DataGridViewTextBoxColumn();
-            groupBox2 = new GroupBox();
-            dataGridView2 = new DataGridView();
-            colExamen = new DataGridViewTextBoxColumn();
-            colTuboRecipiente = new DataGridViewTextBoxColumn();
-            colCantidad = new DataGridViewTextBoxColumn();
-            groupBox3 = new GroupBox();
-            textBox3 = new TextBox();
-            label6 = new Label();
-            textBox2 = new TextBox();
-            label5 = new Label();
-            dateTimePicker1 = new DateTimePicker();
-            label4 = new Label();
-            label3 = new Label();
-            textBox1 = new TextBox();
-            panel1.SuspendLayout();
-            flowLayoutPanel1.SuspendLayout();
-            groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
-            groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
-            groupBox3.SuspendLayout();
+            grpMuestra = new GroupBox();
+            lblCodigoEtiqueta = new Label();
+            txtCodigo = new TextBox();
+            lblEstadoEtiqueta = new Label();
+            txtEstado = new TextBox();
+            lblPacienteEtiqueta = new Label();
+            txtPaciente = new TextBox();
+            lblHoraEtiqueta = new Label();
+            dtpHora = new DateTimePicker();
+            grpTubos = new GroupBox();
+            dgvTubos = new DataGridView();
+            DataGridViewCellStyle estiloTubos = new DataGridViewCellStyle();
+            DataGridViewCellStyle alternaTubos = new DataGridViewCellStyle();
+            colTubo = new DataGridViewTextBoxColumn();
+            colTapa = new DataGridViewTextBoxColumn();
+            colTuboExamenes = new DataGridViewTextBoxColumn();
+            btnIniciar = new Button();
+            btnEtiquetas = new Button();
+            btnRechazar = new Button();
+            btnConfirmar = new Button();
+            btnNoRealizada = new Button();
+            btnActualizar = new Button();
+            btnCerrar = new Button();
+            pnlEncabezado.SuspendLayout();
+            flpBotones.SuspendLayout();
+            grpBuscar.SuspendLayout();
+            grpVisitas.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvVisitas).BeginInit();
+            grpMuestra.SuspendLayout();
+            grpTubos.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvTubos).BeginInit();
             SuspendLayout();
             // 
-            // panel1
+            // pnlEncabezado
             // 
-            panel1.BackColor = Color.MidnightBlue;
-            panel1.Controls.Add(label1);
-            panel1.Dock = DockStyle.Top;
-            panel1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            panel1.ForeColor = Color.FromArgb(11, 61, 110);
-            panel1.Location = new Point(0, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(986, 36);
-            panel1.TabIndex = 0;
+            pnlEncabezado.BackColor = Color.FromArgb(11, 61, 110);
+            pnlEncabezado.Controls.Add(lblTitulo);
+            pnlEncabezado.Dock = DockStyle.Top;
+            pnlEncabezado.Location = new Point(0, 0);
+            pnlEncabezado.Name = "pnlEncabezado";
+            pnlEncabezado.Size = new Size(1140, 50);
             // 
-            // label1
+            // lblTitulo
             // 
-            label1.AutoSize = true;
-            label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(3, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(349, 25);
-            label1.TabIndex = 1;
-            label1.Text = "Registrar toma de muestra a domicilio";
+            lblTitulo.AutoSize = true;
+            lblTitulo.BackColor = Color.Transparent;
+            lblTitulo.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
+            lblTitulo.ForeColor = Color.White;
+            lblTitulo.Location = new Point(20, 12);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Text = "Toma de muestras a domicilio";
             // 
-            // flowLayoutPanel1
+            // grpBuscar
             // 
-            flowLayoutPanel1.BackColor = Color.White;
-            flowLayoutPanel1.Controls.Add(btnCerrar);
-            flowLayoutPanel1.Controls.Add(btnRegistrarRetorno);
-            flowLayoutPanel1.Controls.Add(button3);
-            flowLayoutPanel1.Controls.Add(button5);
-            flowLayoutPanel1.Controls.Add(button6);
-            flowLayoutPanel1.Dock = DockStyle.Bottom;
-            flowLayoutPanel1.FlowDirection = FlowDirection.RightToLeft;
-            flowLayoutPanel1.Location = new Point(0, 569);
-            flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Padding = new Padding(10, 12, 10, 12);
-            flowLayoutPanel1.Size = new Size(986, 60);
-            flowLayoutPanel1.TabIndex = 2;
-            flowLayoutPanel1.WrapContents = false;
+            grpBuscar.Font = new Font("Segoe UI", 10F);
+            grpBuscar.ForeColor = Color.FromArgb(11, 61, 110);
+            grpBuscar.Location = new Point(20, 64);
+            grpBuscar.Name = "grpBuscar";
+            grpBuscar.Text = "Buscar en la lista";
+            grpBuscar.Padding = new Padding(10, 6, 10, 10);
+            grpBuscar.Size = new Size(1100, 78);
             // 
-            // btnCerrar
+            // lblBuscarEtiqueta
             // 
-            btnCerrar.BackColor = Color.FromArgb(229, 231, 235);
-            btnCerrar.Cursor = Cursors.Hand;
-            btnCerrar.FlatAppearance.BorderSize = 0;
-            btnCerrar.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
-            btnCerrar.FlatStyle = FlatStyle.Flat;
-            btnCerrar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnCerrar.ForeColor = Color.FromArgb(31, 35, 40);
-            btnCerrar.Location = new Point(833, 15);
-            btnCerrar.Name = "btnCerrar";
-            btnCerrar.Size = new Size(130, 36);
-            btnCerrar.TabIndex = 3;
-            btnCerrar.Text = "Cerrar";
-            btnCerrar.UseVisualStyleBackColor = false;
+            lblBuscarEtiqueta.AutoSize = true;
+            lblBuscarEtiqueta.ForeColor = Color.FromArgb(31, 35, 40);
+            lblBuscarEtiqueta.Location = new Point(15, 34);
+            lblBuscarEtiqueta.Name = "lblBuscarEtiqueta";
+            lblBuscarEtiqueta.Text = "DNI, paciente o dirección";
+            grpBuscar.Controls.Add(lblBuscarEtiqueta);
             // 
-            // btnRegistrarRetorno
+            // txtBuscar
             // 
-            btnRegistrarRetorno.BackColor = Color.FromArgb(229, 231, 235);
-            btnRegistrarRetorno.FlatStyle = FlatStyle.Flat;
-            btnRegistrarRetorno.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnRegistrarRetorno.ForeColor = Color.FromArgb(31, 35, 40);
-            btnRegistrarRetorno.Location = new Point(658, 15);
-            btnRegistrarRetorno.Name = "btnRegistrarRetorno";
-            btnRegistrarRetorno.Size = new Size(169, 36);
-            btnRegistrarRetorno.TabIndex = 4;
-            btnRegistrarRetorno.Text = "Registrar retorno";
-            btnRegistrarRetorno.UseVisualStyleBackColor = false;
+            txtBuscar.BorderStyle = BorderStyle.FixedSingle;
+            txtBuscar.Location = new Point(194, 30);
+            txtBuscar.Name = "txtBuscar";
+            txtBuscar.Size = new Size(340, 30);
+            txtBuscar.MaxLength = 60;
+            grpBuscar.Controls.Add(txtBuscar);
             // 
-            // button3
+            // grpVisitas
             // 
-            button3.BackColor = Color.FromArgb(180, 35, 24);
-            button3.Cursor = Cursors.Hand;
-            button3.FlatAppearance.BorderSize = 0;
-            button3.FlatAppearance.MouseOverBackColor = Color.FromArgb(143, 28, 19);
-            button3.FlatStyle = FlatStyle.Flat;
-            button3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            button3.ForeColor = Color.White;
-            button3.Location = new Point(467, 15);
-            button3.Name = "button3";
-            button3.Size = new Size(185, 36);
-            button3.TabIndex = 5;
-            button3.Text = "Visita no realizada";
-            button3.UseVisualStyleBackColor = false;
+            grpVisitas.Font = new Font("Segoe UI", 10F);
+            grpVisitas.ForeColor = Color.FromArgb(11, 61, 110);
+            grpVisitas.Location = new Point(20, 154);
+            grpVisitas.Name = "grpVisitas";
+            grpVisitas.Text = "Visitas programadas hasta hoy";
+            grpVisitas.Padding = new Padding(10, 6, 10, 10);
+            grpVisitas.Size = new Size(1100, 190);
+            grpVisitas.Controls.Add(dgvVisitas);
             // 
-            // button5
+            // colAtencion
             // 
-            button5.BackColor = Color.White;
-            button5.Cursor = Cursors.Hand;
-            button5.FlatAppearance.BorderColor = Color.FromArgb(11, 61, 110);
-            button5.FlatAppearance.MouseOverBackColor = Color.FromArgb(238, 244, 251);
-            button5.FlatStyle = FlatStyle.Flat;
-            button5.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            button5.ForeColor = Color.FromArgb(11, 61, 110);
-            button5.Location = new Point(284, 15);
-            button5.Name = "button5";
-            button5.Size = new Size(177, 36);
-            button5.TabIndex = 3;
-            button5.Text = "Imprimir etiquetas";
-            button5.UseVisualStyleBackColor = false;
-            // 
-            // button6
-            // 
-            button6.BackColor = Color.White;
-            button6.Cursor = Cursors.Hand;
-            button6.FlatAppearance.BorderColor = Color.FromArgb(11, 61, 110);
-            button6.FlatAppearance.MouseOverBackColor = Color.FromArgb(238, 244, 251);
-            button6.FlatStyle = FlatStyle.Flat;
-            button6.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            button6.ForeColor = Color.FromArgb(11, 61, 110);
-            button6.Location = new Point(153, 15);
-            button6.Name = "button6";
-            button6.Size = new Size(125, 36);
-            button6.TabIndex = 3;
-            button6.Text = "Preparar visita";
-            button6.UseVisualStyleBackColor = false;
-            // 
-            // groupBox1
-            // 
-            groupBox1.BackColor = Color.White;
-            groupBox1.Controls.Add(dataGridView1);
-            groupBox1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            groupBox1.ForeColor = Color.FromArgb(11, 61, 110);
-            groupBox1.Location = new Point(20, 70);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Padding = new Padding(10, 8, 10, 10);
-            groupBox1.Size = new Size(960, 188);
-            groupBox1.TabIndex = 3;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "Visitas del día";
-            // 
-            // dataGridView1
-            // 
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.AllowUserToResizeColumns = false;
-            dataGridView1.AllowUserToResizeRows = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(11, 61, 110);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle1.ForeColor = Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(11, 61, 110);
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridView1.ColumnHeadersHeight = 34;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { colNAtencion, colPaciente, colDireccion, colExamenes });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(207, 226, 243);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(11, 61, 110);
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(242, 246, 250);
-            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(31, 35, 40);
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.GridColor = Color.FromArgb(208, 215, 222);
-            dataGridView1.Location = new Point(10, 25);
-            dataGridView1.MultiSelect = false;
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowTemplate.Height = 28;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(940, 150);
-            dataGridView1.TabIndex = 4;
-            // 
-            // colNAtencion
-            // 
-            colNAtencion.HeaderText = "N.° atención";
-            colNAtencion.Name = "colNAtencion";
-            colNAtencion.ReadOnly = true;
+            colAtencion.HeaderText = "Atención";
+            colAtencion.Name = "colAtencion";
+            colAtencion.FillWeight = 55F;
+            colAtencion.MinimumWidth = 81;
+            colAtencion.ReadOnly = true;
+            colAtencion.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // colPaciente
             // 
             colPaciente.HeaderText = "Paciente";
             colPaciente.Name = "colPaciente";
+            colPaciente.FillWeight = 120F;
+            colPaciente.MinimumWidth = 80;
             colPaciente.ReadOnly = true;
+            colPaciente.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // colDireccion
             // 
             colDireccion.HeaderText = "Dirección";
             colDireccion.Name = "colDireccion";
+            colDireccion.FillWeight = 130F;
+            colDireccion.MinimumWidth = 85;
             colDireccion.ReadOnly = true;
+            colDireccion.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colReferencia
+            // 
+            colReferencia.HeaderText = "Referencia";
+            colReferencia.Name = "colReferencia";
+            colReferencia.FillWeight = 90F;
+            colReferencia.MinimumWidth = 93;
+            colReferencia.ReadOnly = true;
+            colReferencia.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colTelefono
+            // 
+            colTelefono.HeaderText = "Teléfono";
+            colTelefono.Name = "colTelefono";
+            colTelefono.FillWeight = 55F;
+            colTelefono.MinimumWidth = 80;
+            colTelefono.ReadOnly = true;
+            colTelefono.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colFecha
+            // 
+            colFecha.HeaderText = "Fecha";
+            colFecha.Name = "colFecha";
+            colFecha.FillWeight = 55F;
+            colFecha.MinimumWidth = 62;
+            colFecha.ReadOnly = true;
+            colFecha.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // colExamenes
             // 
             colExamenes.HeaderText = "Exámenes";
             colExamenes.Name = "colExamenes";
+            colExamenes.FillWeight = 150F;
+            colExamenes.MinimumWidth = 91;
             colExamenes.ReadOnly = true;
+            colExamenes.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
-            // groupBox2
+            // dgvVisitas
             // 
-            groupBox2.BackColor = Color.White;
-            groupBox2.Controls.Add(dataGridView2);
-            groupBox2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            groupBox2.ForeColor = Color.FromArgb(11, 61, 110);
-            groupBox2.Location = new Point(20, 268);
-            groupBox2.Name = "groupBox2";
-            groupBox2.Padding = new Padding(10, 8, 10, 10);
-            groupBox2.Size = new Size(960, 148);
-            groupBox2.TabIndex = 4;
-            groupBox2.TabStop = false;
-            groupBox2.Text = "Tubos y recipientes a llevar";
+            estiloVisitas.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            estiloVisitas.BackColor = Color.FromArgb(11, 61, 110);
+            estiloVisitas.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            estiloVisitas.ForeColor = Color.White;
+            estiloVisitas.SelectionBackColor = Color.FromArgb(11, 61, 110);
+            estiloVisitas.SelectionForeColor = Color.White;
+            estiloVisitas.WrapMode = DataGridViewTriState.False;
+            estiloVisitas.Padding = new Padding(4, 0, 4, 0);
+            alternaVisitas.BackColor = Color.FromArgb(246, 249, 252);
+            dgvVisitas.AllowUserToAddRows = false;
+            dgvVisitas.AllowUserToDeleteRows = false;
+            dgvVisitas.AllowUserToResizeRows = false;
+            dgvVisitas.AlternatingRowsDefaultCellStyle = alternaVisitas;
+            dgvVisitas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvVisitas.BackgroundColor = Color.White;
+            dgvVisitas.BorderStyle = BorderStyle.None;
+            dgvVisitas.ColumnHeadersDefaultCellStyle = estiloVisitas;
+            dgvVisitas.ColumnHeadersHeight = 34;
+            dgvVisitas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvVisitas.Columns.AddRange(new DataGridViewColumn[] { colAtencion, colPaciente, colDireccion, colReferencia, colTelefono, colFecha, colExamenes });
+            dgvVisitas.Dock = DockStyle.Fill;
+            dgvVisitas.EnableHeadersVisualStyles = false;
+            dgvVisitas.Font = new Font("Segoe UI", 9.5F);
+            dgvVisitas.ForeColor = Color.FromArgb(31, 35, 40);
+            dgvVisitas.MultiSelect = false;
+            dgvVisitas.Name = "dgvVisitas";
+            dgvVisitas.ReadOnly = true;
+            dgvVisitas.RowHeadersVisible = false;
+            dgvVisitas.RowTemplate.Height = 30;
+            dgvVisitas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvVisitas.GridColor = Color.FromArgb(229, 231, 235);
             // 
-            // dataGridView2
+            // grpMuestra
             // 
-            dataGridView2.AllowUserToAddRows = false;
-            dataGridView2.AllowUserToDeleteRows = false;
-            dataGridView2.AllowUserToResizeRows = false;
-            dataGridView2.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView2.BackgroundColor = Color.White;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.FromArgb(11, 61, 110);
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle3.ForeColor = Color.White;
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(11, 61, 110);
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            dataGridView2.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            dataGridView2.ColumnHeadersHeight = 34;
-            dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridView2.Columns.AddRange(new DataGridViewColumn[] { colExamen, colTuboRecipiente, colCantidad });
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(242, 246, 250);
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle4.ForeColor = Color.FromArgb(11, 61, 110);
-            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(31, 35, 40);
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            dataGridView2.DefaultCellStyle = dataGridViewCellStyle4;
-            dataGridView2.Dock = DockStyle.Fill;
-            dataGridView2.EnableHeadersVisualStyles = false;
-            dataGridView2.GridColor = Color.FromArgb(208, 215, 222);
-            dataGridView2.Location = new Point(10, 26);
-            dataGridView2.MultiSelect = false;
-            dataGridView2.Name = "dataGridView2";
-            dataGridView2.ReadOnly = true;
-            dataGridView2.RowHeadersVisible = false;
-            dataGridView2.RowTemplate.Height = 28;
-            dataGridView2.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView2.Size = new Size(940, 112);
-            dataGridView2.TabIndex = 0;
+            grpMuestra.Font = new Font("Segoe UI", 10F);
+            grpMuestra.ForeColor = Color.FromArgb(11, 61, 110);
+            grpMuestra.Location = new Point(20, 356);
+            grpMuestra.Name = "grpMuestra";
+            grpMuestra.Text = "Muestra";
+            grpMuestra.Padding = new Padding(10, 6, 10, 10);
+            grpMuestra.Size = new Size(1100, 118);
             // 
-            // colExamen
+            // lblCodigoEtiqueta
             // 
-            colExamen.HeaderText = "Examen";
-            colExamen.Name = "colExamen";
-            colExamen.ReadOnly = true;
+            lblCodigoEtiqueta.AutoSize = true;
+            lblCodigoEtiqueta.ForeColor = Color.FromArgb(31, 35, 40);
+            lblCodigoEtiqueta.Location = new Point(15, 34);
+            lblCodigoEtiqueta.Name = "lblCodigoEtiqueta";
+            lblCodigoEtiqueta.Text = "Código";
+            grpMuestra.Controls.Add(lblCodigoEtiqueta);
             // 
-            // colTuboRecipiente
+            // txtCodigo
             // 
-            colTuboRecipiente.HeaderText = "Tubo / recipiente";
-            colTuboRecipiente.Name = "colTuboRecipiente";
-            colTuboRecipiente.ReadOnly = true;
+            txtCodigo.BorderStyle = BorderStyle.FixedSingle;
+            txtCodigo.Location = new Point(87, 30);
+            txtCodigo.Name = "txtCodigo";
+            txtCodigo.Size = new Size(180, 30);
+            txtCodigo.ReadOnly = true;
+            txtCodigo.BackColor = Color.FromArgb(243, 244, 246);
+            txtCodigo.TabStop = false;
+            grpMuestra.Controls.Add(txtCodigo);
             // 
-            // colCantidad
+            // lblEstadoEtiqueta
             // 
-            colCantidad.HeaderText = "Cantidad";
-            colCantidad.Name = "colCantidad";
-            colCantidad.ReadOnly = true;
+            lblEstadoEtiqueta.AutoSize = true;
+            lblEstadoEtiqueta.ForeColor = Color.FromArgb(31, 35, 40);
+            lblEstadoEtiqueta.Location = new Point(550, 34);
+            lblEstadoEtiqueta.Name = "lblEstadoEtiqueta";
+            lblEstadoEtiqueta.Text = "Estado";
+            grpMuestra.Controls.Add(lblEstadoEtiqueta);
             // 
-            // groupBox3
+            // txtEstado
             // 
-            groupBox3.BackColor = Color.White;
-            groupBox3.Controls.Add(textBox3);
-            groupBox3.Controls.Add(label6);
-            groupBox3.Controls.Add(textBox2);
-            groupBox3.Controls.Add(label5);
-            groupBox3.Controls.Add(dateTimePicker1);
-            groupBox3.Controls.Add(label4);
-            groupBox3.Controls.Add(label3);
-            groupBox3.Controls.Add(textBox1);
-            groupBox3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            groupBox3.ForeColor = Color.FromArgb(11, 61, 110);
-            groupBox3.Location = new Point(20, 422);
-            groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(960, 141);
-            groupBox3.TabIndex = 5;
-            groupBox3.TabStop = false;
-            groupBox3.Text = "Registro al retornar a la sede";
+            txtEstado.BorderStyle = BorderStyle.FixedSingle;
+            txtEstado.Location = new Point(689, 30);
+            txtEstado.Name = "txtEstado";
+            txtEstado.Size = new Size(180, 30);
+            txtEstado.ReadOnly = true;
+            txtEstado.BackColor = Color.FromArgb(243, 244, 246);
+            txtEstado.TabStop = false;
+            grpMuestra.Controls.Add(txtEstado);
             // 
-            // textBox3
+            // lblPacienteEtiqueta
             // 
-            textBox3.BackColor = Color.White;
-            textBox3.BorderStyle = BorderStyle.FixedSingle;
-            textBox3.Font = new Font("Segoe UI", 10F);
-            textBox3.ForeColor = Color.FromArgb(31, 35, 40);
-            textBox3.Location = new Point(692, 91);
-            textBox3.Multiline = true;
-            textBox3.Name = "textBox3";
-            textBox3.ScrollBars = ScrollBars.Vertical;
-            textBox3.Size = new Size(258, 50);
-            textBox3.TabIndex = 7;
+            lblPacienteEtiqueta.AutoSize = true;
+            lblPacienteEtiqueta.ForeColor = Color.FromArgb(31, 35, 40);
+            lblPacienteEtiqueta.Location = new Point(15, 74);
+            lblPacienteEtiqueta.Name = "lblPacienteEtiqueta";
+            lblPacienteEtiqueta.Text = "Paciente";
+            grpMuestra.Controls.Add(lblPacienteEtiqueta);
             // 
-            // label6
+            // txtPaciente
             // 
-            label6.AutoSize = true;
-            label6.BackColor = Color.Transparent;
-            label6.Font = new Font("Segoe UI", 10F);
-            label6.ForeColor = Color.FromArgb(31, 35, 40);
-            label6.Location = new Point(517, 106);
-            label6.Name = "label6";
-            label6.Size = new Size(126, 19);
-            label6.TabIndex = 6;
-            label6.Text = "Rechazos ocurridos";
+            txtPaciente.BorderStyle = BorderStyle.FixedSingle;
+            txtPaciente.Location = new Point(87, 70);
+            txtPaciente.Name = "txtPaciente";
+            txtPaciente.Size = new Size(453, 30);
+            txtPaciente.ReadOnly = true;
+            txtPaciente.BackColor = Color.FromArgb(243, 244, 246);
+            txtPaciente.TabStop = false;
+            grpMuestra.Controls.Add(txtPaciente);
             // 
-            // textBox2
+            // lblHoraEtiqueta
             // 
-            textBox2.BackColor = Color.White;
-            textBox2.BorderStyle = BorderStyle.FixedSingle;
-            textBox2.Font = new Font("Segoe UI", 10F);
-            textBox2.ForeColor = Color.FromArgb(31, 35, 40);
-            textBox2.Location = new Point(696, 24);
-            textBox2.Multiline = true;
-            textBox2.Name = "textBox2";
-            textBox2.ScrollBars = ScrollBars.Vertical;
-            textBox2.Size = new Size(258, 57);
-            textBox2.TabIndex = 5;
+            lblHoraEtiqueta.AutoSize = true;
+            lblHoraEtiqueta.ForeColor = Color.FromArgb(31, 35, 40);
+            lblHoraEtiqueta.Location = new Point(550, 74);
+            lblHoraEtiqueta.Name = "lblHoraEtiqueta";
+            lblHoraEtiqueta.Text = "Hora de extracción";
+            grpMuestra.Controls.Add(lblHoraEtiqueta);
             // 
-            // label5
+            // dtpHora
             // 
-            label5.AutoSize = true;
-            label5.BackColor = Color.Transparent;
-            label5.Font = new Font("Segoe UI", 10F);
-            label5.ForeColor = Color.FromArgb(31, 35, 40);
-            label5.Location = new Point(517, 48);
-            label5.Name = "label5";
-            label5.Size = new Size(151, 19);
-            label5.TabIndex = 4;
-            label5.Text = "Condiciones declaradas";
+            dtpHora.Location = new Point(689, 70);
+            dtpHora.Name = "dtpHora";
+            dtpHora.Size = new Size(150, 30);
+            dtpHora.Format = DateTimePickerFormat.Custom;
+            dtpHora.CustomFormat = "HH:mm";
+            dtpHora.ShowUpDown = true;
+            grpMuestra.Controls.Add(dtpHora);
             // 
-            // dateTimePicker1
+            // grpTubos
             // 
-            dateTimePicker1.CalendarTrailingForeColor = Color.FromArgb(31, 35, 40);
-            dateTimePicker1.Font = new Font("Segoe UI", 10F);
-            dateTimePicker1.Format = DateTimePickerFormat.Time;
-            dateTimePicker1.Location = new Point(191, 70);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.ShowUpDown = true;
-            dateTimePicker1.Size = new Size(200, 25);
-            dateTimePicker1.TabIndex = 3;
+            grpTubos.Font = new Font("Segoe UI", 10F);
+            grpTubos.ForeColor = Color.FromArgb(11, 61, 110);
+            grpTubos.Location = new Point(20, 486);
+            grpTubos.Name = "grpTubos";
+            grpTubos.Text = "Tubos a extraer";
+            grpTubos.Padding = new Padding(10, 6, 10, 10);
+            grpTubos.Size = new Size(1100, 150);
+            grpTubos.Controls.Add(dgvTubos);
             // 
-            // label4
+            // colTubo
             // 
-            label4.AutoSize = true;
-            label4.BackColor = Color.Transparent;
-            label4.Font = new Font("Segoe UI", 10F);
-            label4.ForeColor = Color.FromArgb(31, 35, 40);
-            label4.Location = new Point(15, 73);
-            label4.Name = "label4";
-            label4.Size = new Size(133, 19);
-            label4.TabIndex = 2;
-            label4.Text = "Hora de extracción *";
+            colTubo.HeaderText = "Tubo o recipiente";
+            colTubo.Name = "colTubo";
+            colTubo.FillWeight = 90F;
+            colTubo.MinimumWidth = 137;
+            colTubo.ReadOnly = true;
+            colTubo.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
-            // label3
+            // colTapa
             // 
-            label3.AutoSize = true;
-            label3.BackColor = Color.Transparent;
-            label3.Font = new Font("Segoe UI", 10F);
-            label3.ForeColor = Color.FromArgb(31, 35, 40);
-            label3.Location = new Point(15, 35);
-            label3.Name = "label3";
-            label3.Size = new Size(121, 19);
-            label3.TabIndex = 1;
-            label3.Text = "Código correlativo";
+            colTapa.HeaderText = "Tapa";
+            colTapa.Name = "colTapa";
+            colTapa.FillWeight = 50F;
+            colTapa.MinimumWidth = 55;
+            colTapa.ReadOnly = true;
+            colTapa.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
-            // textBox1
+            // colTuboExamenes
             // 
-            textBox1.BackColor = Color.FromArgb(233, 238, 243);
-            textBox1.BorderStyle = BorderStyle.FixedSingle;
-            textBox1.Font = new Font("Segoe UI", 10F);
-            textBox1.Location = new Point(191, 32);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(150, 25);
-            textBox1.TabIndex = 0;
-            textBox1.TabStop = false;
+            colTuboExamenes.HeaderText = "Exámenes";
+            colTuboExamenes.Name = "colTuboExamenes";
+            colTuboExamenes.FillWeight = 200F;
+            colTuboExamenes.MinimumWidth = 91;
+            colTuboExamenes.ReadOnly = true;
+            colTuboExamenes.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // dgvTubos
+            // 
+            estiloTubos.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            estiloTubos.BackColor = Color.FromArgb(11, 61, 110);
+            estiloTubos.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            estiloTubos.ForeColor = Color.White;
+            estiloTubos.SelectionBackColor = Color.FromArgb(11, 61, 110);
+            estiloTubos.SelectionForeColor = Color.White;
+            estiloTubos.WrapMode = DataGridViewTriState.False;
+            estiloTubos.Padding = new Padding(4, 0, 4, 0);
+            alternaTubos.BackColor = Color.FromArgb(246, 249, 252);
+            dgvTubos.AllowUserToAddRows = false;
+            dgvTubos.AllowUserToDeleteRows = false;
+            dgvTubos.AllowUserToResizeRows = false;
+            dgvTubos.AlternatingRowsDefaultCellStyle = alternaTubos;
+            dgvTubos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvTubos.BackgroundColor = Color.White;
+            dgvTubos.BorderStyle = BorderStyle.None;
+            dgvTubos.ColumnHeadersDefaultCellStyle = estiloTubos;
+            dgvTubos.ColumnHeadersHeight = 34;
+            dgvTubos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvTubos.Columns.AddRange(new DataGridViewColumn[] { colTubo, colTapa, colTuboExamenes });
+            dgvTubos.Dock = DockStyle.Fill;
+            dgvTubos.EnableHeadersVisualStyles = false;
+            dgvTubos.Font = new Font("Segoe UI", 9.5F);
+            dgvTubos.ForeColor = Color.FromArgb(31, 35, 40);
+            dgvTubos.MultiSelect = false;
+            dgvTubos.Name = "dgvTubos";
+            dgvTubos.ReadOnly = true;
+            dgvTubos.RowHeadersVisible = false;
+            dgvTubos.RowTemplate.Height = 30;
+            dgvTubos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvTubos.GridColor = Color.FromArgb(229, 231, 235);
+            // 
+            // btnIniciar
+            // 
+            btnIniciar.Cursor = Cursors.Hand;
+            btnIniciar.FlatStyle = FlatStyle.Flat;
+            btnIniciar.Name = "btnIniciar";
+            btnIniciar.Size = new Size(130, 36);
+            btnIniciar.Text = "Iniciar toma";
+            btnIniciar.UseVisualStyleBackColor = false;
+            btnIniciar.Margin = new Padding(6, 0, 0, 0);
+            btnIniciar.BackColor = Color.FromArgb(11, 61, 110);
+            btnIniciar.ForeColor = Color.White;
+            btnIniciar.FlatAppearance.BorderSize = 0;
+            btnIniciar.FlatAppearance.MouseOverBackColor = Color.FromArgb(20, 90, 158);
+            // 
+            // btnEtiquetas
+            // 
+            btnEtiquetas.Cursor = Cursors.Hand;
+            btnEtiquetas.FlatStyle = FlatStyle.Flat;
+            btnEtiquetas.Name = "btnEtiquetas";
+            btnEtiquetas.Size = new Size(160, 36);
+            btnEtiquetas.Text = "Imprimir etiquetas";
+            btnEtiquetas.UseVisualStyleBackColor = false;
+            btnEtiquetas.Margin = new Padding(6, 0, 0, 0);
+            btnEtiquetas.BackColor = Color.White;
+            btnEtiquetas.ForeColor = Color.FromArgb(11, 61, 110);
+            btnEtiquetas.FlatAppearance.BorderColor = Color.FromArgb(11, 61, 110);
+            btnEtiquetas.FlatAppearance.MouseOverBackColor = Color.FromArgb(238, 244, 251);
+            // 
+            // btnRechazar
+            // 
+            btnRechazar.Cursor = Cursors.Hand;
+            btnRechazar.FlatStyle = FlatStyle.Flat;
+            btnRechazar.Name = "btnRechazar";
+            btnRechazar.Size = new Size(160, 36);
+            btnRechazar.Text = "Registrar rechazo";
+            btnRechazar.UseVisualStyleBackColor = false;
+            btnRechazar.Margin = new Padding(6, 0, 0, 0);
+            btnRechazar.BackColor = Color.FromArgb(180, 35, 24);
+            btnRechazar.ForeColor = Color.White;
+            btnRechazar.FlatAppearance.BorderSize = 0;
+            btnRechazar.FlatAppearance.MouseOverBackColor = Color.FromArgb(143, 28, 19);
+            // 
+            // btnConfirmar
+            // 
+            btnConfirmar.Cursor = Cursors.Hand;
+            btnConfirmar.FlatStyle = FlatStyle.Flat;
+            btnConfirmar.Name = "btnConfirmar";
+            btnConfirmar.Size = new Size(150, 36);
+            btnConfirmar.Text = "Confirmar toma";
+            btnConfirmar.UseVisualStyleBackColor = false;
+            btnConfirmar.Margin = new Padding(6, 0, 0, 0);
+            btnConfirmar.BackColor = Color.FromArgb(11, 61, 110);
+            btnConfirmar.ForeColor = Color.White;
+            btnConfirmar.FlatAppearance.BorderSize = 0;
+            btnConfirmar.FlatAppearance.MouseOverBackColor = Color.FromArgb(20, 90, 158);
+            // 
+            // btnNoRealizada
+            // 
+            btnNoRealizada.Cursor = Cursors.Hand;
+            btnNoRealizada.FlatStyle = FlatStyle.Flat;
+            btnNoRealizada.Name = "btnNoRealizada";
+            btnNoRealizada.Size = new Size(170, 36);
+            btnNoRealizada.Text = "Visita no realizada";
+            btnNoRealizada.UseVisualStyleBackColor = false;
+            btnNoRealizada.Margin = new Padding(6, 0, 0, 0);
+            btnNoRealizada.BackColor = Color.FromArgb(180, 35, 24);
+            btnNoRealizada.ForeColor = Color.White;
+            btnNoRealizada.FlatAppearance.BorderSize = 0;
+            btnNoRealizada.FlatAppearance.MouseOverBackColor = Color.FromArgb(143, 28, 19);
+            // 
+            // btnActualizar
+            // 
+            btnActualizar.Cursor = Cursors.Hand;
+            btnActualizar.FlatStyle = FlatStyle.Flat;
+            btnActualizar.Name = "btnActualizar";
+            btnActualizar.Size = new Size(110, 36);
+            btnActualizar.Text = "Actualizar";
+            btnActualizar.UseVisualStyleBackColor = false;
+            btnActualizar.Margin = new Padding(6, 0, 0, 0);
+            btnActualizar.BackColor = Color.White;
+            btnActualizar.ForeColor = Color.FromArgb(11, 61, 110);
+            btnActualizar.FlatAppearance.BorderColor = Color.FromArgb(11, 61, 110);
+            btnActualizar.FlatAppearance.MouseOverBackColor = Color.FromArgb(238, 244, 251);
+            // 
+            // btnCerrar
+            // 
+            btnCerrar.Cursor = Cursors.Hand;
+            btnCerrar.FlatStyle = FlatStyle.Flat;
+            btnCerrar.Name = "btnCerrar";
+            btnCerrar.Size = new Size(110, 36);
+            btnCerrar.Text = "Cerrar";
+            btnCerrar.UseVisualStyleBackColor = false;
+            btnCerrar.Margin = new Padding(6, 0, 0, 0);
+            btnCerrar.BackColor = Color.FromArgb(229, 231, 235);
+            btnCerrar.ForeColor = Color.FromArgb(31, 35, 40);
+            btnCerrar.FlatAppearance.BorderSize = 0;
+            btnCerrar.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
+            // 
+            // flpBotones
+            // 
+            flpBotones.BackColor = Color.White;
+            flpBotones.Controls.Add(btnCerrar);
+            flpBotones.Controls.Add(btnActualizar);
+            flpBotones.Controls.Add(btnNoRealizada);
+            flpBotones.Controls.Add(btnConfirmar);
+            flpBotones.Controls.Add(btnRechazar);
+            flpBotones.Controls.Add(btnEtiquetas);
+            flpBotones.Controls.Add(btnIniciar);
+            flpBotones.Dock = DockStyle.Bottom;
+            flpBotones.FlowDirection = FlowDirection.RightToLeft;
+            flpBotones.Name = "flpBotones";
+            flpBotones.Padding = new Padding(10, 12, 14, 12);
+            flpBotones.Size = new Size(1140, 62);
+            flpBotones.WrapContents = false;
             // 
             // FrmTomaMuestraDomicilio
             // 
-            AcceptButton = btnRegistrarRetorno;
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(244, 246, 249);
-            CancelButton = btnRegistrarRetorno;
-            ClientSize = new Size(986, 629);
-            Controls.Add(groupBox3);
-            Controls.Add(groupBox2);
-            Controls.Add(groupBox1);
-            Controls.Add(flowLayoutPanel1);
-            Controls.Add(panel1);
+            BackColor = Color.FromArgb(249, 250, 251);
+            ClientSize = new Size(1140, 712);
+            Controls.Add(grpTubos);
+            Controls.Add(grpMuestra);
+            Controls.Add(grpVisitas);
+            Controls.Add(grpBuscar);
+            Controls.Add(flpBotones);
+            Controls.Add(pnlEncabezado);
             Font = new Font("Segoe UI", 10F);
-            ForeColor = SystemColors.ControlText;
-            FormBorderStyle = FormBorderStyle.FixedSingle;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
+            MinimizeBox = false;
             Name = "FrmTomaMuestraDomicilio";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Registrar toma de muestra a domicilio";
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            flowLayoutPanel1.ResumeLayout(false);
-            groupBox1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
-            groupBox2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
-            groupBox3.ResumeLayout(false);
-            groupBox3.PerformLayout();
+            ShowInTaskbar = false;
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Toma de muestras a domicilio";
+            pnlEncabezado.ResumeLayout(false);
+            pnlEncabezado.PerformLayout();
+            flpBotones.ResumeLayout(false);
+            grpBuscar.ResumeLayout(false);
+            grpBuscar.PerformLayout();
+            grpVisitas.ResumeLayout(false);
+            grpVisitas.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvVisitas).EndInit();
+            grpMuestra.ResumeLayout(false);
+            grpMuestra.PerformLayout();
+            grpTubos.ResumeLayout(false);
+            grpTubos.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvTubos).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
-        private Panel panel1;
-        private Label label1;
-        private FlowLayoutPanel flowLayoutPanel1;
-        private Button btnCerrar;
-        private Button btnRegistrarRetorno;
-        private Button button3;
-        private Button button5;
-        private Button button6;
-        private GroupBox groupBox1;
-        private DataGridView dataGridView1;
-        private DataGridViewTextBoxColumn colNAtencion;
+        private Panel pnlEncabezado;
+        private Label lblTitulo;
+        private FlowLayoutPanel flpBotones;
+        private GroupBox grpBuscar;
+        private Label lblBuscarEtiqueta;
+        private TextBox txtBuscar;
+        private GroupBox grpVisitas;
+        private DataGridView dgvVisitas;
+        private DataGridViewTextBoxColumn colAtencion;
         private DataGridViewTextBoxColumn colPaciente;
         private DataGridViewTextBoxColumn colDireccion;
+        private DataGridViewTextBoxColumn colReferencia;
+        private DataGridViewTextBoxColumn colTelefono;
+        private DataGridViewTextBoxColumn colFecha;
         private DataGridViewTextBoxColumn colExamenes;
-        private GroupBox groupBox2;
-        private DataGridView dataGridView2;
-        private DataGridViewTextBoxColumn colExamen;
-        private DataGridViewTextBoxColumn colTuboRecipiente;
-        private DataGridViewTextBoxColumn colCantidad;
-        private GroupBox groupBox3;
-        private TextBox textBox1;
-        private DateTimePicker dateTimePicker1;
-        private Label label4;
-        private Label label3;
-        private TextBox textBox3;
-        private Label label6;
-        private TextBox textBox2;
-        private Label label5;
+        private GroupBox grpMuestra;
+        private Label lblCodigoEtiqueta;
+        private TextBox txtCodigo;
+        private Label lblEstadoEtiqueta;
+        private TextBox txtEstado;
+        private Label lblPacienteEtiqueta;
+        private TextBox txtPaciente;
+        private Label lblHoraEtiqueta;
+        private DateTimePicker dtpHora;
+        private GroupBox grpTubos;
+        private DataGridView dgvTubos;
+        private DataGridViewTextBoxColumn colTubo;
+        private DataGridViewTextBoxColumn colTapa;
+        private DataGridViewTextBoxColumn colTuboExamenes;
+        private Button btnIniciar;
+        private Button btnEtiquetas;
+        private Button btnRechazar;
+        private Button btnConfirmar;
+        private Button btnNoRealizada;
+        private Button btnActualizar;
+        private Button btnCerrar;
     }
 }
