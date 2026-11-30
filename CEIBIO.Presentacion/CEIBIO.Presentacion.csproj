@@ -6,6 +6,8 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CEIBIO.Presentacion</RootNamespace>
+    <StartupObject>CEIBIO.Presentacion.Program</StartupObject>
   </PropertyGroup>
 
   <ItemGroup>
@@ -14,242 +16,213 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Impresion\" />
-    <Folder Include="Sesion\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Compile Update="Admision\FrmConsultarAtenciones.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Admision\FrmConsultarVisitas.cs">
+    <Compile Update="Admision\FrmConsultarAtenciones.Designer.cs">
+      <DependentUpon>FrmConsultarAtenciones.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Admision\FrmConsultarAtenciones.resx">
+      <DependentUpon>FrmConsultarAtenciones.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Admision\FrmEntregarResultado.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Admision\FrmProgramarVisita.cs">
-      <SubType>Form</SubType>
+    <Compile Update="Admision\FrmEntregarResultado.Designer.cs">
+      <DependentUpon>FrmEntregarResultado.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Update="Admision\FrmEntregarResultado.resx">
+      <DependentUpon>FrmEntregarResultado.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Update="Admision\FrmRegistrarAtencion.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Admision\FrmRegistrarFicha.cs">
+    <Compile Update="Admision\FrmRegistrarAtencion.Designer.cs">
+      <DependentUpon>FrmRegistrarAtencion.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Admision\FrmRegistrarAtencion.resx">
+      <DependentUpon>FrmRegistrarAtencion.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Admision\FrmVisitas.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Analisis\FrmConsultarBitacora.cs">
+    <Compile Update="Admision\FrmVisitas.Designer.cs">
+      <DependentUpon>FrmVisitas.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Admision\FrmVisitas.resx">
+      <DependentUpon>FrmVisitas.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Caja\FrmCobrar.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Analisis\FrmFallaAnalitica.cs">
+    <Compile Update="Caja\FrmCobrar.Designer.cs">
+      <DependentUpon>FrmCobrar.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Caja\FrmCobrar.resx">
+      <DependentUpon>FrmCobrar.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Caja\FrmComprobantes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Analisis\FrmPendientesValidacion.cs">
+    <Compile Update="Caja\FrmComprobantes.Designer.cs">
+      <DependentUpon>FrmComprobantes.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Caja\FrmComprobantes.resx">
+      <DependentUpon>FrmComprobantes.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Caja\FrmRecaudacion.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Analisis\FrmRegistrarResultados.cs">
+    <Compile Update="Caja\FrmRecaudacion.Designer.cs">
+      <DependentUpon>FrmRecaudacion.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Caja\FrmRecaudacion.resx">
+      <DependentUpon>FrmRecaudacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Inicio\FrmMenuRol.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Analisis\FrmRegistrarUsoEquipo.cs">
+    <Compile Update="Inicio\FrmMenuRol.Designer.cs">
+      <DependentUpon>FrmMenuRol.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Inicio\FrmMenuRol.resx">
+      <DependentUpon>FrmMenuRol.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Inicio\FrmPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Caja\FrmAutorizarTransferencia.cs">
+    <Compile Update="Inicio\FrmPrincipal.Designer.cs">
+      <DependentUpon>FrmPrincipal.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Inicio\FrmPrincipal.resx">
+      <DependentUpon>FrmPrincipal.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Laboratorio\FrmRecibirMuestra.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Caja\FrmConsultarComprobantes.cs">
+    <Compile Update="Laboratorio\FrmRecibirMuestra.Designer.cs">
+      <DependentUpon>FrmRecibirMuestra.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Laboratorio\FrmRecibirMuestra.resx">
+      <DependentUpon>FrmRecibirMuestra.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Laboratorio\FrmRegistrarResultados.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Caja\FrmConsultarRecaudacion.cs">
-      <SubType>Form</SubType>
+    <Compile Update="Laboratorio\FrmRegistrarResultados.Designer.cs">
+      <DependentUpon>FrmRegistrarResultados.cs</DependentUpon>
     </Compile>
-    <Compile Update="Caja\FrmConsultarTransferencias.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Caja\FrmDerivarAtencion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Caja\FrmEmitirComprobante.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Caja\FrmRechazarTransferencia.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Caja\FrmRegistrarPago.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Caja\FrmVisitasAsignadas.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Entregas\FrmCerrarAtencion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Entregas\FrmConsultarEntregas.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Entregas\FrmPendientesEntrega.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Entregas\FrmRegistrarEntrega.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Entregas\FrmRetenerEntrega.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Evaluacion\FrmConsultarSuspendidas.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Evaluacion\FrmRegistrarObservaciones.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Evaluacion\FrmResultadoEvaluacion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Evaluacion\FrmSuspenderAtencion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Formalizacion\FrmAutorizarReporte.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Formalizacion\FrmConsultarReportes.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Formalizacion\FrmDevolverReporte.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Formalizacion\FrmElaborarReporte.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Formalizacion\FrmHistorialRevisiones.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Formalizacion\FrmRepetirAnalisis.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Formalizacion\FrmRetenerResultado.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Formalizacion\FrmRevisarReporte.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Formalizacion\FrmValidarResultados.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Mantenedores\FrmMantBoxes.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Mantenedores\FrmMantCondiciones.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <EmbeddedResource Update="Laboratorio\FrmRegistrarResultados.resx">
+      <DependentUpon>FrmRegistrarResultados.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Update="Mantenedores\FrmMantConvenios.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Mantenedores\FrmMantConvenios.Designer.cs">
+      <DependentUpon>FrmMantConvenios.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Mantenedores\FrmMantConvenios.resx">
+      <DependentUpon>FrmMantConvenios.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Update="Mantenedores\FrmMantEquipos.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Mantenedores\FrmMantEquipos.Designer.cs">
+      <DependentUpon>FrmMantEquipos.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Mantenedores\FrmMantEquipos.resx">
+      <DependentUpon>FrmMantEquipos.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Update="Mantenedores\FrmMantExamenes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Mantenedores\FrmMantIntervalos.cs">
-      <SubType>Form</SubType>
+    <Compile Update="Mantenedores\FrmMantExamenes.Designer.cs">
+      <DependentUpon>FrmMantExamenes.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Update="Mantenedores\FrmMantExamenes.resx">
+      <DependentUpon>FrmMantExamenes.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Update="Mantenedores\FrmMantMediosPago.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Mantenedores\FrmMantMediosPago.Designer.cs">
+      <DependentUpon>FrmMantMediosPago.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Mantenedores\FrmMantMediosPago.resx">
+      <DependentUpon>FrmMantMediosPago.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Mantenedores\FrmMantPacientes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Mantenedores\FrmMantPacientes.Designer.cs">
+      <DependentUpon>FrmMantPacientes.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Mantenedores\FrmMantPacientes.resx">
+      <DependentUpon>FrmMantPacientes.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Update="Mantenedores\FrmMantParametros.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Mantenedores\FrmMantPlantillas.cs">
-      <SubType>Form</SubType>
+    <Compile Update="Mantenedores\FrmMantParametros.Designer.cs">
+      <DependentUpon>FrmMantParametros.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Update="Mantenedores\FrmMantParametros.resx">
+      <DependentUpon>FrmMantParametros.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Update="Mantenedores\FrmMantTubos.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Mantenedores\FrmMantUsuarios.cs">
+    <Compile Update="Mantenedores\FrmMantTubos.Designer.cs">
+      <DependentUpon>FrmMantTubos.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Mantenedores\FrmMantTubos.resx">
+      <DependentUpon>FrmMantTubos.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Supervision\FrmConsultarReportes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Preparacion\FrmAcondicionarMuestra.cs">
+    <Compile Update="Supervision\FrmConsultarReportes.Designer.cs">
+      <DependentUpon>FrmConsultarReportes.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Supervision\FrmConsultarReportes.resx">
+      <DependentUpon>FrmConsultarReportes.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Supervision\FrmValidarResultados.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Preparacion\FrmConsultarTransito.cs">
-      <SubType>Form</SubType>
+    <Compile Update="Supervision\FrmValidarResultados.Designer.cs">
+      <DependentUpon>FrmValidarResultados.cs</DependentUpon>
     </Compile>
-    <Compile Update="Preparacion\FrmDevolverMuestra.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Preparacion\FrmPendientesAcondicionar.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Preparacion\FrmRecepcionMuestra.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Properties\Resources.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-    <Compile Update="Seguridad\FrmCambiarClave.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Seguridad\FrmLogin.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Seguridad\FrmMenuPrincipal.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="TomaMuestras\FrmAsignarBox.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="TomaMuestras\FrmConsultarRechazadas.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <EmbeddedResource Update="Supervision\FrmValidarResultados.resx">
+      <DependentUpon>FrmValidarResultados.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Update="TomaMuestras\FrmRechazoMuestra.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="TomaMuestras\FrmRechazoMuestra.Designer.cs">
+      <DependentUpon>FrmRechazoMuestra.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="TomaMuestras\FrmRechazoMuestra.resx">
+      <DependentUpon>FrmRechazoMuestra.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Update="TomaMuestras\FrmTomaMuestraDomicilio.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="TomaMuestras\FrmTomaMuestraDomicilio.Designer.cs">
+      <DependentUpon>FrmTomaMuestraDomicilio.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="TomaMuestras\FrmTomaMuestraDomicilio.resx">
+      <DependentUpon>FrmTomaMuestraDomicilio.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Update="TomaMuestras\FrmTomaMuestraSede.cs">
       <SubType>Form</SubType>
     </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Update="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    <Compile Update="TomaMuestras\FrmTomaMuestraSede.Designer.cs">
+      <DependentUpon>FrmTomaMuestraSede.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="TomaMuestras\FrmTomaMuestraSede.resx">
+      <DependentUpon>FrmTomaMuestraSede.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
 
-  <ItemGroup>
-    <!-- Ramos WinForms -->
-    <Compile Update="Formalizacion\FrmValidarResultados.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="Formalizacion\FrmValidarResultados.Designer.cs"><DependentUpon>FrmValidarResultados.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="Formalizacion\FrmValidarResultados.resx"><DependentUpon>FrmValidarResultados.cs</DependentUpon></EmbeddedResource>
-    <Compile Update="Formalizacion\FrmRetenerResultado.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="Formalizacion\FrmRetenerResultado.Designer.cs"><DependentUpon>FrmRetenerResultado.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="Formalizacion\FrmRetenerResultado.resx"><DependentUpon>FrmRetenerResultado.cs</DependentUpon></EmbeddedResource>
-    <Compile Update="Formalizacion\FrmRepetirAnalisis.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="Formalizacion\FrmRepetirAnalisis.Designer.cs"><DependentUpon>FrmRepetirAnalisis.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="Formalizacion\FrmRepetirAnalisis.resx"><DependentUpon>FrmRepetirAnalisis.cs</DependentUpon></EmbeddedResource>
-    <Compile Update="Formalizacion\FrmElaborarReporte.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="Formalizacion\FrmElaborarReporte.Designer.cs"><DependentUpon>FrmElaborarReporte.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="Formalizacion\FrmElaborarReporte.resx"><DependentUpon>FrmElaborarReporte.cs</DependentUpon></EmbeddedResource>
-    <Compile Update="Formalizacion\FrmRevisarReporte.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="Formalizacion\FrmRevisarReporte.Designer.cs"><DependentUpon>FrmRevisarReporte.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="Formalizacion\FrmRevisarReporte.resx"><DependentUpon>FrmRevisarReporte.cs</DependentUpon></EmbeddedResource>
-    <Compile Update="Formalizacion\FrmAutorizarReporte.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="Formalizacion\FrmAutorizarReporte.Designer.cs"><DependentUpon>FrmAutorizarReporte.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="Formalizacion\FrmAutorizarReporte.resx"><DependentUpon>FrmAutorizarReporte.cs</DependentUpon></EmbeddedResource>
-    <Compile Update="Formalizacion\FrmDevolverReporte.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="Formalizacion\FrmDevolverReporte.Designer.cs"><DependentUpon>FrmDevolverReporte.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="Formalizacion\FrmDevolverReporte.resx"><DependentUpon>FrmDevolverReporte.cs</DependentUpon></EmbeddedResource>
-    <Compile Update="Formalizacion\FrmConsultarReportes.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="Formalizacion\FrmConsultarReportes.Designer.cs"><DependentUpon>FrmConsultarReportes.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="Formalizacion\FrmConsultarReportes.resx"><DependentUpon>FrmConsultarReportes.cs</DependentUpon></EmbeddedResource>
-    <Compile Update="Formalizacion\FrmHistorialRevisiones.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="Formalizacion\FrmHistorialRevisiones.Designer.cs"><DependentUpon>FrmHistorialRevisiones.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="Formalizacion\FrmHistorialRevisiones.resx"><DependentUpon>FrmHistorialRevisiones.cs</DependentUpon></EmbeddedResource>
-    <Compile Update="Mantenedores\FrmMantPlantillas.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="Mantenedores\FrmMantPlantillas.Designer.cs"><DependentUpon>FrmMantPlantillas.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="Mantenedores\FrmMantPlantillas.resx"><DependentUpon>FrmMantPlantillas.cs</DependentUpon></EmbeddedResource>
-    <Compile Update="Mantenedores\FrmMantIntervalos.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="Mantenedores\FrmMantIntervalos.Designer.cs"><DependentUpon>FrmMantIntervalos.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="Mantenedores\FrmMantIntervalos.resx"><DependentUpon>FrmMantIntervalos.cs</DependentUpon></EmbeddedResource>
-  </ItemGroup>
 </Project>

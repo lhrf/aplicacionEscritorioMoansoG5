@@ -1,16 +1,9 @@
-﻿namespace CEIBIO.Presentacion.Mantenedores
+namespace CEIBIO.Presentacion.Mantenedores
 {
     partial class FrmMantMediosPago
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,45 +15,37 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             pnlEncabezado = new Panel();
             lblTitulo = new Label();
             flpBotones = new FlowLayoutPanel();
-            btnCerrar = new Button();
-            btnCancelar = new Button();
-            btnGuardar = new Button();
-            btnInhabilitar = new Button();
-            btnEditar = new Button();
-            btnNuevo = new Button();
-            grpBusqueda = new GroupBox();
-            lblBuscar = new Label();
+            grpFiltro = new GroupBox();
+            lblBuscarEtiqueta = new Label();
             txtBuscar = new TextBox();
             btnBuscar = new Button();
-            grpRegistros = new GroupBox();
-            dgvRegistros = new DataGridView();
-            colCodigo = new DataGridViewTextBoxColumn();
-            colDescripcion = new DataGridViewTextBoxColumn();
-            colRequiereAutorizacion = new DataGridViewTextBoxColumn();
+            grpMedios = new GroupBox();
+            dgvMedios = new DataGridView();
+            DataGridViewCellStyle estiloMedios = new DataGridViewCellStyle();
+            DataGridViewCellStyle alternaMedios = new DataGridViewCellStyle();
+            colNombre = new DataGridViewTextBoxColumn();
+            colRequiere = new DataGridViewTextBoxColumn();
             colEstado = new DataGridViewTextBoxColumn();
             grpDatos = new GroupBox();
-            lblCodigo = new Label();
-            txtCodigo = new TextBox();
-            lblDescripcion = new Label();
-            txtDescripcion = new TextBox();
-            chkRequiereAutorizacion = new CheckBox();
+            lblNombreEtiqueta = new Label();
+            txtNombre = new TextBox();
+            chkRequiere = new CheckBox();
+            btnNuevo = new Button();
+            btnEditar = new Button();
+            btnGuardar = new Button();
+            btnCancelar = new Button();
+            btnInhabilitar = new Button();
+            btnCerrar = new Button();
             pnlEncabezado.SuspendLayout();
             flpBotones.SuspendLayout();
-            grpBusqueda.SuspendLayout();
-            grpRegistros.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvRegistros).BeginInit();
+            grpFiltro.SuspendLayout();
+            grpMedios.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvMedios).BeginInit();
             grpDatos.SuspendLayout();
             SuspendLayout();
             // 
@@ -71,370 +56,299 @@
             pnlEncabezado.Dock = DockStyle.Top;
             pnlEncabezado.Location = new Point(0, 0);
             pnlEncabezado.Name = "pnlEncabezado";
-            pnlEncabezado.Size = new Size(1000, 56);
-            pnlEncabezado.TabIndex = 0;
+            pnlEncabezado.Size = new Size(900, 50);
             // 
             // lblTitulo
             // 
             lblTitulo.AutoSize = true;
             lblTitulo.BackColor = Color.Transparent;
-            lblTitulo.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblTitulo.ForeColor = Color.FromArgb(255, 255, 255);
-            lblTitulo.Location = new Point(20, 14);
+            lblTitulo.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
+            lblTitulo.ForeColor = Color.White;
+            lblTitulo.Location = new Point(20, 12);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(342, 25);
-            lblTitulo.TabIndex = 0;
-            lblTitulo.Text = "Mantenedor de medios de pago";
+            lblTitulo.Text = "Medios de pago";
             // 
-            // flpBotones
+            // grpFiltro
             // 
-            flpBotones.BackColor = Color.FromArgb(255, 255, 255);
-            flpBotones.Controls.Add(btnCerrar);
-            flpBotones.Controls.Add(btnCancelar);
-            flpBotones.Controls.Add(btnGuardar);
-            flpBotones.Controls.Add(btnInhabilitar);
-            flpBotones.Controls.Add(btnEditar);
-            flpBotones.Controls.Add(btnNuevo);
-            flpBotones.Dock = DockStyle.Bottom;
-            flpBotones.FlowDirection = FlowDirection.RightToLeft;
-            flpBotones.Location = new Point(0, 570);
-            flpBotones.Name = "flpBotones";
-            flpBotones.Padding = new Padding(10, 12, 10, 12);
-            flpBotones.Size = new Size(1000, 60);
-            flpBotones.TabIndex = 4;
-            flpBotones.WrapContents = false;
+            grpFiltro.Font = new Font("Segoe UI", 10F);
+            grpFiltro.ForeColor = Color.FromArgb(11, 61, 110);
+            grpFiltro.Location = new Point(20, 64);
+            grpFiltro.Name = "grpFiltro";
+            grpFiltro.Text = "Buscar";
+            grpFiltro.Padding = new Padding(10, 6, 10, 10);
+            grpFiltro.Size = new Size(860, 78);
             // 
-            // btnCerrar
+            // lblBuscarEtiqueta
             // 
-            btnCerrar.BackColor = Color.FromArgb(229, 231, 235);
-            btnCerrar.Cursor = Cursors.Hand;
-            btnCerrar.FlatAppearance.BorderSize = 0;
-            btnCerrar.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
-            btnCerrar.FlatStyle = FlatStyle.Flat;
-            btnCerrar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnCerrar.ForeColor = Color.FromArgb(31, 35, 40);
-            btnCerrar.Location = new Point(847, 15);
-            btnCerrar.Name = "btnCerrar";
-            btnCerrar.Size = new Size(130, 36);
-            btnCerrar.TabIndex = 0;
-            btnCerrar.Text = "Cerrar";
-            btnCerrar.UseVisualStyleBackColor = false;
-            // 
-            // btnCancelar
-            // 
-            btnCancelar.BackColor = Color.FromArgb(229, 231, 235);
-            btnCancelar.Cursor = Cursors.Hand;
-            btnCancelar.FlatAppearance.BorderSize = 0;
-            btnCancelar.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
-            btnCancelar.FlatStyle = FlatStyle.Flat;
-            btnCancelar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnCancelar.ForeColor = Color.FromArgb(31, 35, 40);
-            btnCancelar.Location = new Point(711, 15);
-            btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(130, 36);
-            btnCancelar.TabIndex = 1;
-            btnCancelar.Text = "Cancelar";
-            btnCancelar.UseVisualStyleBackColor = false;
-            // 
-            // btnGuardar
-            // 
-            btnGuardar.BackColor = Color.FromArgb(11, 61, 110);
-            btnGuardar.Cursor = Cursors.Hand;
-            btnGuardar.FlatAppearance.BorderSize = 0;
-            btnGuardar.FlatAppearance.MouseOverBackColor = Color.FromArgb(20, 90, 158);
-            btnGuardar.FlatStyle = FlatStyle.Flat;
-            btnGuardar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnGuardar.ForeColor = Color.FromArgb(255, 255, 255);
-            btnGuardar.Location = new Point(575, 15);
-            btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(130, 36);
-            btnGuardar.TabIndex = 2;
-            btnGuardar.Text = "Guardar";
-            btnGuardar.UseVisualStyleBackColor = false;
-            // 
-            // btnInhabilitar
-            // 
-            btnInhabilitar.BackColor = Color.FromArgb(180, 35, 24);
-            btnInhabilitar.Cursor = Cursors.Hand;
-            btnInhabilitar.FlatAppearance.BorderSize = 0;
-            btnInhabilitar.FlatAppearance.MouseOverBackColor = Color.FromArgb(143, 28, 19);
-            btnInhabilitar.FlatStyle = FlatStyle.Flat;
-            btnInhabilitar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnInhabilitar.ForeColor = Color.FromArgb(255, 255, 255);
-            btnInhabilitar.Location = new Point(439, 15);
-            btnInhabilitar.Name = "btnInhabilitar";
-            btnInhabilitar.Size = new Size(130, 36);
-            btnInhabilitar.TabIndex = 3;
-            btnInhabilitar.Text = "Inhabilitar";
-            btnInhabilitar.UseVisualStyleBackColor = false;
-            // 
-            // btnEditar
-            // 
-            btnEditar.BackColor = Color.FromArgb(255, 255, 255);
-            btnEditar.Cursor = Cursors.Hand;
-            btnEditar.FlatAppearance.BorderColor = Color.FromArgb(11, 61, 110);
-            btnEditar.FlatAppearance.MouseOverBackColor = Color.FromArgb(238, 244, 251);
-            btnEditar.FlatStyle = FlatStyle.Flat;
-            btnEditar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnEditar.ForeColor = Color.FromArgb(11, 61, 110);
-            btnEditar.Location = new Point(303, 15);
-            btnEditar.Name = "btnEditar";
-            btnEditar.Size = new Size(130, 36);
-            btnEditar.TabIndex = 4;
-            btnEditar.Text = "Editar";
-            btnEditar.UseVisualStyleBackColor = false;
-            // 
-            // btnNuevo
-            // 
-            btnNuevo.BackColor = Color.FromArgb(255, 255, 255);
-            btnNuevo.Cursor = Cursors.Hand;
-            btnNuevo.FlatAppearance.BorderColor = Color.FromArgb(11, 61, 110);
-            btnNuevo.FlatAppearance.MouseOverBackColor = Color.FromArgb(238, 244, 251);
-            btnNuevo.FlatStyle = FlatStyle.Flat;
-            btnNuevo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnNuevo.ForeColor = Color.FromArgb(11, 61, 110);
-            btnNuevo.Location = new Point(167, 15);
-            btnNuevo.Name = "btnNuevo";
-            btnNuevo.Size = new Size(130, 36);
-            btnNuevo.TabIndex = 5;
-            btnNuevo.Text = "Nuevo";
-            btnNuevo.UseVisualStyleBackColor = false;
-            // 
-            // grpBusqueda
-            // 
-            grpBusqueda.BackColor = Color.FromArgb(255, 255, 255);
-            grpBusqueda.Controls.Add(lblBuscar);
-            grpBusqueda.Controls.Add(txtBuscar);
-            grpBusqueda.Controls.Add(btnBuscar);
-            grpBusqueda.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            grpBusqueda.ForeColor = Color.FromArgb(11, 61, 110);
-            grpBusqueda.Location = new Point(20, 70);
-            grpBusqueda.Name = "grpBusqueda";
-            grpBusqueda.Size = new Size(960, 78);
-            grpBusqueda.TabIndex = 1;
-            grpBusqueda.TabStop = false;
-            grpBusqueda.Text = "Búsqueda";
-            // 
-            // lblBuscar
-            // 
-            lblBuscar.AutoSize = true;
-            lblBuscar.BackColor = Color.Transparent;
-            lblBuscar.Font = new Font("Segoe UI", 10F);
-            lblBuscar.ForeColor = Color.FromArgb(31, 35, 40);
-            lblBuscar.Location = new Point(15, 35);
-            lblBuscar.Name = "lblBuscar";
-            lblBuscar.Size = new Size(49, 19);
-            lblBuscar.TabIndex = 0;
-            lblBuscar.Text = "Buscar";
+            lblBuscarEtiqueta.AutoSize = true;
+            lblBuscarEtiqueta.ForeColor = Color.FromArgb(31, 35, 40);
+            lblBuscarEtiqueta.Location = new Point(15, 34);
+            lblBuscarEtiqueta.Name = "lblBuscarEtiqueta";
+            lblBuscarEtiqueta.Text = "Texto";
+            grpFiltro.Controls.Add(lblBuscarEtiqueta);
             // 
             // txtBuscar
             // 
-            txtBuscar.BackColor = Color.FromArgb(255, 255, 255);
             txtBuscar.BorderStyle = BorderStyle.FixedSingle;
-            txtBuscar.Font = new Font("Segoe UI", 10F);
-            txtBuscar.ForeColor = Color.FromArgb(31, 35, 40);
-            txtBuscar.Location = new Point(125, 32);
+            txtBuscar.Location = new Point(85, 30);
             txtBuscar.Name = "txtBuscar";
-            txtBuscar.Size = new Size(300, 25);
-            txtBuscar.TabIndex = 1;
+            txtBuscar.Size = new Size(300, 30);
+            grpFiltro.Controls.Add(txtBuscar);
             // 
             // btnBuscar
             // 
-            btnBuscar.BackColor = Color.FromArgb(255, 255, 255);
             btnBuscar.Cursor = Cursors.Hand;
-            btnBuscar.FlatAppearance.BorderColor = Color.FromArgb(11, 61, 110);
-            btnBuscar.FlatAppearance.MouseOverBackColor = Color.FromArgb(238, 244, 251);
             btnBuscar.FlatStyle = FlatStyle.Flat;
-            btnBuscar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnBuscar.ForeColor = Color.FromArgb(11, 61, 110);
-            btnBuscar.Location = new Point(435, 28);
             btnBuscar.Name = "btnBuscar";
-            btnBuscar.Size = new Size(110, 34);
-            btnBuscar.TabIndex = 2;
+            btnBuscar.Size = new Size(110, 36);
             btnBuscar.Text = "Buscar";
             btnBuscar.UseVisualStyleBackColor = false;
+            btnBuscar.Margin = new Padding(6, 0, 0, 0);
+            btnBuscar.BackColor = Color.FromArgb(11, 61, 110);
+            btnBuscar.ForeColor = Color.White;
+            btnBuscar.FlatAppearance.BorderSize = 0;
+            btnBuscar.FlatAppearance.MouseOverBackColor = Color.FromArgb(20, 90, 158);
+            btnBuscar.Location = new Point(393, 27);
+            btnBuscar.Margin = new Padding(0);
+            grpFiltro.Controls.Add(btnBuscar);
             // 
-            // grpRegistros
+            // grpMedios
             // 
-            grpRegistros.BackColor = Color.FromArgb(255, 255, 255);
-            grpRegistros.Controls.Add(dgvRegistros);
-            grpRegistros.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            grpRegistros.ForeColor = Color.FromArgb(11, 61, 110);
-            grpRegistros.Location = new Point(20, 158);
-            grpRegistros.Name = "grpRegistros";
-            grpRegistros.Padding = new Padding(10, 8, 10, 10);
-            grpRegistros.Size = new Size(960, 238);
-            grpRegistros.TabIndex = 2;
-            grpRegistros.TabStop = false;
-            grpRegistros.Text = "Registros";
+            grpMedios.Font = new Font("Segoe UI", 10F);
+            grpMedios.ForeColor = Color.FromArgb(11, 61, 110);
+            grpMedios.Location = new Point(20, 154);
+            grpMedios.Name = "grpMedios";
+            grpMedios.Text = "Medios de pago";
+            grpMedios.Padding = new Padding(10, 6, 10, 10);
+            grpMedios.Size = new Size(860, 220);
+            grpMedios.Controls.Add(dgvMedios);
             // 
-            // dgvRegistros
+            // colNombre
             // 
-            dgvRegistros.AllowUserToAddRows = false;
-            dgvRegistros.AllowUserToDeleteRows = false;
-            dgvRegistros.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(242, 246, 250);
-            dgvRegistros.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgvRegistros.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvRegistros.BackgroundColor = Color.FromArgb(255, 255, 255);
-            dgvRegistros.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(11, 61, 110);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(255, 255, 255);
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(11, 61, 110);
-            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(255, 255, 255);
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvRegistros.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            dgvRegistros.ColumnHeadersHeight = 34;
-            dgvRegistros.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvRegistros.Columns.AddRange(new DataGridViewColumn[] { colCodigo, colDescripcion, colRequiereAutorizacion, colEstado });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = SystemColors.Window;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(31, 35, 40);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(207, 226, 243);
-            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(31, 35, 40);
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgvRegistros.DefaultCellStyle = dataGridViewCellStyle3;
-            dgvRegistros.Dock = DockStyle.Fill;
-            dgvRegistros.EnableHeadersVisualStyles = false;
-            dgvRegistros.GridColor = Color.FromArgb(208, 215, 222);
-            dgvRegistros.Location = new Point(10, 26);
-            dgvRegistros.MultiSelect = false;
-            dgvRegistros.Name = "dgvRegistros";
-            dgvRegistros.ReadOnly = true;
-            dgvRegistros.RowHeadersVisible = false;
-            dgvRegistros.RowTemplate.Height = 28;
-            dgvRegistros.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvRegistros.Size = new Size(940, 202);
-            dgvRegistros.TabIndex = 0;
+            colNombre.HeaderText = "Nombre";
+            colNombre.Name = "colNombre";
+            colNombre.FillWeight = 120F;
+            colNombre.MinimumWidth = 75;
+            colNombre.ReadOnly = true;
+            colNombre.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
-            // colCodigo
+            // colRequiere
             // 
-            colCodigo.HeaderText = "Código";
-            colCodigo.Name = "colCodigo";
-            colCodigo.ReadOnly = true;
-            // 
-            // colDescripcion
-            // 
-            colDescripcion.HeaderText = "Descripción";
-            colDescripcion.Name = "colDescripcion";
-            colDescripcion.ReadOnly = true;
-            // 
-            // colRequiereAutorizacion
-            // 
-            colRequiereAutorizacion.HeaderText = "Requiere autorización";
-            colRequiereAutorizacion.Name = "colRequiereAutorizacion";
-            colRequiereAutorizacion.ReadOnly = true;
+            colRequiere.HeaderText = "Pide N.° de operación";
+            colRequiere.Name = "colRequiere";
+            colRequiere.FillWeight = 70F;
+            colRequiere.MinimumWidth = 166;
+            colRequiere.ReadOnly = true;
+            colRequiere.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // colEstado
             // 
             colEstado.HeaderText = "Estado";
             colEstado.Name = "colEstado";
+            colEstado.FillWeight = 50F;
+            colEstado.MinimumWidth = 68;
             colEstado.ReadOnly = true;
+            colEstado.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // dgvMedios
+            // 
+            estiloMedios.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            estiloMedios.BackColor = Color.FromArgb(11, 61, 110);
+            estiloMedios.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            estiloMedios.ForeColor = Color.White;
+            estiloMedios.SelectionBackColor = Color.FromArgb(11, 61, 110);
+            estiloMedios.SelectionForeColor = Color.White;
+            estiloMedios.WrapMode = DataGridViewTriState.False;
+            estiloMedios.Padding = new Padding(4, 0, 4, 0);
+            alternaMedios.BackColor = Color.FromArgb(246, 249, 252);
+            dgvMedios.AllowUserToAddRows = false;
+            dgvMedios.AllowUserToDeleteRows = false;
+            dgvMedios.AllowUserToResizeRows = false;
+            dgvMedios.AlternatingRowsDefaultCellStyle = alternaMedios;
+            dgvMedios.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvMedios.BackgroundColor = Color.White;
+            dgvMedios.BorderStyle = BorderStyle.None;
+            dgvMedios.ColumnHeadersDefaultCellStyle = estiloMedios;
+            dgvMedios.ColumnHeadersHeight = 34;
+            dgvMedios.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvMedios.Columns.AddRange(new DataGridViewColumn[] { colNombre, colRequiere, colEstado });
+            dgvMedios.Dock = DockStyle.Fill;
+            dgvMedios.EnableHeadersVisualStyles = false;
+            dgvMedios.Font = new Font("Segoe UI", 9.5F);
+            dgvMedios.ForeColor = Color.FromArgb(31, 35, 40);
+            dgvMedios.MultiSelect = false;
+            dgvMedios.Name = "dgvMedios";
+            dgvMedios.ReadOnly = true;
+            dgvMedios.RowHeadersVisible = false;
+            dgvMedios.RowTemplate.Height = 30;
+            dgvMedios.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvMedios.GridColor = Color.FromArgb(229, 231, 235);
             // 
             // grpDatos
             // 
-            grpDatos.BackColor = Color.FromArgb(255, 255, 255);
-            grpDatos.Controls.Add(lblCodigo);
-            grpDatos.Controls.Add(txtCodigo);
-            grpDatos.Controls.Add(lblDescripcion);
-            grpDatos.Controls.Add(txtDescripcion);
-            grpDatos.Controls.Add(chkRequiereAutorizacion);
-            grpDatos.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            grpDatos.Font = new Font("Segoe UI", 10F);
             grpDatos.ForeColor = Color.FromArgb(11, 61, 110);
-            grpDatos.Location = new Point(20, 406);
+            grpDatos.Location = new Point(20, 386);
             grpDatos.Name = "grpDatos";
-            grpDatos.Size = new Size(960, 154);
-            grpDatos.TabIndex = 3;
-            grpDatos.TabStop = false;
-            grpDatos.Text = "Datos";
+            grpDatos.Text = "Datos del medio de pago";
+            grpDatos.Padding = new Padding(10, 6, 10, 10);
+            grpDatos.Size = new Size(860, 78);
             // 
-            // lblCodigo
+            // lblNombreEtiqueta
             // 
-            lblCodigo.AutoSize = true;
-            lblCodigo.BackColor = Color.Transparent;
-            lblCodigo.Font = new Font("Segoe UI", 10F);
-            lblCodigo.ForeColor = Color.FromArgb(31, 35, 40);
-            lblCodigo.Location = new Point(15, 35);
-            lblCodigo.Name = "lblCodigo";
-            lblCodigo.Size = new Size(63, 19);
-            lblCodigo.TabIndex = 0;
-            lblCodigo.Text = "Código *";
+            lblNombreEtiqueta.AutoSize = true;
+            lblNombreEtiqueta.ForeColor = Color.FromArgb(31, 35, 40);
+            lblNombreEtiqueta.Location = new Point(15, 34);
+            lblNombreEtiqueta.Name = "lblNombreEtiqueta";
+            lblNombreEtiqueta.Text = "Nombre";
+            grpDatos.Controls.Add(lblNombreEtiqueta);
             // 
-            // txtCodigo
+            // txtNombre
             // 
-            txtCodigo.BackColor = Color.FromArgb(255, 255, 255);
-            txtCodigo.BorderStyle = BorderStyle.FixedSingle;
-            txtCodigo.Font = new Font("Segoe UI", 10F);
-            txtCodigo.ForeColor = Color.FromArgb(31, 35, 40);
-            txtCodigo.Location = new Point(125, 32);
-            txtCodigo.Name = "txtCodigo";
-            txtCodigo.Size = new Size(100, 25);
-            txtCodigo.TabIndex = 1;
+            txtNombre.BorderStyle = BorderStyle.FixedSingle;
+            txtNombre.Location = new Point(83, 30);
+            txtNombre.Name = "txtNombre";
+            txtNombre.Size = new Size(337, 30);
+            txtNombre.MaxLength = 40;
+            grpDatos.Controls.Add(txtNombre);
             // 
-            // lblDescripcion
+            // chkRequiere
             // 
-            lblDescripcion.AutoSize = true;
-            lblDescripcion.BackColor = Color.Transparent;
-            lblDescripcion.Font = new Font("Segoe UI", 10F);
-            lblDescripcion.ForeColor = Color.FromArgb(31, 35, 40);
-            lblDescripcion.Location = new Point(15, 73);
-            lblDescripcion.Name = "lblDescripcion";
-            lblDescripcion.Size = new Size(69, 19);
-            lblDescripcion.TabIndex = 2;
-            lblDescripcion.Text = "Descripción *";
+            chkRequiere.AutoSize = true;
+            chkRequiere.ForeColor = Color.FromArgb(31, 35, 40);
+            chkRequiere.Location = new Point(430, 34);
+            chkRequiere.Name = "chkRequiere";
+            chkRequiere.Text = "Pide número de operación";
+            chkRequiere.UseVisualStyleBackColor = true;
+            grpDatos.Controls.Add(chkRequiere);
             // 
-            // txtDescripcion
+            // btnNuevo
             // 
-            txtDescripcion.BackColor = Color.FromArgb(255, 255, 255);
-            txtDescripcion.BorderStyle = BorderStyle.FixedSingle;
-            txtDescripcion.Font = new Font("Segoe UI", 10F);
-            txtDescripcion.ForeColor = Color.FromArgb(31, 35, 40);
-            txtDescripcion.Location = new Point(125, 70);
-            txtDescripcion.Name = "txtDescripcion";
-            txtDescripcion.Size = new Size(260, 25);
-            txtDescripcion.TabIndex = 3;
+            btnNuevo.Cursor = Cursors.Hand;
+            btnNuevo.FlatStyle = FlatStyle.Flat;
+            btnNuevo.Name = "btnNuevo";
+            btnNuevo.Size = new Size(110, 36);
+            btnNuevo.Text = "Nuevo";
+            btnNuevo.UseVisualStyleBackColor = false;
+            btnNuevo.Margin = new Padding(6, 0, 0, 0);
+            btnNuevo.BackColor = Color.White;
+            btnNuevo.ForeColor = Color.FromArgb(11, 61, 110);
+            btnNuevo.FlatAppearance.BorderColor = Color.FromArgb(11, 61, 110);
+            btnNuevo.FlatAppearance.MouseOverBackColor = Color.FromArgb(238, 244, 251);
             // 
-            // chkRequiereAutorizacion
+            // btnEditar
             // 
-            chkRequiereAutorizacion.AutoSize = true;
-            chkRequiereAutorizacion.BackColor = Color.Transparent;
-            chkRequiereAutorizacion.Font = new Font("Segoe UI", 10F);
-            chkRequiereAutorizacion.ForeColor = Color.FromArgb(31, 35, 40);
-            chkRequiereAutorizacion.Location = new Point(495, 33);
-            chkRequiereAutorizacion.Name = "chkRequiereAutorizacion";
-            chkRequiereAutorizacion.Size = new Size(320, 23);
-            chkRequiereAutorizacion.TabIndex = 4;
-            chkRequiereAutorizacion.Text = "Requiere autorización del Supervisor de Turno";
-            chkRequiereAutorizacion.UseVisualStyleBackColor = false;
+            btnEditar.Cursor = Cursors.Hand;
+            btnEditar.FlatStyle = FlatStyle.Flat;
+            btnEditar.Name = "btnEditar";
+            btnEditar.Size = new Size(110, 36);
+            btnEditar.Text = "Editar";
+            btnEditar.UseVisualStyleBackColor = false;
+            btnEditar.Margin = new Padding(6, 0, 0, 0);
+            btnEditar.BackColor = Color.White;
+            btnEditar.ForeColor = Color.FromArgb(11, 61, 110);
+            btnEditar.FlatAppearance.BorderColor = Color.FromArgb(11, 61, 110);
+            btnEditar.FlatAppearance.MouseOverBackColor = Color.FromArgb(238, 244, 251);
+            // 
+            // btnGuardar
+            // 
+            btnGuardar.Cursor = Cursors.Hand;
+            btnGuardar.FlatStyle = FlatStyle.Flat;
+            btnGuardar.Name = "btnGuardar";
+            btnGuardar.Size = new Size(110, 36);
+            btnGuardar.Text = "Guardar";
+            btnGuardar.UseVisualStyleBackColor = false;
+            btnGuardar.Margin = new Padding(6, 0, 0, 0);
+            btnGuardar.BackColor = Color.FromArgb(11, 61, 110);
+            btnGuardar.ForeColor = Color.White;
+            btnGuardar.FlatAppearance.BorderSize = 0;
+            btnGuardar.FlatAppearance.MouseOverBackColor = Color.FromArgb(20, 90, 158);
+            // 
+            // btnCancelar
+            // 
+            btnCancelar.Cursor = Cursors.Hand;
+            btnCancelar.FlatStyle = FlatStyle.Flat;
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(110, 36);
+            btnCancelar.Text = "Cancelar";
+            btnCancelar.UseVisualStyleBackColor = false;
+            btnCancelar.Margin = new Padding(6, 0, 0, 0);
+            btnCancelar.BackColor = Color.FromArgb(229, 231, 235);
+            btnCancelar.ForeColor = Color.FromArgb(31, 35, 40);
+            btnCancelar.FlatAppearance.BorderSize = 0;
+            btnCancelar.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
+            // 
+            // btnInhabilitar
+            // 
+            btnInhabilitar.Cursor = Cursors.Hand;
+            btnInhabilitar.FlatStyle = FlatStyle.Flat;
+            btnInhabilitar.Name = "btnInhabilitar";
+            btnInhabilitar.Size = new Size(120, 36);
+            btnInhabilitar.Text = "Inhabilitar";
+            btnInhabilitar.UseVisualStyleBackColor = false;
+            btnInhabilitar.Margin = new Padding(6, 0, 0, 0);
+            btnInhabilitar.BackColor = Color.FromArgb(180, 35, 24);
+            btnInhabilitar.ForeColor = Color.White;
+            btnInhabilitar.FlatAppearance.BorderSize = 0;
+            btnInhabilitar.FlatAppearance.MouseOverBackColor = Color.FromArgb(143, 28, 19);
+            // 
+            // btnCerrar
+            // 
+            btnCerrar.Cursor = Cursors.Hand;
+            btnCerrar.FlatStyle = FlatStyle.Flat;
+            btnCerrar.Name = "btnCerrar";
+            btnCerrar.Size = new Size(110, 36);
+            btnCerrar.Text = "Cerrar";
+            btnCerrar.UseVisualStyleBackColor = false;
+            btnCerrar.Margin = new Padding(6, 0, 0, 0);
+            btnCerrar.BackColor = Color.FromArgb(229, 231, 235);
+            btnCerrar.ForeColor = Color.FromArgb(31, 35, 40);
+            btnCerrar.FlatAppearance.BorderSize = 0;
+            btnCerrar.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
+            // 
+            // flpBotones
+            // 
+            flpBotones.BackColor = Color.White;
+            flpBotones.Controls.Add(btnCerrar);
+            flpBotones.Controls.Add(btnInhabilitar);
+            flpBotones.Controls.Add(btnCancelar);
+            flpBotones.Controls.Add(btnGuardar);
+            flpBotones.Controls.Add(btnEditar);
+            flpBotones.Controls.Add(btnNuevo);
+            flpBotones.Dock = DockStyle.Bottom;
+            flpBotones.FlowDirection = FlowDirection.RightToLeft;
+            flpBotones.Name = "flpBotones";
+            flpBotones.Padding = new Padding(10, 12, 14, 12);
+            flpBotones.Size = new Size(900, 62);
+            flpBotones.WrapContents = false;
             // 
             // FrmMantMediosPago
             // 
-            AcceptButton = btnGuardar;
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(244, 246, 249);
-            CancelButton = btnCancelar;
-            ClientSize = new Size(1000, 630);
+            BackColor = Color.FromArgb(249, 250, 251);
+            ClientSize = new Size(900, 540);
             Controls.Add(grpDatos);
-            Controls.Add(grpRegistros);
-            Controls.Add(grpBusqueda);
+            Controls.Add(grpMedios);
+            Controls.Add(grpFiltro);
             Controls.Add(flpBotones);
             Controls.Add(pnlEncabezado);
             Font = new Font("Segoe UI", 10F);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
+            MinimizeBox = false;
             Name = "FrmMantMediosPago";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Mantenedor de medios de pago";
+            ShowInTaskbar = false;
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Medios de pago";
             pnlEncabezado.ResumeLayout(false);
             pnlEncabezado.PerformLayout();
             flpBotones.ResumeLayout(false);
-            grpBusqueda.ResumeLayout(false);
-            grpBusqueda.PerformLayout();
-            grpRegistros.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgvRegistros).EndInit();
+            grpFiltro.ResumeLayout(false);
+            grpFiltro.PerformLayout();
+            grpMedios.ResumeLayout(false);
+            grpMedios.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvMedios).EndInit();
             grpDatos.ResumeLayout(false);
             grpDatos.PerformLayout();
             ResumeLayout(false);
@@ -442,30 +356,27 @@
 
         #endregion
 
-        private System.Windows.Forms.Panel pnlEncabezado;
-        private System.Windows.Forms.Label lblTitulo;
-        private System.Windows.Forms.FlowLayoutPanel flpBotones;
-        private System.Windows.Forms.Button btnCerrar;
-        private System.Windows.Forms.Button btnCancelar;
-        private System.Windows.Forms.Button btnGuardar;
-        private System.Windows.Forms.Button btnInhabilitar;
-        private System.Windows.Forms.Button btnEditar;
-        private System.Windows.Forms.Button btnNuevo;
-        private System.Windows.Forms.GroupBox grpBusqueda;
-        private System.Windows.Forms.Label lblBuscar;
-        private System.Windows.Forms.TextBox txtBuscar;
-        private System.Windows.Forms.Button btnBuscar;
-        private System.Windows.Forms.GroupBox grpRegistros;
-        private System.Windows.Forms.DataGridView dgvRegistros;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCodigo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colDescripcion;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRequiereAutorizacion;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colEstado;
-        private System.Windows.Forms.GroupBox grpDatos;
-        private System.Windows.Forms.Label lblCodigo;
-        private System.Windows.Forms.TextBox txtCodigo;
-        private System.Windows.Forms.Label lblDescripcion;
-        private System.Windows.Forms.TextBox txtDescripcion;
-        private System.Windows.Forms.CheckBox chkRequiereAutorizacion;
+        private Panel pnlEncabezado;
+        private Label lblTitulo;
+        private FlowLayoutPanel flpBotones;
+        private GroupBox grpFiltro;
+        private Label lblBuscarEtiqueta;
+        private TextBox txtBuscar;
+        private Button btnBuscar;
+        private GroupBox grpMedios;
+        private DataGridView dgvMedios;
+        private DataGridViewTextBoxColumn colNombre;
+        private DataGridViewTextBoxColumn colRequiere;
+        private DataGridViewTextBoxColumn colEstado;
+        private GroupBox grpDatos;
+        private Label lblNombreEtiqueta;
+        private TextBox txtNombre;
+        private CheckBox chkRequiere;
+        private Button btnNuevo;
+        private Button btnEditar;
+        private Button btnGuardar;
+        private Button btnCancelar;
+        private Button btnInhabilitar;
+        private Button btnCerrar;
     }
 }

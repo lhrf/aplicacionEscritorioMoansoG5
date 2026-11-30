@@ -1,4 +1,6 @@
-﻿namespace CEIBIO.Negocio
+﻿using CEIBIO.Datos;
+
+namespace CEIBIO.Negocio
 {
     public class Respuesta
     {
@@ -17,6 +19,10 @@
             try
             {
                 return operacion();
+            }
+            catch (ReglaException ex)
+            {
+                return Error(ex.Message);
             }
             catch (Exception ex)
             {

@@ -6,83 +6,120 @@ namespace CEIBIO.Presentacion.Mantenedores
     public partial class FrmMantEquipos : Form
     {
         private readonly EquipoNegocio negocio = new();
-        private readonly Mantenedor m;
+        private readonly Mantenedor mant;
 
         public FrmMantEquipos()
         {
             InitializeComponent();
-            cboTipo.Items.Clear();
-            cboTipo.Items.AddRange(EquipoNegocio.Tipos);
-            Ui.Lista(cboTipo);
-            txtCodigo.MaxLength = 10;
+            Ui.Preparar(this);
+            mant = new Mantenedor(grpDatos, btnNuevo, btnEditar, btnGuardar, btnCancelar, btnInhabilitar, dgvEquipos);
             Ui.Mayusculas(txtCodigo);
-            m = new Mantenedor(grpDatos, btnNuevo, btnEditar, btnGuardar, btnCancelar, btnInhabilitar, dgvRegistros);
-            btnBuscar.Click += (s, e) => Buscar();
-            btnNuevo.Click += (s, e) => { m.Nuevo(); txtCodigo.Focus(); };
-            btnEditar.Click += BtnEditar_Click;
-            btnGuardar.Click += BtnGuardar_Click;
-            btnCancelar.Click += (s, e) => m.Cancelar();
-            btnInhabilitar.Click += BtnInhabilitar_Click;
+            btnBuscar.Click += (s, e) => Ui.Intentar(() => Cargar(0));
+            Ui.AlPresionarEnter(txtBuscar, () => Cargar(0));
+            Ui.AlSeleccionar(dgvEquipos, Mostrar);
+            Ui.AlDobleClic(dgvEquipos, Editar);
+            btnNuevo.Click += (s, e) => Ui.Intentar(Nuevo);
+            btnEditar.Click += (s, e) => Ui.Intentar(Editar);
+            btnGuardar.Click += (s, e) => Ui.Intentar(Guardar);
+            btnCancelar.Click += (s, e) => Ui.Intentar(Cancelar);
+            btnInhabilitar.Click += (s, e) => Ui.Intentar(CambiarEstado);
             btnCerrar.Click += (s, e) => Close();
-            Ui.AlPresionarEnter(txtBuscar, Buscar);
-            Ui.AlDobleClic(dgvRegistros, () => BtnEditar_Click(null, EventArgs.Empty));
-            Ui.AlSeleccionar(dgvRegistros, MostrarEstado);
-            Load += (s, e) => Buscar();
-        }
-
-        private void MostrarEstado() => m.Estado(Ui.Seleccionado<Equipo>(dgvRegistros)?.Habilitado);
-
-        private void Buscar()
-        {
-            Ui.Intentar(() => Ui.Llenar(dgvRegistros, negocio.Listar(txtBuscar.Text), x => new object?[]
+            FormClosing += (s, e) =>
             {
-                x.Codigo, x.Nombre, x.Marca, x.Modelo, x.Tipo, x.EstadoTexto
-            }));
-            MostrarEstado();
+                if (mant.Editando && !Ui.Confirmar("Hay cambios sin guardar. ¿Desea cerrar de todos modos?")) e.Cancel = true;
+            };
+            Load += (s, e) => Ui.Intentar(() =>
+            {
+                Cargar(0);
+            });
         }
 
-        private void BtnEditar_Click(object? sender, EventArgs e)
+        private void Cargar(int id)
         {
-            var x = Ui.Seleccionado<Equipo>(dgvRegistros);
-            if (x == null) { Ui.Aviso("Seleccione un registro."); return; }
-            m.Editar(x.IdEquipo);
+            var lista = negocio.Listar(txtBuscar.Text);
+            Ui.Llenar(dgvEquipos, lista, x => new object?[] { x.Codigo, x.Nombre, x.Marca, x.Modelo, x.EstadoTexto });
+            if (id > 0 && !Ui.Seleccionar<Equipo>(dgvEquipos, x => x.IdEquipo == id) && txtBuscar.Text.Length > 0)
+            {
+                txtBuscar.Clear();
+                Cargar(id);
+                return;
+            }
+            Mostrar();
+        }
+
+        private void Mostrar()
+        {
+            if (mant.Editando) return;
+            var x = Ui.Seleccionado<Equipo>(dgvEquipos);
+            Ui.Limpiar(grpDatos);
+            mant.Estado(x?.Habilitado);
+            btnEditar.Enabled = x != null;
+            btnInhabilitar.Enabled = x != null;
+            if (x == null) return;
             txtCodigo.Text = x.Codigo;
             txtNombre.Text = x.Nombre;
             txtMarca.Text = x.Marca ?? "";
             txtModelo.Text = x.Modelo ?? "";
-            cboTipo.SelectedItem = x.Tipo;
         }
 
-        private void BtnGuardar_Click(object? sender, EventArgs e)
+        private void Nuevo()
+        {
+            mant.Nuevo();
+            txtCodigo.Focus();
+        }
+
+        private void Editar()
+        {
+            var x = Ui.Seleccionado<Equipo>(dgvEquipos);
+            if (x == null)
+            {
+                Ui.Aviso("Seleccione el registro que desea editar.");
+                return;
+            }
+            mant.Editar(x.IdEquipo);
+            txtCodigo.Focus();
+        }
+
+        private void Guardar()
         {
             var x = new Equipo
             {
-                IdEquipo = m.Id,
+                IdEquipo = mant.Id,
                 Codigo = txtCodigo.Text,
                 Nombre = txtNombre.Text,
                 Marca = txtMarca.Text,
-                Modelo = txtModelo.Text,
-                Tipo = cboTipo.Text
+                Modelo = txtModelo.Text
             };
-            if (!Ui.Mostrar(negocio.Guardar(x))) return;
-            m.Cancelar();
-            Buscar();
+            var r = negocio.Guardar(x);
+            if (!Ui.Mostrar(r)) return;
+            mant.Cancelar();
+            Cargar(r.Id);
         }
 
-        private void BtnInhabilitar_Click(object? sender, EventArgs e)
+        private void Cancelar()
         {
-            var x = Ui.Seleccionado<Equipo>(dgvRegistros);
-            if (x == null) { Ui.Aviso("Seleccione un registro."); return; }
+            mant.Cancelar();
+            Mostrar();
+        }
+
+        private void CambiarEstado()
+        {
+            var x = Ui.Seleccionado<Equipo>(dgvEquipos);
+            if (x == null)
+            {
+                Ui.Aviso("Seleccione un registro.");
+                return;
+            }
             if (x.Habilitado)
             {
-                if (!Ui.Confirmar("¿Desea inhabilitar " + "el equipo " + x.Nombre + "?")) return;
-                if (Ui.Mostrar(negocio.Inhabilitar(x.IdEquipo))) Buscar();
+                if (!Ui.Confirmar("¿Inhabilitar " + x.Nombre + "? Ya no aparecerá en las listas de selección.")) return;
+                Ui.Correcto(negocio.Inhabilitar(x.IdEquipo));
             }
             else
             {
-                if (!Ui.Confirmar("¿Desea habilitar nuevamente " + "el equipo " + x.Nombre + "?")) return;
-                if (Ui.Mostrar(negocio.Habilitar(x.IdEquipo))) Buscar();
+                Ui.Mostrar(negocio.Habilitar(x.IdEquipo));
             }
+            Cargar(x.IdEquipo);
         }
     }
 }

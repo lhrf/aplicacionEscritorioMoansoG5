@@ -1,3577 +1,1487 @@
-﻿USE CEIBIO_DB;
+USE CEIBIO_DB;
 GO
+
 SET NOCOUNT ON;
-GO
-DROP TABLE IF EXISTS #Caso, #CasoEx, #CasoRes, #CasoSec;
-CREATE TABLE #Caso (K INT PRIMARY KEY, Etapa VARCHAR(3), Dni CHAR(8), Nombres NVARCHAR(80) COLLATE DATABASE_DEFAULT, Apellidos NVARCHAR(80) COLLATE DATABASE_DEFAULT, FechaNacimiento DATE, Sexo NVARCHAR(10) COLLATE DATABASE_DEFAULT, Direccion NVARCHAR(150) COLLATE DATABASE_DEFAULT, Telefono VARCHAR(9), Domicilio BIT, Convenio NVARCHAR(120) COLLATE DATABASE_DEFAULT, Medio VARCHAR(10) COLLATE DATABASE_DEFAULT, Box VARCHAR(10) COLLATE DATABASE_DEFAULT, T0 DATETIME, TGen DATETIME, TEnt DATETIME, Contenido NVARCHAR(MAX) COLLATE DATABASE_DEFAULT);
-CREATE TABLE #CasoEx (K INT, Examen NVARCHAR(100) COLLATE DATABASE_DEFAULT, Equipo NVARCHAR(100) COLLATE DATABASE_DEFAULT);
-CREATE TABLE #CasoRes (K INT, Examen NVARCHAR(100) COLLATE DATABASE_DEFAULT, Parametro NVARCHAR(100) COLLATE DATABASE_DEFAULT, Valor NVARCHAR(100) COLLATE DATABASE_DEFAULT);
-CREATE TABLE #CasoSec (K INT, Examen NVARCHAR(100) COLLATE DATABASE_DEFAULT, Plantilla NVARCHAR(100) COLLATE DATABASE_DEFAULT, Contenido NVARCHAR(MAX) COLLATE DATABASE_DEFAULT);
-INSERT INTO #Caso VALUES
- (1, 'CUL', '45003014', N'José', N'Tafur Torres', '1980-10-10', N'Masculino', N'Jr. Dos de Mayo N° 1056, Rioja', '921048396', 0, NULL, 'EFE', '2', '2026-09-25T08:43:00', '2026-09-26T09:07:00', '2026-09-30T10:11:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
 
-Paciente: Tafur Torres, José
-DNI: 45003014    Sexo: Masculino    Edad: 45 años
-Fecha de atención: 25/09/2026
-Fecha de emisión: 26/09/2026 09:07
-
-==== INMUNOLOGÍA ====
-Aglutinaciones
-  Parámetro                   Resultado     Unidad      Referencia
-  Tífico O                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Tífico H                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico A                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico B                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Brucella                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-
-==== BIOQUÍMICA ====
-Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      7.4 *         mg/dL       8.6 - 10.3
-
-==== HEMATOLOGÍA ====
-Hemograma completo
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 14.2          g/dL        13.5 - 17.5
-  Leucocitos                  7.4           x10³/µL     4.5 - 11
-  Plaquetas                   384           x10³/µL     150 - 450
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (2, 'CUL', '43389755', N'Julio', N'Gonzales García', '1966-07-20', N'Masculino', N'Jr. Juan Pablo II N° 1563, Rioja', '976632793', 0, NULL, 'EFE', '2', '2026-09-28T08:57:00', '2026-09-29T09:14:00', '2026-09-30T10:22:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Gonzales García, Julio
-DNI: 43389755    Sexo: Masculino    Edad: 60 años
-Fecha de atención: 28/09/2026
-Fecha de emisión: 29/09/2026 09:14
-
-==== OTROS ANÁLISIS ====
-Insulina
-  Parámetro                   Resultado     Unidad      Referencia
-  Insulina                    11.0          µUI/mL      2.6 - 24.9
-
-==== PARASITOLOGÍA ====
-Reacción inflamatoria
-  Parámetro                   Resultado     Unidad      Referencia
-  Leucocitos por campo        0 a 5 por campo            0 a 5 por campo
-  Moco                        Ausente                   Ausente
-
-==== HORMONAS ====
-Testosterona total
-  Parámetro                   Resultado     Unidad      Referencia
-  Testosterona total          970 *         ng/dL       249 - 836
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (3, 'CUL', '40854102', N'Renzo', N'García Huamán', '1963-09-12', N'Masculino', N'Jr. Santo Toribio N° 1150, Rioja', '983811129', 0, NULL, 'EFE', '1', '2026-09-18T07:10:00', '2026-09-19T09:21:00', '2026-09-21T10:33:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: García Huamán, Renzo
-DNI: 40854102    Sexo: Masculino    Edad: 63 años
-Fecha de atención: 18/09/2026
-Fecha de emisión: 19/09/2026 09:21
-
-==== BIOQUÍMICA ====
-Glucosa post prandial
-  Parámetro                   Resultado     Unidad      Referencia
-  Glucosa post prandial       36            mg/dL       ≤ 140
-
-==== HEMATOLOGÍA ====
-Hemoglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 17.3          g/dL        13.5 - 17.5
-Hemograma completo
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 14.4          g/dL        13.5 - 17.5
-  Leucocitos                  12.0 *        x10³/µL     4.5 - 11
-  Plaquetas                   197           x10³/µL     150 - 450
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (4, 'CUL', '48859922', N'Juan', N'García Lozano', '1992-07-07', N'Masculino', N'Jr. Cajamarca N° 1790, Rioja', '952903651', 1, NULL, 'TAR', '2', '2026-09-30T09:53:00', '2026-10-01T09:28:00', '2026-10-02T10:44:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: García Lozano, Juan
-DNI: 48859922    Sexo: Masculino    Edad: 34 años
-Fecha de atención: 30/09/2026
-Fecha de emisión: 01/10/2026 09:28
-
-==== HORMONAS ====
-FSH
-  Parámetro                   Resultado     Unidad      Referencia
-  FSH                         5.2           mUI/mL      1.5 - 12.4
-
-==== OTROS ANÁLISIS ====
-Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            77            ng/mL       30 - 100
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (5, 'CUL', '45454619', N'Wilmer Pedro', N'Shapiama Mendoza', '2010-08-26', N'Masculino', N'Jr. Ramírez Hurtado N° 138, Rioja', '998683741', 0, NULL, 'TAR', '1', '2026-10-16T07:59:00', '2026-10-17T09:35:00', '2026-10-21T10:55:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Shapiama Mendoza, Wilmer Pedro
-DNI: 45454619    Sexo: Masculino    Edad: 16 años
-Fecha de atención: 16/10/2026
-Fecha de emisión: 17/10/2026 09:35
-
-==== HEMATOLOGÍA ====
-Hemoglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 11.3          g/dL        11 - 15.5
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (6, 'CUL', '40394627', N'Lucía', N'Vargas Pizarro', '2026-06-30', N'Femenino', N'Jr. Simón Bolívar N° 1752, Rioja', '941656833', 0, NULL, 'TAR', '3', '2026-09-16T07:52:00', '2026-09-17T09:42:00', '2026-09-19T11:06:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Vargas Pizarro, Lucía
-DNI: 40394627    Sexo: Femenino    Edad: 0 años
-Fecha de atención: 16/09/2026
-Fecha de emisión: 17/09/2026 09:42
-
-==== PERFILES ====
-Perfil recién nacido
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 21.5          g/dL        14 - 24
-  Hematocrito                 51            %           44 - 64
-  Glucosa                     90            mg/dL       40 - 100
-  Grupo sanguíneo             B                         
-  Factor Rh                   Positivo                  
-  Proteína C reactiva         3.8           mg/L        ≤ 5
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (7, 'CUL', '40615700', N'Teresa', N'Tapia Pinedo', '1974-11-08', N'Femenino', N'Jr. Cajamarca N° 138, Rioja', '983340648', 0, N'Asociación de Docentes UPN', 'EFE', '1', '2026-09-05T08:29:00', '2026-09-06T09:49:00', '2026-09-09T11:17:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Tapia Pinedo, Teresa
-DNI: 40615700    Sexo: Femenino    Edad: 51 años
-Fecha de atención: 05/09/2026
-Fecha de emisión: 06/09/2026 09:49
-
-==== CULTIVOS ====
-Cultivo de secreción vaginal
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Antibiograma                No se realizó (cultivo negativo)            
-
-==== HORMONAS ====
-Prolactina
-  Parámetro                   Resultado     Unidad      Referencia
-  Prolactina                  7.4           ng/mL       4.8 - 23.3
-
-==== HEMATOLOGÍA ====
-Tiempo de protrombina
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       12.5          s           11 - 13.5
-  INR                         0.98          índice      0.8 - 1.2
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (8, 'CUL', '48775130', N'Alberto', N'Reátegui Bardales', '2001-06-29', N'Masculino', N'Jr. Santo Toribio N° 1029, Rioja', '934357206', 0, NULL, 'EFE', '2', '2026-09-02T08:16:00', '2026-09-03T09:56:00', '2026-09-06T11:28:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Reátegui Bardales, Alberto
-DNI: 48775130    Sexo: Masculino    Edad: 25 años
-Fecha de atención: 02/09/2026
-Fecha de emisión: 03/09/2026 09:56
-
-==== PERFILES ====
-Perfil de coagulación
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       13.1          s           11 - 13.5
-  Tiempo parcial de tromboplastina30            s           25 - 35
-  Plaquetas                   255           x10³/µL     150 - 450
-  Tiempo de coagulación       7.2           min         5 - 10
-  Tiempo de sangría           2.8           min         1 - 3
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (9, 'CUL', '42956928', N'Diego Fernando', N'Reátegui Pinedo', '1973-12-21', N'Masculino', N'Jr. Faustino Maldonado N° 1455, Rioja', '958026593', 0, NULL, 'EFE', '2', '2026-09-04T07:00:00', '2026-09-05T10:03:00', '2026-09-09T11:39:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Reátegui Pinedo, Diego Fernando
-DNI: 42956928    Sexo: Masculino    Edad: 52 años
-Fecha de atención: 04/09/2026
-Fecha de emisión: 05/09/2026 10:03
-
-==== BIOQUÍMICA ====
-Fosfatasa alcalina
-  Parámetro                   Resultado     Unidad      Referencia
-  Fosfatasa alcalina          93            U/L         40 - 129
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (10, 'CUL', '42654046', N'Luis', N'Gonzales Vásquez', '1961-07-28', N'Masculino', N'Jr. Juan Pablo II N° 1486, Rioja', '917820271', 0, NULL, 'TAR', '1', '2026-09-09T07:22:00', '2026-09-10T10:10:00', '2026-09-11T11:50:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Gonzales Vásquez, Luis
-DNI: 42654046    Sexo: Masculino    Edad: 65 años
-Fecha de atención: 09/09/2026
-Fecha de emisión: 10/09/2026 10:10
-
-==== INMUNOLOGÍA ====
-Aglutinaciones
-  Parámetro                   Resultado     Unidad      Referencia
-  Tífico O                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Tífico H                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico A                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico B                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Brucella                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (11, 'CUL', '48614441', N'María', N'Guerrero Díaz', '1953-07-13', N'Femenino', N'Jr. Simón Bolívar N° 1562, Rioja', '974290249', 1, N'Asociación de Docentes UPN', 'TAR', '2', '2026-09-05T07:57:00', '2026-09-06T10:17:00', '2026-09-10T12:01:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Guerrero Díaz, María
-DNI: 48614441    Sexo: Femenino    Edad: 73 años
-Fecha de atención: 05/09/2026
-Fecha de emisión: 06/09/2026 10:17
-
-==== OTROS ANÁLISIS ====
-ANCA
-  Parámetro                   Resultado     Unidad      Referencia
-  p-ANCA                      Negativo                  Negativo
-  c-ANCA                      Positivo                  Negativo
-
-==== HEMATOLOGÍA ====
-Tiempo de coagulación y sangría
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de coagulación       11.5 *        min         5 - 10
-  Tiempo de sangría           1.7           min         1 - 3
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (12, 'CUL', '41050190', N'Carmen', N'Vásquez Guerrero', '1989-03-17', N'Femenino', N'Av. Atahualpa N° 146, Rioja', '961635369', 0, NULL, 'EFE', '2', '2026-09-23T09:16:00', '2026-09-24T10:24:00', '2026-09-26T12:12:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Vásquez Guerrero, Carmen
-DNI: 41050190    Sexo: Femenino    Edad: 37 años
-Fecha de atención: 23/09/2026
-Fecha de emisión: 24/09/2026 10:24
-
-==== PARASITOLOGÍA ====
-Gota gruesa
-  Parámetro                   Resultado     Unidad      Referencia
-  Plasmodium                  Se observan               No se observan
-
-==== HORMONAS ====
-Progesterona
-  Parámetro                   Resultado     Unidad      Referencia
-  Progesterona                13.8          ng/mL       Varía según fase del ciclo
-
-==== INMUNOLOGÍA ====
-Proteína C reactiva cuantitativa
-  Parámetro                   Resultado     Unidad      Referencia
-  Proteína C reactiva         7.7 *         mg/L        ≤ 5
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (13, 'CUL', '42637405', N'Valeria Teresa', N'Castillo Díaz', '2006-01-15', N'Femenino', N'Jr. Ramírez Hurtado N° 1605, Rioja', '955823242', 0, NULL, 'EFE', '2', '2026-10-05T09:53:00', '2026-10-06T10:31:00', '2026-10-10T12:23:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Castillo Díaz, Valeria Teresa
-DNI: 42637405    Sexo: Femenino    Edad: 20 años
-Fecha de atención: 05/10/2026
-Fecha de emisión: 06/10/2026 10:31
-
-==== MARCADORES TUMORALES ====
-CA-15.3
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-15.3                     9.8           U/mL        ≤ 30
-
-==== BIOQUÍMICA ====
-Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      8.8           mg/dL       8.6 - 10.3
-
-==== UROANÁLISIS ====
-Examen completo de orina
-  Parámetro                   Resultado     Unidad      Referencia
-  Aspecto                     Transparente              Transparente
-  Leucocitos por campo        0 a 5 por campo            0 a 5 por campo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (14, 'CUL', '44919246', N'Julio', N'Ramírez Pezo', '2008-01-20', N'Masculino', N'Jr. Cajamarca N° 306, Rioja', '982415228', 0, NULL, 'EFE', '2', '2026-10-08T09:00:00', '2026-10-09T10:38:00', '2026-10-10T12:34:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Ramírez Pezo, Julio
-DNI: 44919246    Sexo: Masculino    Edad: 18 años
-Fecha de atención: 08/10/2026
-Fecha de emisión: 09/10/2026 10:38
-
-==== INMUNOLOGÍA ====
-Grupo sanguíneo y factor Rh
-  Parámetro                   Resultado     Unidad      Referencia
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-
-==== HORMONAS ====
-LH
-  Parámetro                   Resultado     Unidad      Referencia
-  LH                          6.4           mUI/mL      1.7 - 8.6
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (15, 'CUL', '44531514', N'Luz', N'Del Águila Tafur', '1962-05-26', N'Femenino', N'Jr. Juan Pablo II N° 1067, Rioja', '954934734', 0, N'Asociación de Docentes UPN', 'EFE', '1', '2026-09-30T09:53:00', '2026-10-01T10:45:00', '2026-10-05T12:45:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Del Águila Tafur, Luz
-DNI: 44531514    Sexo: Femenino    Edad: 64 años
-Fecha de atención: 30/09/2026
-Fecha de emisión: 01/10/2026 10:45
-
-==== BIOQUÍMICA ====
-Colesterol
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol total            51            mg/dL       ≤ 200
-
-==== HEMATOLOGÍA ====
-Recuento de reticulocitos
-  Parámetro                   Resultado     Unidad      Referencia
-  Reticulocitos               1.68          %           0.5 - 2.5
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (16, 'CUL', '45920311', N'Luz María', N'Tapia Ríos', '1944-06-22', N'Femenino', N'Jr. Dos de Mayo N° 329, Rioja', '999737695', 0, NULL, 'EFE', '1', '2026-10-02T08:09:00', '2026-10-03T10:52:00', '2026-10-04T12:56:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Tapia Ríos, Luz María
-DNI: 45920311    Sexo: Femenino    Edad: 82 años
-Fecha de atención: 02/10/2026
-Fecha de emisión: 03/10/2026 10:52
-
-==== MARCADORES TUMORALES ====
-CA-15.3
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-15.3                     23.7          U/mL        ≤ 30
-
-==== HORMONAS ====
-Progesterona
-  Parámetro                   Resultado     Unidad      Referencia
-  Progesterona                15.5          ng/mL       Varía según fase del ciclo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (17, 'CUL', '46703329', N'Juan Renzo', N'Mori Ushiñahua', '2007-03-01', N'Masculino', N'Av. Atahualpa N° 784, Rioja', '921994445', 0, NULL, 'EFE', '1', '2026-10-17T08:40:00', '2026-10-18T10:59:00', '2026-10-22T13:07:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Mori Ushiñahua, Juan Renzo
-DNI: 46703329    Sexo: Masculino    Edad: 19 años
-Fecha de atención: 17/10/2026
-Fecha de emisión: 18/10/2026 10:59
-
-==== BIOQUÍMICA ====
-Triglicéridos
-  Parámetro                   Resultado     Unidad      Referencia
-  Triglicéridos               75            mg/dL       ≤ 150
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (18, 'CUL', '48618827', N'Camila', N'Rojas García', '1954-05-14', N'Femenino', N'Jr. Juan Pablo II N° 1826, Rioja', '956645095', 1, NULL, 'EFE', '1', '2026-09-05T07:00:00', '2026-09-06T09:06:00', '2026-09-10T13:18:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Rojas García, Camila
-DNI: 48618827    Sexo: Femenino    Edad: 72 años
-Fecha de atención: 05/09/2026
-Fecha de emisión: 06/09/2026 09:06
-
-==== BIOQUÍMICA ====
-Bilirrubina total y fraccionada
-  Parámetro                   Resultado     Unidad      Referencia
-  Bilirrubina total           0.40          mg/dL       0.2 - 1.2
-  Bilirrubina directa         0.11          mg/dL       ≤ 0.3
-  Bilirrubina indirecta       0.85          mg/dL       0.1 - 1
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (19, 'CUL', '41072588', N'Miguel', N'Bardales Pinedo', '2003-11-25', N'Masculino', N'Jr. Simón Bolívar N° 1928, Rioja', '923796892', 0, NULL, 'EFE', '1', '2026-10-03T09:13:00', '2026-10-04T09:13:00', '2026-10-07T13:29:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Bardales Pinedo, Miguel
-DNI: 41072588    Sexo: Masculino    Edad: 22 años
-Fecha de atención: 03/10/2026
-Fecha de emisión: 04/10/2026 09:13
-
-==== BIOQUÍMICA ====
-Fosfatasa alcalina
-  Parámetro                   Resultado     Unidad      Referencia
-  Fosfatasa alcalina          84            U/L         40 - 129
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (20, 'CUL', '44456620', N'Silvia', N'Ríos Shapiama', '1995-07-07', N'Femenino', N'Jr. Cajamarca N° 524, Rioja', '917298219', 0, NULL, 'EFE', '2', '2026-09-08T07:52:00', '2026-09-09T09:20:00', '2026-09-13T13:40:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Ríos Shapiama, Silvia
-DNI: 44456620    Sexo: Femenino    Edad: 31 años
-Fecha de atención: 08/09/2026
-Fecha de emisión: 09/09/2026 09:20
-
-==== OTROS ANÁLISIS ====
-Ácido fólico
-  Parámetro                   Resultado     Unidad      Referencia
-  Ácido fólico                19.9          ng/mL       3.9 - 26.8
-
-==== HORMONAS ====
-Ultra TSH
-  Parámetro                   Resultado     Unidad      Referencia
-  TSH                         5.4 *         µUI/mL      0.27 - 4.2
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (21, 'CUL', '41655907', N'Kevin', N'Arévalo Flores', '1992-05-10', N'Masculino', N'Jr. Juan Pablo II N° 416, Rioja', '935285223', 0, NULL, 'EFE', '1', '2026-10-31T07:49:00', '2026-11-01T09:27:00', '2026-11-02T13:51:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Arévalo Flores, Kevin
-DNI: 41655907    Sexo: Masculino    Edad: 34 años
-Fecha de atención: 31/10/2026
-Fecha de emisión: 01/11/2026 09:27
-
-==== BIOQUÍMICA ====
-Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      8.7           mg/dL       8.6 - 10.3
-
-==== PERFILES ====
-Perfil lipídico
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol total            76            mg/dL       ≤ 200
-  Triglicéridos               105           mg/dL       ≤ 150
-  Colesterol HDL              52            mg/dL       ≥ 40
-  Colesterol LDL              155 *         mg/dL       ≤ 130
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (22, 'CUL', '42750297', N'Alberto', N'Reátegui Mendoza', '1987-11-25', N'Masculino', N'Jr. Grau N° 1047, Rioja', '980205580', 0, NULL, 'EFE', '1', '2026-10-03T09:04:00', '2026-10-04T09:34:00', '2026-10-07T14:02:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Reátegui Mendoza, Alberto
-DNI: 42750297    Sexo: Masculino    Edad: 38 años
-Fecha de atención: 03/10/2026
-Fecha de emisión: 04/10/2026 09:34
-
-==== INMUNOLOGÍA ====
-Aglutinaciones
-  Parámetro                   Resultado     Unidad      Referencia
-  Tífico O                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Tífico H                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico A                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico B                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Brucella                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-
-==== BIOQUÍMICA ====
-Colesterol HDL
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol HDL              63            mg/dL       ≥ 40
-
-==== CULTIVOS ====
-Urocultivo + antibiograma
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Recuento de colonias        0             UFC/mL      ≤ 10000
-  Antibiograma                No se realizó (cultivo negativo)            
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (23, 'CUL', '42076369', N'Elena', N'Vargas Fasabi', '1957-02-07', N'Femenino', N'Jr. Santo Toribio N° 419, Rioja', '914824309', 0, NULL, 'EFE', '2', '2026-10-08T08:45:00', '2026-10-09T09:41:00', '2026-10-11T14:13:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Vargas Fasabi, Elena
-DNI: 42076369    Sexo: Femenino    Edad: 69 años
-Fecha de atención: 08/10/2026
-Fecha de emisión: 09/10/2026 09:41
-
-==== INMUNOLOGÍA ====
-Hepatitis A
-  Parámetro                   Resultado     Unidad      Referencia
-  Anti-HAV IgM                No reactivo               No reactivo
-VIH I, II y P24
-  Parámetro                   Resultado     Unidad      Referencia
-  VIH I, II y antígeno P24    No reactivo               No reactivo
-
-==== HORMONAS ====
-T4 libre
-  Parámetro                   Resultado     Unidad      Referencia
-  T4 libre                    1.65          ng/dL       0.93 - 1.7
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (24, 'CUL', '45947093', N'Silvia', N'Tafur Del Águila', '2000-05-20', N'Femenino', N'Jr. Grau N° 333, Rioja', '966421605', 0, NULL, 'EFE', '1', '2026-10-05T08:35:00', '2026-10-06T09:48:00', '2026-10-08T14:24:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Tafur Del Águila, Silvia
-DNI: 45947093    Sexo: Femenino    Edad: 26 años
-Fecha de atención: 05/10/2026
-Fecha de emisión: 06/10/2026 09:48
-
-==== HEMATOLOGÍA ====
-VSG
-  Parámetro                   Resultado     Unidad      Referencia
-  Velocidad de sedimentación  14.9          mm/h        0 - 20
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (25, 'CUL', '46816530', N'Renzo', N'Ríos Flores', '1961-07-02', N'Masculino', N'Jr. Dos de Mayo N° 688, Rioja', '985759583', 1, NULL, 'EFE', '2', '2026-10-27T09:56:00', '2026-10-28T09:55:00', '2026-10-31T14:35:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Ríos Flores, Renzo
-DNI: 46816530    Sexo: Masculino    Edad: 65 años
-Fecha de atención: 27/10/2026
-Fecha de emisión: 28/10/2026 09:55
-
-==== BIOQUÍMICA ====
-Ácido úrico
-  Parámetro                   Resultado     Unidad      Referencia
-  Ácido úrico                 6.6           mg/dL       3.4 - 7
-
-==== MARCADORES TUMORALES ====
-CA-19.9
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-19.9                     33            U/mL        ≤ 37
-
-==== PERFILES ====
-Perfil hepático
-  Parámetro                   Resultado     Unidad      Referencia
-  TGO (AST)                   4 *           U/L         5 - 40
-  TGP (ALT)                   31            U/L         5 - 41
-  Bilirrubina total           0.46          mg/dL       0.2 - 1.2
-  Bilirrubina directa         0.23          mg/dL       ≤ 0.3
-  Bilirrubina indirecta       0.59          mg/dL       0.1 - 1
-  Fosfatasa alcalina          120           U/L         40 - 129
-  Proteínas totales           6.9           g/dL        6.4 - 8.3
-  Albúmina                    4.5           g/dL        3.5 - 5.2
-  Globulina                   1.4 *         g/dL        2 - 3.5
-  GGT                         13            U/L         8 - 61
-
-==== HORMONAS ====
-Ultra TSH
-  Parámetro                   Resultado     Unidad      Referencia
-  TSH                         3.6           µUI/mL      0.27 - 4.2
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (26, 'CUL', '43777964', N'Gabriel César', N'Ushiñahua Salazar', '1991-05-11', N'Masculino', N'Av. Atahualpa N° 1824, Rioja', '991768060', 0, NULL, 'EFE', '1', '2026-09-03T09:25:00', '2026-09-04T10:02:00', '2026-09-05T14:46:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Ushiñahua Salazar, Gabriel César
-DNI: 43777964    Sexo: Masculino    Edad: 35 años
-Fecha de atención: 03/09/2026
-Fecha de emisión: 04/09/2026 10:02
-
-==== BIOQUÍMICA ====
-Glucosa basal
-  Parámetro                   Resultado     Unidad      Referencia
-  Glucosa                     83            mg/dL       70 - 100
-
-==== PARASITOLOGÍA ====
-Parasitológico simple
-  Parámetro                   Resultado     Unidad      Referencia
-  Consistencia                Formada                   
-  Parásitos                   No se observan            No se observan
-
-==== PERFILES ====
-Perfil lipídico
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol total            172           mg/dL       ≤ 200
-  Triglicéridos               76            mg/dL       ≤ 150
-  Colesterol HDL              29 *          mg/dL       ≥ 40
-  Colesterol LDL              120           mg/dL       ≤ 130
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (27, 'CUL', '47643386', N'Gabriel', N'Díaz Vásquez', '2021-10-07', N'Masculino', N'Jr. Ramírez Hurtado N° 1895, Rioja', '942099509', 0, NULL, 'EFE', '3', '2026-10-30T07:24:00', '2026-10-31T10:09:00', '2026-11-04T14:57:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Díaz Vásquez, Gabriel
-DNI: 47643386    Sexo: Masculino    Edad: 5 años
-Fecha de atención: 30/10/2026
-Fecha de emisión: 31/10/2026 10:09
-
-==== MARCADORES TUMORALES ====
-CEA (antígeno carcinoembrionario)
-  Parámetro                   Resultado     Unidad      Referencia
-  CEA                         2.5           ng/mL       ≤ 5
-
-==== HORMONAS ====
-DHEA-S
-  Parámetro                   Resultado     Unidad      Referencia
-  DHEA-S                      209           µg/dL       80 - 560
-
-==== OTROS ANÁLISIS ====
-Ferritina
-  Parámetro                   Resultado     Unidad      Referencia
-  Ferritina                   266           ng/mL       30 - 400
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (28, 'CUL', '43602007', N'Joel', N'Castillo Pizarro', '1997-12-06', N'Masculino', N'Jr. Juan Pablo II N° 1266, Rioja', '943037253', 0, NULL, 'EFE', '1', '2026-09-08T10:39:00', '2026-09-09T10:16:00', '2026-09-12T10:08:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Castillo Pizarro, Joel
-DNI: 43602007    Sexo: Masculino    Edad: 28 años
-Fecha de atención: 08/09/2026
-Fecha de emisión: 09/09/2026 10:16
-
-==== HEMATOLOGÍA ====
-Hematocrito
-  Parámetro                   Resultado     Unidad      Referencia
-  Hematocrito                 47            %           41 - 53
-
-==== MARCADORES CARDÍACOS ====
-Mioglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Mioglobina                  54            ng/mL       ≤ 70
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (29, 'CUL', '45833446', N'Pilar', N'Sánchez Reátegui', '1952-03-13', N'Femenino', N'Jr. Ramírez Hurtado N° 944, Rioja', '999530743', 0, NULL, 'TAR', '1', '2026-10-24T08:51:00', '2026-10-25T10:23:00', '2026-10-28T10:19:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Sánchez Reátegui, Pilar
-DNI: 45833446    Sexo: Femenino    Edad: 74 años
-Fecha de atención: 24/10/2026
-Fecha de emisión: 25/10/2026 10:23
-
-==== HORMONAS ====
-Antimulleriana (AMH)
-  Parámetro                   Resultado     Unidad      Referencia
-  Hormona antimulleriana      0.8           ng/mL       Varía según la edad
-
-==== OTROS ANÁLISIS ====
-Vitamina B12
-  Parámetro                   Resultado     Unidad      Referencia
-  Vitamina B12                428           pg/mL       200 - 900
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (30, 'CUL', '47470132', N'Mateo Diego', N'Gonzales Chávez', '2021-10-22', N'Masculino', N'Jr. Bolognesi N° 820, Rioja', '929261381', 0, NULL, 'EFE', '3', '2026-09-24T07:49:00', '2026-09-25T10:30:00', '2026-09-27T10:30:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Gonzales Chávez, Mateo Diego
-DNI: 47470132    Sexo: Masculino    Edad: 4 años
-Fecha de atención: 24/09/2026
-Fecha de emisión: 25/09/2026 10:30
-
-==== HORMONAS ====
-DHEA-S
-  Parámetro                   Resultado     Unidad      Referencia
-  DHEA-S                      368           µg/dL       80 - 560
-
-==== UROANÁLISIS ====
-Proteína en orina de 24 horas
-  Parámetro                   Resultado     Unidad      Referencia
-  Volumen urinario de 24 h    1312          mL          800 - 2000
-  Proteínas en orina de 24 h  43            mg/24 h     ≤ 150
-
-==== BIOQUÍMICA ====
-TGP (ALT)
-  Parámetro                   Resultado     Unidad      Referencia
-  TGP (ALT)                   16            U/L         5 - 41
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (31, 'CUL', '45049107', N'Alexis', N'Huamán Vásquez', '1984-11-27', N'Masculino', N'Jr. Libertad N° 1533, Rioja', '925168150', 0, N'Asociación de Docentes UPN', 'TAR', '1', '2026-09-19T10:36:00', '2026-09-20T10:37:00', '2026-09-23T10:41:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Huamán Vásquez, Alexis
-DNI: 45049107    Sexo: Masculino    Edad: 41 años
-Fecha de atención: 19/09/2026
-Fecha de emisión: 20/09/2026 10:37
-
-==== BIOQUÍMICA ====
-Hemoglobina glicosilada (HbA1c)
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina glicosilada     3.0 *         %           4 - 5.7
-
-==== PERFILES ====
-Perfil hepático
-  Parámetro                   Resultado     Unidad      Referencia
-  TGO (AST)                   8             U/L         5 - 40
-  TGP (ALT)                   13            U/L         5 - 41
-  Bilirrubina total           0.57          mg/dL       0.2 - 1.2
-  Bilirrubina directa         0.27          mg/dL       ≤ 0.3
-  Bilirrubina indirecta       0.53          mg/dL       0.1 - 1
-  Fosfatasa alcalina          112           U/L         40 - 129
-  Proteínas totales           7.6           g/dL        6.4 - 8.3
-  Albúmina                    5.0           g/dL        3.5 - 5.2
-  Globulina                   2.4           g/dL        2 - 3.5
-  GGT                         34            U/L         8 - 61
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (32, 'CUL', '42320019', N'Rosa Flor', N'Tafur Vargas', '1944-12-27', N'Femenino', N'Jr. Dos de Mayo N° 1744, Rioja', '944652220', 1, NULL, 'EFE', '1', '2026-09-18T10:51:00', '2026-09-19T10:44:00', '2026-09-21T10:52:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Tafur Vargas, Rosa Flor
-DNI: 42320019    Sexo: Femenino    Edad: 81 años
-Fecha de atención: 18/09/2026
-Fecha de emisión: 19/09/2026 10:44
-
-==== MARCADORES TUMORALES ====
-CA-19.9
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-19.9                     19            U/mL        ≤ 37
-
-==== OTROS ANÁLISIS ====
-Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            82            ng/mL       30 - 100
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (33, 'CUL', '45275991', N'Patricia', N'Tuanama Tafur', '2003-05-12', N'Femenino', N'Jr. Libertad N° 477, Rioja', '939116967', 0, NULL, 'EFE', '2', '2026-09-22T10:58:00', '2026-09-23T10:51:00', '2026-09-27T11:03:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Tuanama Tafur, Patricia
-DNI: 45275991    Sexo: Femenino    Edad: 23 años
-Fecha de atención: 22/09/2026
-Fecha de emisión: 23/09/2026 10:51
-
-==== BIOQUÍMICA ====
-Triglicéridos
-  Parámetro                   Resultado     Unidad      Referencia
-  Triglicéridos               142           mg/dL       ≤ 150
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (34, 'CUL', '46392716', N'Joel', N'Ríos Del Águila', '1974-06-15', N'Masculino', N'Jr. Dos de Mayo N° 1432, Rioja', '914741892', 0, NULL, 'TAR', '1', '2026-09-07T07:07:00', '2026-09-08T10:58:00', '2026-09-12T11:14:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Ríos Del Águila, Joel
-DNI: 46392716    Sexo: Masculino    Edad: 52 años
-Fecha de atención: 07/09/2026
-Fecha de emisión: 08/09/2026 10:58
-
-==== MARCADORES CARDÍACOS ====
-Mioglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Mioglobina                  36            ng/mL       ≤ 70
-
-==== CULTIVOS ====
-Urocultivo + antibiograma
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Escherichia coli            Sin crecimiento bacteriano
-  Recuento de colonias        100000 *      UFC/mL      ≤ 10000
-  Antibiograma                Sensible a nitrofurantoína y ciprofloxacino; resistente a ampicilina            
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (35, 'CUL', '48382388', N'Sebastián', N'Ushiñahua Pinedo', '2007-09-13', N'Masculino', N'Jr. Huallaga N° 125, Rioja', '951696546', 0, NULL, 'TAR', '2', '2026-10-03T09:11:00', '2026-10-04T09:05:00', '2026-10-08T11:25:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Ushiñahua Pinedo, Sebastián
-DNI: 48382388    Sexo: Masculino    Edad: 19 años
-Fecha de atención: 03/10/2026
-Fecha de emisión: 04/10/2026 09:05
-
-==== BIOQUÍMICA ====
-Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      10.0          mg/dL       8.6 - 10.3
-
-==== UROANÁLISIS ====
-Examen completo de orina
-  Parámetro                   Resultado     Unidad      Referencia
-  Aspecto                     Transparente              Transparente
-  Leucocitos por campo        0 a 5 por campo            0 a 5 por campo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (36, 'CUL', '45735312', N'Mateo', N'Pérez Ramos', '2010-11-22', N'Masculino', N'Jr. Cajamarca N° 1972, Rioja', '942635886', 0, NULL, 'EFE', '1', '2026-11-02T09:26:00', '2026-11-03T09:12:00', '2026-11-06T11:36:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Pérez Ramos, Mateo
-DNI: 45735312    Sexo: Masculino    Edad: 15 años
-Fecha de atención: 02/11/2026
-Fecha de emisión: 03/11/2026 09:12
-
-==== BIOQUÍMICA ====
-Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      9.7           mg/dL       8.6 - 10.3
-Triglicéridos
-  Parámetro                   Resultado     Unidad      Referencia
-  Triglicéridos               127           mg/dL       ≤ 150
-
-==== OTROS ANÁLISIS ====
-Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            27 *          ng/mL       30 - 100
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (37, 'CUL', '45274997', N'Óscar Carlos', N'Saavedra Del Águila', '1967-08-01', N'Masculino', N'Jr. Santo Toribio N° 1282, Rioja', '970786366', 0, N'Colegio de Ingenieros del Perú', 'TAR', '2', '2026-09-24T10:17:00', '2026-09-25T09:19:00', '2026-09-26T11:47:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Saavedra Del Águila, Óscar Carlos
-DNI: 45274997    Sexo: Masculino    Edad: 59 años
-Fecha de atención: 24/09/2026
-Fecha de emisión: 25/09/2026 09:19
-
-==== INMUNOLOGÍA ====
-Dengue (NS1, IgM - IgG)
-  Parámetro                   Resultado     Unidad      Referencia
-  Dengue NS1                  Negativo                  Negativo
-  Dengue IgM                  Negativo                  Negativo
-  Dengue IgG                  Negativo                  Negativo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (38, 'CUL', '43551052', N'Luis', N'Rojas Castillo', '2023-05-17', N'Masculino', N'Jr. Grau N° 208, Rioja', '963003900', 0, NULL, 'EFE', '3', '2026-10-17T09:41:00', '2026-10-18T09:26:00', '2026-10-22T11:58:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Rojas Castillo, Luis
-DNI: 43551052    Sexo: Masculino    Edad: 3 años
-Fecha de atención: 17/10/2026
-Fecha de emisión: 18/10/2026 09:26
-
-==== PARASITOLOGÍA ====
-Descarte de leishmaniasis
-  Parámetro                   Resultado     Unidad      Referencia
-  Amastigotes de Leishmania   No se observan            No se observan
-
-==== BIOQUÍMICA ====
-Hemoglobina glicosilada (HbA1c)
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina glicosilada     3.7 *         %           4 - 5.7
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (39, 'CUL', '43256783', N'Rocío Jimena', N'Huamán Castillo', '2010-03-07', N'Femenino', N'Jr. Cajamarca N° 1063, Rioja', '951083443', 1, NULL, 'EFE', '1', '2026-09-07T08:39:00', '2026-09-08T09:33:00', '2026-09-12T12:09:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Huamán Castillo, Rocío Jimena
-DNI: 43256783    Sexo: Femenino    Edad: 16 años
-Fecha de atención: 07/09/2026
-Fecha de emisión: 08/09/2026 09:33
-
-==== BIOQUÍMICA ====
-Colesterol
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol total            104           mg/dL       ≤ 200
-
-==== OTROS ANÁLISIS ====
-Herpes I, II (IgG/IgM)
-  Parámetro                   Resultado     Unidad      Referencia
-  Herpes I, II IgG            No reactivo               No reactivo
-  Herpes I, II IgM            No reactivo               No reactivo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (40, 'CUL', '40512593', N'Wilmer Juan', N'Vásquez Pinedo', '1983-08-08', N'Masculino', N'Jr. Grau N° 1363, Rioja', '938759903', 0, NULL, 'EFE', '2', '2026-10-30T08:51:00', '2026-10-31T09:40:00', '2026-11-01T12:20:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Vásquez Pinedo, Wilmer Juan
-DNI: 40512593    Sexo: Masculino    Edad: 43 años
-Fecha de atención: 30/10/2026
-Fecha de emisión: 31/10/2026 09:40
-
-==== CULTIVOS ====
-Cultivo de secreción uretral
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Antibiograma                No se realizó (cultivo negativo)            
-
-==== OTROS ANÁLISIS ====
-Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            38            ng/mL       30 - 100
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (41, 'CUL', '48596971', N'Carmen', N'Bardales Pérez', '2026-04-29', N'Femenino', N'Jr. Faustino Maldonado N° 1400, Rioja', '942165914', 0, NULL, 'EFE', '3', '2026-10-24T08:25:00', '2026-10-25T09:47:00', '2026-10-27T12:31:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Bardales Pérez, Carmen
-DNI: 48596971    Sexo: Femenino    Edad: 0 años
-Fecha de atención: 24/10/2026
-Fecha de emisión: 25/10/2026 09:47
-
-==== PERFILES ====
-Perfil recién nacido
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 20.5          g/dL        14 - 24
-  Hematocrito                 54            %           44 - 64
-  Glucosa                     78            mg/dL       40 - 100
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-  Proteína C reactiva         3.9           mg/L        ≤ 5
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (42, 'CUL', '44644806', N'Diego Manuel', N'Vásquez Tuanama', '1973-02-04', N'Masculino', N'Jr. Huallaga N° 1151, Rioja', '935807771', 0, NULL, 'EFE', '1', '2026-09-12T08:34:00', '2026-09-13T09:54:00', '2026-09-17T12:42:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Vásquez Tuanama, Diego Manuel
-DNI: 44644806    Sexo: Masculino    Edad: 53 años
-Fecha de atención: 12/09/2026
-Fecha de emisión: 13/09/2026 09:54
-
-==== BIOQUÍMICA ====
-GGT
-  Parámetro                   Resultado     Unidad      Referencia
-  GGT                         47            U/L         8 - 61
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (43, 'CUL', '41482358', N'Segundo', N'Fasabi Bardales', '1951-04-26', N'Masculino', N'Jr. Bolognesi N° 656, Rioja', '940697449', 0, NULL, 'TAR', '1', '2026-10-31T10:22:00', '2026-11-01T10:01:00', '2026-11-02T12:53:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Fasabi Bardales, Segundo
-DNI: 41482358    Sexo: Masculino    Edad: 75 años
-Fecha de atención: 31/10/2026
-Fecha de emisión: 01/11/2026 10:01
-
-==== BIOQUÍMICA ====
-TGP (ALT)
-  Parámetro                   Resultado     Unidad      Referencia
-  TGP (ALT)                   12            U/L         5 - 41
-
-==== HEMATOLOGÍA ====
-Tiempo de protrombina
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       13.1          s           11 - 13.5
-  INR                         1.04          índice      0.8 - 1.2
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (44, 'CUL', '43718717', N'Camila Ana', N'Díaz Vásquez', '1974-04-03', N'Femenino', N'Jr. San Martín N° 1683, Rioja', '999125283', 0, NULL, 'EFE', '1', '2026-10-13T09:22:00', '2026-10-14T10:08:00', '2026-10-18T13:04:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Díaz Vásquez, Camila Ana
-DNI: 43718717    Sexo: Femenino    Edad: 52 años
-Fecha de atención: 13/10/2026
-Fecha de emisión: 14/10/2026 10:08
-
-==== INMUNOLOGÍA ====
-Dengue (NS1, IgM - IgG)
-  Parámetro                   Resultado     Unidad      Referencia
-  Dengue NS1                  Negativo                  Negativo
-  Dengue IgM                  Negativo                  Negativo
-  Dengue IgG                  Negativo                  Negativo
-
-==== MARCADORES CARDÍACOS ====
-Mioglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Mioglobina                  83 *          ng/mL       ≤ 70
-
-==== HEMATOLOGÍA ====
-VSG
-  Parámetro                   Resultado     Unidad      Referencia
-  Velocidad de sedimentación  15.7          mm/h        0 - 20
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (45, 'CUL', '41984528', N'Ana', N'Shapiama García', '1955-08-25', N'Femenino', N'Jr. Bolognesi N° 1787, Rioja', '966114988', 0, NULL, 'EFE', '1', '2026-09-10T08:19:00', '2026-09-11T10:15:00', '2026-09-12T13:15:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Shapiama García, Ana
-DNI: 41984528    Sexo: Femenino    Edad: 71 años
-Fecha de atención: 10/09/2026
-Fecha de emisión: 11/09/2026 10:15
-
-==== INMUNOLOGÍA ====
-Proteína C reactiva cualitativa
-  Parámetro                   Resultado     Unidad      Referencia
-  Proteína C reactiva         Negativo                  Negativo
-
-==== HORMONAS ====
-T4 libre
-  Parámetro                   Resultado     Unidad      Referencia
-  T4 libre                    1.45          ng/dL       0.93 - 1.7
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (46, 'CUL', '48102509', N'Segundo Juan', N'Ramírez Panduro', '1972-04-09', N'Masculino', N'Jr. San Martín N° 207, Rioja', '956129959', 1, NULL, 'EFE', '1', '2026-09-21T08:17:00', '2026-09-22T10:22:00', '2026-09-25T13:26:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Ramírez Panduro, Segundo Juan
-DNI: 48102509    Sexo: Masculino    Edad: 54 años
-Fecha de atención: 21/09/2026
-Fecha de emisión: 22/09/2026 10:22
-
-==== MARCADORES TUMORALES ====
-CA-19.9
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-19.9                     30            U/mL        ≤ 37
-
-==== PARASITOLOGÍA ====
-Descarte de leishmaniasis
-  Parámetro                   Resultado     Unidad      Referencia
-  Amastigotes de Leishmania   No se observan            No se observan
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (47, 'CUL', '44528152', N'Óscar Jorge', N'Lozano Pezo', '1946-04-29', N'Masculino', N'Jr. Grau N° 883, Rioja', '920124499', 0, NULL, 'EFE', '2', '2026-10-08T07:38:00', '2026-10-09T10:29:00', '2026-10-13T13:37:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Lozano Pezo, Óscar Jorge
-DNI: 44528152    Sexo: Masculino    Edad: 80 años
-Fecha de atención: 08/10/2026
-Fecha de emisión: 09/10/2026 10:29
-
-==== PARASITOLOGÍA ====
-Descarte de leishmaniasis
-  Parámetro                   Resultado     Unidad      Referencia
-  Amastigotes de Leishmania   No se observan            No se observan
-
-==== INMUNOLOGÍA ====
-VIH I, II y P24
-  Parámetro                   Resultado     Unidad      Referencia
-  VIH I, II y antígeno P24    No reactivo               No reactivo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (48, 'CUL', '46198859', N'Mateo Víctor', N'Shapiama Guerrero', '1985-12-16', N'Masculino', N'Jr. Ramírez Hurtado N° 642, Rioja', '956003590', 0, NULL, 'EFE', '2', '2026-10-19T07:32:00', '2026-10-20T10:36:00', '2026-10-23T13:48:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Shapiama Guerrero, Mateo Víctor
-DNI: 46198859    Sexo: Masculino    Edad: 40 años
-Fecha de atención: 19/10/2026
-Fecha de emisión: 20/10/2026 10:36
-
-==== PARASITOLOGÍA ====
-Gota gruesa
-  Parámetro                   Resultado     Unidad      Referencia
-  Plasmodium                  No se observan            No se observan
-
-==== INMUNOLOGÍA ====
-Grupo sanguíneo y factor Rh
-  Parámetro                   Resultado     Unidad      Referencia
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (49, 'CUL', '42996336', N'Edwin', N'Gonzales Rojas', '2018-04-25', N'Masculino', N'Jr. Juan Pablo II N° 564, Rioja', '938798026', 0, NULL, 'EFE', '3', '2026-09-19T10:39:00', '2026-09-20T10:43:00', '2026-09-21T13:59:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Gonzales Rojas, Edwin
-DNI: 42996336    Sexo: Masculino    Edad: 8 años
-Fecha de atención: 19/09/2026
-Fecha de emisión: 20/09/2026 10:43
-
-==== BIOQUÍMICA ====
-Creatinina
-  Parámetro                   Resultado     Unidad      Referencia
-  Creatinina                  0.53 *        mg/dL       0.7 - 1.3
-Tolerancia a la glucosa
-  Parámetro                   Resultado     Unidad      Referencia
-  Glucosa basal               74            mg/dL       70 - 100
-  Glucosa a la 1 hora         48            mg/dL       ≤ 180
-  Glucosa a las 2 horas       85            mg/dL       ≤ 140
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (50, 'CUL', '41781842', N'Rocío', N'Fernández Salazar', '1968-09-18', N'Femenino', N'Av. Atahualpa N° 1189, Rioja', '971445490', 0, NULL, 'TAR', '2', '2026-09-18T08:05:00', '2026-09-19T10:50:00', '2026-09-22T14:10:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Fernández Salazar, Rocío
-DNI: 41781842    Sexo: Femenino    Edad: 58 años
-Fecha de atención: 18/09/2026
-Fecha de emisión: 19/09/2026 10:50
-
-==== PERFILES ====
-Perfil pre operatorio
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 19.3 *        g/dL        12 - 16
-  Hematocrito                 39            %           36 - 46
-  Leucocitos                  10.5          x10³/µL     4.5 - 11
-  Plaquetas                   303           x10³/µL     150 - 450
-  Glucosa                     81            mg/dL       70 - 100
-  Urea                        49 *          mg/dL       15 - 45
-  Creatinina                  0.61          mg/dL       0.5 - 1.1
-  VIH                         No reactivo               No reactivo
-  Sífilis                     No reactivo               No reactivo
-  HBsAg                       No reactivo               No reactivo
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-  Tiempo de coagulación       7.9           min         5 - 10
-  Tiempo de sangría           2.5           min         1 - 3
-  Examen completo de orina    Sin alteraciones            Sin alteraciones
-
-(*) Valor fuera del intervalo de referencia.
-');
-INSERT INTO #Caso VALUES
- (51, 'CUL', '44625441', N'Silvia Juana', N'Pinedo Sánchez', '1983-04-22', N'Femenino', N'Jr. Coronel Portillo N° 793, Rioja', '968263452', 0, NULL, 'EFE', '2', '2026-09-03T09:14:00', '2026-09-04T10:57:00', '2026-09-08T14:21:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Pinedo Sánchez, Silvia Juana
-DNI: 44625441    Sexo: Femenino    Edad: 43 años
-Fecha de atención: 03/09/2026
-Fecha de emisión: 04/09/2026 10:57
-
-==== OTROS ANÁLISIS ====
-ANCA
-  Parámetro                   Resultado     Unidad      Referencia
-  p-ANCA                      Negativo                  Negativo
-  c-ANCA                      Negativo                  Negativo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (52, 'CUL', '48166954', N'Elena Daniela', N'Flores Ushiñahua', '2011-02-28', N'Femenino', N'Jr. Simón Bolívar N° 1381, Rioja', '943531083', 0, NULL, 'EFE', '2', '2026-10-01T07:22:00', '2026-10-02T09:04:00', '2026-10-03T14:32:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Flores Ushiñahua, Elena Daniela
-DNI: 48166954    Sexo: Femenino    Edad: 15 años
-Fecha de atención: 01/10/2026
-Fecha de emisión: 02/10/2026 09:04
-
-==== HEMATOLOGÍA ====
-Tiempo de coagulación y sangría
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de coagulación       5.5           min         5 - 10
-  Tiempo de sangría           2.3           min         1 - 3
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (53, 'CUL', '48712364', N'Víctor', N'Torres Mori', '1979-02-12', N'Masculino', N'Jr. Huallaga N° 1808, Rioja', '999581782', 1, NULL, 'EFE', '2', '2026-09-26T07:13:00', '2026-09-27T09:11:00', '2026-09-30T14:43:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Torres Mori, Víctor
-DNI: 48712364    Sexo: Masculino    Edad: 47 años
-Fecha de atención: 26/09/2026
-Fecha de emisión: 27/09/2026 09:11
-
-==== INMUNOLOGÍA ====
-Factor reumatoide cualitativo
-  Parámetro                   Resultado     Unidad      Referencia
-  Factor reumatoide           Negativo                  Negativo
-
-==== PARASITOLOGÍA ====
-Parasitológico seriado
-  Parámetro                   Resultado     Unidad      Referencia
-  Parásitos                   No se observan            No se observan
-
-==== MARCADORES TUMORALES ====
-PSA libre
-  Parámetro                   Resultado     Unidad      Referencia
-  PSA libre                   0.87          ng/mL       
-  Relación PSA libre / total  90            %           25 - 100
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (54, 'CUL', '41278608', N'Karina', N'Tuanama Vásquez', '1966-04-28', N'Femenino', N'Jr. Juan Pablo II N° 577, Rioja', '912382525', 0, NULL, 'EFE', '1', '2026-10-10T07:21:00', '2026-10-11T09:18:00', '2026-10-12T14:54:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Tuanama Vásquez, Karina
-DNI: 41278608    Sexo: Femenino    Edad: 60 años
-Fecha de atención: 10/10/2026
-Fecha de emisión: 11/10/2026 09:18
-
-==== BIOQUÍMICA ====
-Glucosa post prandial
-  Parámetro                   Resultado     Unidad      Referencia
-  Glucosa post prandial       84            mg/dL       ≤ 140
-
-==== OTROS ANÁLISIS ====
-Helicobacter pylori antígeno en heces
-  Parámetro                   Resultado     Unidad      Referencia
-  Helicobacter pylori (antígeno)Negativo                  Negativo
-
-==== HORMONAS ====
-Progesterona
-  Parámetro                   Resultado     Unidad      Referencia
-  Progesterona                19.2          ng/mL       Varía según fase del ciclo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (55, 'CUL', '41992932', N'Sofía', N'Gonzales Tapia', '1964-10-15', N'Femenino', N'Jr. Juan Pablo II N° 1584, Rioja', '910527017', 0, NULL, 'TAR', '1', '2026-09-08T09:08:00', '2026-09-09T09:25:00', '2026-09-12T10:05:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Gonzales Tapia, Sofía
-DNI: 41992932    Sexo: Femenino    Edad: 61 años
-Fecha de atención: 08/09/2026
-Fecha de emisión: 09/09/2026 09:25
-
-==== BIOQUÍMICA ====
-Hemoglobina glicosilada (HbA1c)
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina glicosilada     4.2           %           4 - 5.7
-
-==== PARASITOLOGÍA ====
-Parasitológico seriado
-  Parámetro                   Resultado     Unidad      Referencia
-  Parásitos                   Se observan               No se observan
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (56, 'CUL', '47049222', N'Gladys', N'Reátegui Rodríguez', '1962-08-09', N'Femenino', N'Jr. Santo Toribio N° 1550, Rioja', '956433335', 0, NULL, 'EFE', '2', '2026-10-10T07:44:00', '2026-10-11T09:32:00', '2026-10-15T10:16:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Reátegui Rodríguez, Gladys
-DNI: 47049222    Sexo: Femenino    Edad: 64 años
-Fecha de atención: 10/10/2026
-Fecha de emisión: 11/10/2026 09:32
-
-==== HEMATOLOGÍA ====
-Tiempo de protrombina
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       12.4          s           11 - 13.5
-  INR                         1.17          índice      0.8 - 1.2
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (57, 'CUL', '45884019', N'Gabriel', N'Fasabi Torres', '1961-12-28', N'Masculino', N'Jr. Faustino Maldonado N° 270, Rioja', '997146726', 0, NULL, 'TAR', '2', '2026-10-10T08:50:00', '2026-10-11T09:39:00', '2026-10-14T10:27:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Fasabi Torres, Gabriel
-DNI: 45884019    Sexo: Masculino    Edad: 64 años
-Fecha de atención: 10/10/2026
-Fecha de emisión: 11/10/2026 09:39
-
-==== HEMATOLOGÍA ====
-Hematocrito
-  Parámetro                   Resultado     Unidad      Referencia
-  Hematocrito                 42            %           41 - 53
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (58, 'CUL', '47954989', N'Karina', N'Pezo Salazar', '1951-12-21', N'Femenino', N'Jr. Grau N° 414, Rioja', '910694782', 0, NULL, 'TAR', '2', '2026-10-01T10:37:00', '2026-10-02T09:46:00', '2026-10-04T10:38:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Pezo Salazar, Karina
-DNI: 47954989    Sexo: Femenino    Edad: 74 años
-Fecha de atención: 01/10/2026
-Fecha de emisión: 02/10/2026 09:46
-
-==== MARCADORES TUMORALES ====
-CA-125
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-125                      30            U/mL        ≤ 35
-
-==== HEMATOLOGÍA ====
-Tiempo de protrombina
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       13.3          s           11 - 13.5
-  INR                         1.12          índice      0.8 - 1.2
-
-==== CULTIVOS ====
-Urocultivo + antibiograma
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Recuento de colonias        100000 *      UFC/mL      ≤ 10000
-  Antibiograma                No se realizó (cultivo negativo)            
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (59, 'CUL', '45700075', N'Roxana María', N'Rojas Fasabi', '1956-04-10', N'Femenino', N'Jr. Faustino Maldonado N° 726, Rioja', '952007676', 0, NULL, 'EFE', '2', '2026-10-05T08:52:00', '2026-10-06T09:53:00', '2026-10-08T10:49:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Rojas Fasabi, Roxana María
-DNI: 45700075    Sexo: Femenino    Edad: 70 años
-Fecha de atención: 05/10/2026
-Fecha de emisión: 06/10/2026 09:53
-
-==== BIOQUÍMICA ====
-GGT
-  Parámetro                   Resultado     Unidad      Referencia
-  GGT                         17            U/L         8 - 61
-
-==== HEMATOLOGÍA ====
-Hemoglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 8.9 *         g/dL        12 - 16
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (60, 'CUL', '40327914', N'Milagros', N'Tuanama Sánchez', '1969-07-29', N'Femenino', N'Jr. Simón Bolívar N° 231, Rioja', '915682026', 1, N'Colegio de Ingenieros del Perú', 'EFE', '1', '2026-10-03T08:29:00', '2026-10-04T10:00:00', '2026-10-07T11:00:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Tuanama Sánchez, Milagros
-DNI: 40327914    Sexo: Femenino    Edad: 57 años
-Fecha de atención: 03/10/2026
-Fecha de emisión: 04/10/2026 10:00
-
-==== MARCADORES TUMORALES ====
-CA-15.3
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-15.3                     19.4          U/mL        ≤ 30
-
-==== HEMATOLOGÍA ====
-Hemograma completo
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 14.6          g/dL        12 - 16
-  Leucocitos                  5.3           x10³/µL     4.5 - 11
-  Plaquetas                   358           x10³/µL     150 - 450
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (61, 'CUL', '40149876', N'Rocío Lucía', N'Sánchez Flores', '1974-05-06', N'Femenino', N'Jr. Libertad N° 1723, Rioja', '942631705', 0, NULL, 'EFE', '1', '2026-10-06T10:59:00', '2026-10-07T10:07:00', '2026-10-10T11:11:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Sánchez Flores, Rocío Lucía
-DNI: 40149876    Sexo: Femenino    Edad: 52 años
-Fecha de atención: 06/10/2026
-Fecha de emisión: 07/10/2026 10:07
-
-==== OTROS ANÁLISIS ====
-Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            86            ng/mL       30 - 100
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (62, 'CUL', '46707171', N'Pilar', N'Bardales Lozano', '1966-05-26', N'Femenino', N'Jr. Libertad N° 1102, Rioja', '983635550', 0, NULL, 'EFE', '1', '2026-10-06T09:44:00', '2026-10-07T10:14:00', '2026-10-08T11:22:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Bardales Lozano, Pilar
-DNI: 46707171    Sexo: Femenino    Edad: 60 años
-Fecha de atención: 06/10/2026
-Fecha de emisión: 07/10/2026 10:14
-
-==== BIOQUÍMICA ====
-TGO (AST)
-  Parámetro                   Resultado     Unidad      Referencia
-  TGO (AST)                   10            U/L         5 - 40
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (63, 'CUL', '42844302', N'Juana', N'Tuanama Saavedra', '1979-06-09', N'Femenino', N'Jr. Ramírez Hurtado N° 321, Rioja', '958698390', 0, NULL, 'EFE', '2', '2026-10-16T10:35:00', '2026-10-17T10:21:00', '2026-10-20T11:33:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Tuanama Saavedra, Juana
-DNI: 42844302    Sexo: Femenino    Edad: 47 años
-Fecha de atención: 16/10/2026
-Fecha de emisión: 17/10/2026 10:21
-
-==== BIOQUÍMICA ====
-Creatinina
-  Parámetro                   Resultado     Unidad      Referencia
-  Creatinina                  0.56          mg/dL       0.5 - 1.1
-Triglicéridos
-  Parámetro                   Resultado     Unidad      Referencia
-  Triglicéridos               142           mg/dL       ≤ 150
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (64, 'CUL', '46679504', N'Rosa', N'Ramírez Castillo', '2003-12-14', N'Femenino', N'Jr. San Martín N° 482, Rioja', '978465269', 0, NULL, 'EFE', '2', '2026-09-17T08:45:00', '2026-09-18T10:28:00', '2026-09-22T11:44:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Ramírez Castillo, Rosa
-DNI: 46679504    Sexo: Femenino    Edad: 22 años
-Fecha de atención: 17/09/2026
-Fecha de emisión: 18/09/2026 10:28
-
-==== BIOQUÍMICA ====
-TGO (AST)
-  Parámetro                   Resultado     Unidad      Referencia
-  TGO (AST)                   28            U/L         5 - 40
-
-==== HEMATOLOGÍA ====
-Tiempo de protrombina
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       8.2 *         s           11 - 13.5
-  INR                         0.89          índice      0.8 - 1.2
-
-==== OTROS ANÁLISIS ====
-Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            40            ng/mL       30 - 100
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (65, 'CUL', '46924862', N'Sebastián', N'Lozano Ramos', '1953-08-28', N'Masculino', N'Jr. San Martín N° 947, Rioja', '937038026', 0, NULL, 'EFE', '2', '2026-10-05T07:51:00', '2026-10-06T10:35:00', '2026-10-10T11:55:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Lozano Ramos, Sebastián
-DNI: 46924862    Sexo: Masculino    Edad: 73 años
-Fecha de atención: 05/10/2026
-Fecha de emisión: 06/10/2026 10:35
-
-==== OTROS ANÁLISIS ====
-Ácido fólico
-  Parámetro                   Resultado     Unidad      Referencia
-  Ácido fólico                22.3          ng/mL       3.9 - 26.8
-
-==== BIOQUÍMICA ====
-Colesterol LDL
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol LDL              160 *         mg/dL       ≤ 130
-
-==== INMUNOLOGÍA ====
-Dengue (NS1, IgM - IgG)
-  Parámetro                   Resultado     Unidad      Referencia
-  Dengue NS1                  Negativo                  Negativo
-  Dengue IgM                  Negativo                  Negativo
-  Dengue IgG                  Negativo                  Negativo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (66, 'CUL', '40513464', N'Pedro', N'Pizarro Panduro', '1995-10-23', N'Masculino', N'Jr. Coronel Portillo N° 722, Rioja', '949539382', 0, NULL, 'EFE', '1', '2026-10-23T09:08:00', '2026-10-24T10:42:00', '2026-10-28T12:06:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Pizarro Panduro, Pedro
-DNI: 40513464    Sexo: Masculino    Edad: 31 años
-Fecha de atención: 23/10/2026
-Fecha de emisión: 24/10/2026 10:42
-
-==== OTROS ANÁLISIS ====
-Ferritina
-  Parámetro                   Resultado     Unidad      Referencia
-  Ferritina                   312           ng/mL       30 - 400
-
-==== PARASITOLOGÍA ====
-Gota gruesa
-  Parámetro                   Resultado     Unidad      Referencia
-  Plasmodium                  Se observan               No se observan
-
-==== MARCADORES CARDÍACOS ====
-PCR cuantitativo (cardíaco)
-  Parámetro                   Resultado     Unidad      Referencia
-  Proteína C reactiva         6.3 *         mg/L        ≤ 5
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (67, 'CUL', '43873684', N'Ricardo Wilmer', N'Shapiama Flores', '1945-08-22', N'Masculino', N'Jr. Simón Bolívar N° 1202, Rioja', '924085366', 1, NULL, 'EFE', '1', '2026-10-20T08:23:00', '2026-10-21T10:49:00', '2026-10-22T12:17:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Shapiama Flores, Ricardo Wilmer
-DNI: 43873684    Sexo: Masculino    Edad: 81 años
-Fecha de atención: 20/10/2026
-Fecha de emisión: 21/10/2026 10:49
-
-==== UROANÁLISIS ====
-Examen completo de orina
-  Parámetro                   Resultado     Unidad      Referencia
-  Aspecto                     Transparente              Transparente
-  Leucocitos por campo        0 a 5 por campo            0 a 5 por campo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (68, 'CUL', '46268953', N'Manuel Raúl', N'Saavedra Vargas', '2004-08-06', N'Masculino', N'Jr. Coronel Portillo N° 438, Rioja', '930621025', 0, NULL, 'EFE', '1', '2026-10-02T10:55:00', '2026-10-03T10:56:00', '2026-10-05T12:28:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Saavedra Vargas, Manuel Raúl
-DNI: 46268953    Sexo: Masculino    Edad: 22 años
-Fecha de atención: 02/10/2026
-Fecha de emisión: 03/10/2026 10:56
-
-==== CULTIVOS ====
-Urocultivo + antibiograma
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Recuento de colonias        0             UFC/mL      ≤ 10000
-  Antibiograma                No se realizó (cultivo negativo)            
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (69, 'CUL', '41595260', N'Patricia', N'Vásquez Lozano', '1973-01-31', N'Femenino', N'Jr. Juan Pablo II N° 555, Rioja', '927568520', 0, NULL, 'EFE', '2', '2026-10-31T08:41:00', '2026-11-01T09:03:00', '2026-11-03T12:39:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Vásquez Lozano, Patricia
-DNI: 41595260    Sexo: Femenino    Edad: 53 años
-Fecha de atención: 31/10/2026
-Fecha de emisión: 01/11/2026 09:03
-
-==== HORMONAS ====
-Ultra TSH
-  Parámetro                   Resultado     Unidad      Referencia
-  TSH                         3.1           µUI/mL      0.27 - 4.2
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (70, 'CUL', '48602416', N'Yesenia', N'Pérez Guerrero', '2004-04-06', N'Femenino', N'Jr. Grau N° 1233, Rioja', '918126743', 0, N'Asociación de Docentes UPN', 'EFE', '1', '2026-09-03T07:09:00', '2026-09-04T09:10:00', '2026-09-08T12:50:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Pérez Guerrero, Yesenia
-DNI: 48602416    Sexo: Femenino    Edad: 22 años
-Fecha de atención: 03/09/2026
-Fecha de emisión: 04/09/2026 09:10
-
-==== HORMONAS ====
-T4 libre
-  Parámetro                   Resultado     Unidad      Referencia
-  T4 libre                    0.69 *        ng/dL       0.93 - 1.7
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (71, 'ENT', '48114015', N'Milagros', N'Cárdenas Bardales', '1957-09-21', N'Femenino', N'Jr. Simón Bolívar N° 1378, Rioja', '991790752', 0, NULL, 'TAR', '1', '2026-11-04T10:56:00', '2026-11-05T09:17:00', '2026-11-06T13:01:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Cárdenas Bardales, Milagros
-DNI: 48114015    Sexo: Femenino    Edad: 69 años
-Fecha de atención: 04/11/2026
-Fecha de emisión: 05/11/2026 09:17
-
-==== OTROS ANÁLISIS ====
-Helicobacter pylori antígeno en heces
-  Parámetro                   Resultado     Unidad      Referencia
-  Helicobacter pylori (antígeno)Negativo                  Negativo
-
-==== PARASITOLOGÍA ====
-Rotavirus y adenovirus
-  Parámetro                   Resultado     Unidad      Referencia
-  Rotavirus                   Negativo                  Negativo
-  Adenovirus                  Positivo                  Negativo
-
-==== INMUNOLOGÍA ====
-Sífilis (prueba rápida)
-  Parámetro                   Resultado     Unidad      Referencia
-  Sífilis                     No reactivo               No reactivo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (72, 'ENT', '48498493', N'Pilar Valeria', N'Del Águila Mori', '1983-02-06', N'Femenino', N'Jr. Faustino Maldonado N° 724, Rioja', '995272407', 0, N'Asociación de Docentes UPN', 'EFE', '1', '2026-11-02T07:31:00', '2026-11-03T09:24:00', '2026-11-04T13:12:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Del Águila Mori, Pilar Valeria
-DNI: 48498493    Sexo: Femenino    Edad: 43 años
-Fecha de atención: 02/11/2026
-Fecha de emisión: 03/11/2026 09:24
-
-==== INMUNOLOGÍA ====
-B-HCG cualitativa
-  Parámetro                   Resultado     Unidad      Referencia
-  B-HCG                       Negativo                  Negativo
-
-==== HEMATOLOGÍA ====
-Hemograma completo
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 15.1          g/dL        12 - 16
-  Leucocitos                  9.9           x10³/µL     4.5 - 11
-  Plaquetas                   221           x10³/µL     150 - 450
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (73, 'ENT', '40901663', N'Diego Eduardo', N'García Ramírez', '1966-06-16', N'Masculino', N'Jr. Simón Bolívar N° 1190, Rioja', '939122530', 0, NULL, 'EFE', '1', '2026-11-03T07:05:00', '2026-11-04T09:31:00', '2026-11-05T13:23:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: García Ramírez, Diego Eduardo
-DNI: 40901663    Sexo: Masculino    Edad: 60 años
-Fecha de atención: 03/11/2026
-Fecha de emisión: 04/11/2026 09:31
-
-==== BIOQUÍMICA ====
-Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      10.1          mg/dL       8.6 - 10.3
-
-==== INMUNOLOGÍA ====
-Sífilis (prueba rápida)
-  Parámetro                   Resultado     Unidad      Referencia
-  Sífilis                     No reactivo               No reactivo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (74, 'ENT', '42899183', N'Edwin', N'Ushiñahua Pérez', '1959-04-03', N'Masculino', N'Av. Atahualpa N° 586, Rioja', '912557888', 0, NULL, 'EFE', '1', '2026-11-03T08:28:00', '2026-11-04T09:38:00', '2026-11-05T13:34:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Ushiñahua Pérez, Edwin
-DNI: 42899183    Sexo: Masculino    Edad: 67 años
-Fecha de atención: 03/11/2026
-Fecha de emisión: 04/11/2026 09:38
-
-==== BIOQUÍMICA ====
-Ácido úrico
-  Parámetro                   Resultado     Unidad      Referencia
-  Ácido úrico                 5.3           mg/dL       3.4 - 7
-
-==== OTROS ANÁLISIS ====
-Ferritina
-  Parámetro                   Resultado     Unidad      Referencia
-  Ferritina                   80            ng/mL       30 - 400
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (75, 'ENT', '46991302', N'Milagros', N'Díaz Pezo', '1992-09-12', N'Femenino', N'Jr. Dos de Mayo N° 242, Rioja', '944152501', 0, NULL, 'EFE', '2', '2026-11-04T09:20:00', '2026-11-05T09:45:00', '2026-11-06T13:45:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Díaz Pezo, Milagros
-DNI: 46991302    Sexo: Femenino    Edad: 34 años
-Fecha de atención: 04/11/2026
-Fecha de emisión: 05/11/2026 09:45
-
-==== HORMONAS ====
-Ultra TSH
-  Parámetro                   Resultado     Unidad      Referencia
-  TSH                         2.6           µUI/mL      0.27 - 4.2
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (76, 'DIS', '41711091', N'Pedro Fernando', N'Tapia Reátegui', '1985-04-02', N'Masculino', N'Jr. Coronel Portillo N° 535, Rioja', '951681689', 0, NULL, 'TAR', '1', '2026-11-02T08:00:00', '2026-11-03T09:52:00', '2026-11-05T13:56:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Tapia Reátegui, Pedro Fernando
-DNI: 41711091    Sexo: Masculino    Edad: 41 años
-Fecha de atención: 02/11/2026
-Fecha de emisión: 03/11/2026 09:52
-
-==== OTROS ANÁLISIS ====
-Cortisol
-  Parámetro                   Resultado     Unidad      Referencia
-  Cortisol (mañana)           5.8 *         µg/dL       6.2 - 19.4
-
-==== CULTIVOS ====
-Cultivo de semen (espermocultivo)
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Antibiograma                No se realizó (cultivo negativo)            
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (77, 'DIS', '48324933', N'Flor Diana', N'García Fernández', '1973-10-03', N'Femenino', N'Jr. Coronel Portillo N° 1725, Rioja', '980463047', 0, NULL, 'EFE', '2', '2026-11-03T10:02:00', '2026-11-04T09:59:00', '2026-11-07T14:07:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: García Fernández, Flor Diana
-DNI: 48324933    Sexo: Femenino    Edad: 53 años
-Fecha de atención: 03/11/2026
-Fecha de emisión: 04/11/2026 09:59
-
-==== MARCADORES CARDÍACOS ====
-Troponina I
-  Parámetro                   Resultado     Unidad      Referencia
-  Troponina I                 0.028         ng/mL       ≤ 0.04
-
-==== HEMATOLOGÍA ====
-VSG
-  Parámetro                   Resultado     Unidad      Referencia
-  Velocidad de sedimentación  13.9          mm/h        0 - 20
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (78, 'DIS', '42031621', N'Yesenia Norma', N'Torres Bardales', '1955-11-10', N'Femenino', N'Jr. Grau N° 496, Rioja', '991978353', 0, NULL, 'EFE', '2', '2026-11-03T10:43:00', '2026-11-04T10:06:00', '2026-11-08T14:18:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Torres Bardales, Yesenia Norma
-DNI: 42031621    Sexo: Femenino    Edad: 70 años
-Fecha de atención: 03/11/2026
-Fecha de emisión: 04/11/2026 10:06
-
-==== MARCADORES TUMORALES ====
-CA-15.3
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-15.3                     21.7          U/mL        ≤ 30
-
-==== HORMONAS ====
-Estradiol
-  Parámetro                   Resultado     Unidad      Referencia
-  Estradiol                   285           pg/mL       Varía según fase del ciclo
-
-==== INMUNOLOGÍA ====
-Factor reumatoide cualitativo
-  Parámetro                   Resultado     Unidad      Referencia
-  Factor reumatoide           Negativo                  Negativo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (79, 'DIS', '47776573', N'Patricia', N'Lozano Salazar', '1948-05-23', N'Femenino', N'Av. Atahualpa N° 503, Rioja', '956391662', 0, NULL, 'EFE', '1', '2026-11-03T10:59:00', '2026-11-04T10:13:00', '2026-11-07T14:29:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Lozano Salazar, Patricia
-DNI: 47776573    Sexo: Femenino    Edad: 78 años
-Fecha de atención: 03/11/2026
-Fecha de emisión: 04/11/2026 10:13
-
-==== HORMONAS ====
-Prolactina
-  Parámetro                   Resultado     Unidad      Referencia
-  Prolactina                  30.0 *        ng/mL       4.8 - 23.3
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (80, 'DIS', '41100376', N'Pilar', N'Chávez Tuanama', '2024-10-16', N'Femenino', N'Jr. San Martín N° 143, Rioja', '985703813', 0, NULL, 'EFE', '3', '2026-11-04T09:20:00', '2026-11-05T10:20:00', '2026-11-06T14:40:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Chávez Tuanama, Pilar
-DNI: 41100376    Sexo: Femenino    Edad: 2 años
-Fecha de atención: 04/11/2026
-Fecha de emisión: 05/11/2026 10:20
-
-==== BIOQUÍMICA ====
-Glucosa post prandial
-  Parámetro                   Resultado     Unidad      Referencia
-  Glucosa post prandial       107           mg/dL       ≤ 140
-
-==== PARASITOLOGÍA ====
-Parasitológico seriado
-  Parámetro                   Resultado     Unidad      Referencia
-  Parásitos                   No se observan            No se observan
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (81, 'PAU', '44612185', N'Eduardo', N'Bardales Sánchez', '1975-02-12', N'Masculino', N'Jr. Huallaga N° 1255, Rioja', '912552573', 0, NULL, 'EFE', '2', '2026-11-04T07:36:00', '2026-11-05T10:27:00', '2026-11-07T14:51:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Bardales Sánchez, Eduardo
-DNI: 44612185    Sexo: Masculino    Edad: 51 años
-Fecha de atención: 04/11/2026
-Fecha de emisión: 05/11/2026 10:27
-
-==== PERFILES ====
-Perfil pre operatorio
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 15.9          g/dL        13.5 - 17.5
-  Hematocrito                 48            %           41 - 53
-  Leucocitos                  9.2           x10³/µL     4.5 - 11
-  Plaquetas                   584 *         x10³/µL     150 - 450
-  Glucosa                     79            mg/dL       70 - 100
-  Urea                        33            mg/dL       15 - 45
-  Creatinina                  1.43 *        mg/dL       0.7 - 1.3
-  VIH                         Reactivo                  No reactivo
-  Sífilis                     No reactivo               No reactivo
-  HBsAg                       No reactivo               No reactivo
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-  Tiempo de coagulación       9.2           min         5 - 10
-  Tiempo de sangría           2.1           min         1 - 3
-  Examen completo de orina    Sin alteraciones            Sin alteraciones
-
-==== MARCADORES TUMORALES ====
-PSA total
-  Parámetro                   Resultado     Unidad      Referencia
-  PSA total                   1.3           ng/mL       ≤ 4
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (82, 'PAU', '40621003', N'Gladys', N'Flores Gonzales', '1997-09-24', N'Femenino', N'Jr. Simón Bolívar N° 100, Rioja', '994235078', 0, NULL, 'EFE', '1', '2026-11-04T07:41:00', '2026-11-05T10:34:00', '2026-11-09T10:02:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Flores Gonzales, Gladys
-DNI: 40621003    Sexo: Femenino    Edad: 29 años
-Fecha de atención: 04/11/2026
-Fecha de emisión: 05/11/2026 10:34
-
-==== INMUNOLOGÍA ====
-Hepatitis A
-  Parámetro                   Resultado     Unidad      Referencia
-  Anti-HAV IgM                No reactivo               No reactivo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (83, 'PAU', '44617451', N'Yesenia María', N'Ushiñahua Chávez', '1992-09-22', N'Femenino', N'Jr. Grau N° 1503, Rioja', '959967578', 0, N'Asociación de Docentes UPN', 'EFE', '2', '2026-11-03T08:08:00', '2026-11-04T10:41:00', '2026-11-06T10:13:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Ushiñahua Chávez, Yesenia María
-DNI: 44617451    Sexo: Femenino    Edad: 34 años
-Fecha de atención: 03/11/2026
-Fecha de emisión: 04/11/2026 10:41
-
-==== BIOQUÍMICA ====
-Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      10.1          mg/dL       8.6 - 10.3
-
-==== MARCADORES CARDÍACOS ====
-Mioglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Mioglobina                  41            ng/mL       ≤ 70
-
-==== PARASITOLOGÍA ====
-Parasitológico simple
-  Parámetro                   Resultado     Unidad      Referencia
-  Consistencia                Blanda                    
-  Parásitos                   No se observan            No se observan
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (84, 'REV', '41019376', N'César Carlos', N'Pinedo Reátegui', '2003-10-01', N'Masculino', N'Jr. Dos de Mayo N° 1762, Rioja', '997967144', 0, NULL, 'EFE', '2', '2026-11-03T10:41:00', '2026-11-04T10:48:00', '2026-11-06T10:24:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Pinedo Reátegui, César Carlos
-DNI: 41019376    Sexo: Masculino    Edad: 23 años
-Fecha de atención: 03/11/2026
-Fecha de emisión: 04/11/2026 10:48
-
-==== INMUNOLOGÍA ====
-VIH I, II y P24
-  Parámetro                   Resultado     Unidad      Referencia
-  VIH I, II y antígeno P24    No reactivo               No reactivo
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (85, 'REV', '40587885', N'Lucía Pilar', N'Bardales Castillo', '2011-12-06', N'Femenino', N'Jr. Santo Toribio N° 1941, Rioja', '957061132', 0, NULL, 'TAR', '1', '2026-11-03T10:50:00', '2026-11-04T10:55:00', '2026-11-08T10:35:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Bardales Castillo, Lucía Pilar
-DNI: 40587885    Sexo: Femenino    Edad: 14 años
-Fecha de atención: 03/11/2026
-Fecha de emisión: 04/11/2026 10:55
-
-==== HORMONAS ====
-FSH
-  Parámetro                   Resultado     Unidad      Referencia
-  FSH                         3.6           mUI/mL      Varía según fase del ciclo
-
-==== PARASITOLOGÍA ====
-Gota gruesa
-  Parámetro                   Resultado     Unidad      Referencia
-  Plasmodium                  No se observan            No se observan
-Parasitológico seriado
-  Parámetro                   Resultado     Unidad      Referencia
-  Parásitos                   No se observan            No se observan
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (86, 'REV', '44580055', N'Alexis', N'Reátegui Sánchez', '1952-06-25', N'Masculino', N'Jr. Huallaga N° 599, Rioja', '921578091', 0, NULL, 'TAR', '2', '2026-11-02T09:47:00', '2026-11-03T09:02:00', '2026-11-06T10:46:00', N'LABORATORIO CLÍNICO CEIBIO S.A.C.
-REPORTE CLÍNICO - Atención {AT} - Versión 1
-
-Paciente: Reátegui Sánchez, Alexis
-DNI: 44580055    Sexo: Masculino    Edad: 74 años
-Fecha de atención: 02/11/2026
-Fecha de emisión: 03/11/2026 09:02
-
-==== MARCADORES TUMORALES ====
-CEA (antígeno carcinoembrionario)
-  Parámetro                   Resultado     Unidad      Referencia
-  CEA                         1.7           ng/mL       ≤ 5
-
-==== BIOQUÍMICA ====
-Urea
-  Parámetro                   Resultado     Unidad      Referencia
-  Urea                        28            mg/dL       15 - 45
-
-(*) Valor fuera del intervalo de referencia.
-'),
- (87, 'LIS', '43022142', N'Alberto', N'Pezo Pinedo', '1958-08-05', N'Masculino', N'Jr. Santo Toribio N° 1362, Rioja', '959355565', 0, N'Asociación de Docentes UPN', 'EFE', '1', '2026-11-07T08:48:00', NULL, NULL, NULL),
- (88, 'LIS', '43813283', N'Milagros Gladys', N'Pinedo García', '1960-09-27', N'Femenino', N'Jr. Simón Bolívar N° 489, Rioja', '929907408', 0, NULL, 'EFE', '2', '2026-11-06T07:17:00', NULL, NULL, NULL),
- (89, 'LIS', '48880678', N'Sofía', N'Arévalo Mori', '1947-12-21', N'Femenino', N'Jr. Faustino Maldonado N° 467, Rioja', '936279360', 0, NULL, 'EFE', '2', '2026-11-06T09:32:00', NULL, NULL, NULL),
- (90, 'LIS', '42678955', N'Hugo', N'Huamán Pizarro', '1971-03-17', N'Masculino', N'Jr. San Martín N° 1669, Rioja', '917066245', 0, NULL, 'TAR', '1', '2026-11-07T10:07:00', NULL, NULL, NULL),
- (91, 'PVA', '41200847', N'Jorge', N'Ramírez Ruiz', '1949-08-13', N'Masculino', N'Jr. Cajamarca N° 668, Rioja', '981570564', 0, NULL, 'EFE', '2', '2026-11-05T09:59:00', NULL, NULL, NULL),
- (92, 'PVA', '41712731', N'Norma', N'Ushiñahua Castillo', '1963-06-09', N'Femenino', N'Jr. Juan Pablo II N° 316, Rioja', '927366962', 0, NULL, 'TAR', '2', '2026-11-06T08:47:00', NULL, NULL, NULL),
- (93, 'PVA', '48097222', N'Alberto', N'Castillo Rojas', '1951-05-30', N'Masculino', N'Jr. Libertad N° 570, Rioja', '943998433', 0, NULL, 'EFE', '1', '2026-11-06T09:24:00', NULL, NULL, NULL),
- (94, 'PVA', '48994719', N'Flor', N'Castillo Sánchez', '2000-01-29', N'Femenino', N'Jr. Juan Pablo II N° 970, Rioja', '923790489', 0, N'Colegio de Ingenieros del Perú', 'EFE', '1', '2026-11-06T08:25:00', NULL, NULL, NULL),
- (95, 'RRA', '41394590', N'Kevin', N'Ushiñahua Lozano', '1952-09-08', N'Masculino', N'Jr. Coronel Portillo N° 1738, Rioja', '991248204', 0, NULL, 'EFE', '1', '2026-11-06T09:33:00', NULL, NULL, NULL),
- (96, 'RRA', '48832499', N'Daniela', N'Flores Pizarro', '2005-02-02', N'Femenino', N'Jr. Coronel Portillo N° 370, Rioja', '932871379', 0, NULL, 'EFE', '2', '2026-11-07T07:51:00', NULL, NULL, NULL),
- (97, 'RRA', '40667945', N'Lucía', N'Ruiz Tuanama', '1961-06-25', N'Femenino', N'Jr. Huallaga N° 1366, Rioja', '949142144', 0, NULL, 'EFE', '1', '2026-11-05T07:48:00', NULL, NULL, NULL),
- (98, 'REC', '48320490', N'Teresa Gladys', N'Rodríguez García', '2001-02-26', N'Femenino', N'Jr. Coronel Portillo N° 161, Rioja', '948089196', 0, NULL, 'EFE', '1', '2026-11-06T10:35:00', NULL, NULL, NULL),
- (99, 'REC', '43478348', N'Karina', N'Fasabi Del Águila', '1984-01-18', N'Femenino', N'Jr. Santo Toribio N° 1953, Rioja', '943373024', 0, NULL, 'TAR', '1', '2026-11-07T08:46:00', NULL, NULL, NULL),
- (100, 'REC', '47723750', N'Joel', N'Lozano Fernández', '1994-01-25', N'Masculino', N'Jr. Coronel Portillo N° 1678, Rioja', '952743157', 0, NULL, 'EFE', '2', '2026-11-05T07:50:00', NULL, NULL, NULL);
-INSERT INTO #CasoEx VALUES
- (1, N'Aglutinaciones', N'Microscopio binocular'),
- (1, N'Calcio sérico', N'Analizador bioquímico'),
- (1, N'Hemograma completo', N'Analizador hematológico'),
- (2, N'Insulina', N'Analizador de inmunoensayo'),
- (2, N'Reacción inflamatoria', N'Microscopio binocular'),
- (2, N'Testosterona total', N'Microscopio binocular'),
- (3, N'Glucosa post prandial', N'Analizador bioquímico'),
- (3, N'Hemoglobina', N'Analizador hematológico'),
- (3, N'Hemograma completo', N'Analizador hematológico'),
- (4, N'FSH', N'Analizador de inmunoensayo'),
- (4, N'Vitamina D', N'Analizador de inmunoensayo'),
- (5, N'Hemoglobina', N'Analizador hematológico'),
- (6, N'Perfil recién nacido', N'Analizador bioquímico'),
- (7, N'Cultivo de secreción vaginal', N'Microscopio binocular'),
- (7, N'Prolactina', N'Analizador de inmunoensayo'),
- (7, N'Tiempo de protrombina', N'Analizador hematológico'),
- (8, N'Perfil de coagulación', N'Analizador bioquímico'),
- (9, N'Fosfatasa alcalina', N'Analizador bioquímico'),
- (10, N'Aglutinaciones', N'Microscopio binocular'),
- (11, N'ANCA', N'Analizador de inmunoensayo'),
- (11, N'Tiempo de coagulación y sangría', N'Microscopio binocular'),
- (12, N'Gota gruesa', N'Microscopio binocular'),
- (12, N'Progesterona', N'Analizador de inmunoensayo'),
- (12, N'Proteína C reactiva cuantitativa', N'Analizador de inmunoensayo'),
- (13, N'CA-15.3', N'Analizador de inmunoensayo'),
- (13, N'Calcio sérico', N'Analizador bioquímico'),
- (13, N'Examen completo de orina', N'Microscopio binocular'),
- (14, N'Grupo sanguíneo y factor Rh', N'Microscopio binocular'),
- (14, N'LH', N'Analizador de inmunoensayo'),
- (15, N'Colesterol', N'Analizador bioquímico'),
- (15, N'Recuento de reticulocitos', N'Microscopio binocular'),
- (16, N'CA-15.3', N'Analizador de inmunoensayo'),
- (16, N'Progesterona', N'Analizador de inmunoensayo'),
- (17, N'Triglicéridos', N'Analizador bioquímico'),
- (18, N'Bilirrubina total y fraccionada', N'Analizador bioquímico'),
- (19, N'Fosfatasa alcalina', N'Analizador bioquímico'),
- (20, N'Ácido fólico', N'Analizador de inmunoensayo'),
- (20, N'Ultra TSH', N'Analizador de inmunoensayo'),
- (21, N'Calcio sérico', N'Analizador bioquímico'),
- (21, N'Perfil lipídico', N'Analizador bioquímico'),
- (22, N'Aglutinaciones', N'Microscopio binocular'),
- (22, N'Colesterol HDL', N'Analizador bioquímico'),
- (22, N'Urocultivo + antibiograma', N'Analizador bioquímico'),
- (23, N'Hepatitis A', N'Analizador de inmunoensayo'),
- (23, N'T4 libre', N'Analizador de inmunoensayo'),
- (23, N'VIH I, II y P24', N'Analizador de inmunoensayo'),
- (24, N'VSG', N'Microscopio binocular'),
- (25, N'Ácido úrico', N'Analizador bioquímico'),
- (25, N'CA-19.9', N'Analizador de inmunoensayo'),
- (25, N'Perfil hepático', N'Analizador de inmunoensayo'),
- (25, N'Ultra TSH', N'Analizador de inmunoensayo'),
- (26, N'Glucosa basal', N'Analizador bioquímico'),
- (26, N'Parasitológico simple', N'Microscopio binocular'),
- (26, N'Perfil lipídico', N'Microscopio binocular'),
- (27, N'CEA (antígeno carcinoembrionario)', N'Analizador de inmunoensayo'),
- (27, N'DHEA-S', N'Analizador de inmunoensayo'),
- (27, N'Ferritina', N'Analizador de inmunoensayo'),
- (28, N'Hematocrito', N'Analizador hematológico'),
- (28, N'Mioglobina', N'Analizador de inmunoensayo'),
- (29, N'Antimulleriana (AMH)', N'Analizador de inmunoensayo'),
- (29, N'Vitamina B12', N'Analizador de inmunoensayo'),
- (30, N'DHEA-S', N'Analizador de inmunoensayo'),
- (30, N'Proteína en orina de 24 horas', N'Microscopio binocular'),
- (30, N'TGP (ALT)', N'Analizador bioquímico'),
- (31, N'Hemoglobina glicosilada (HbA1c)', N'Analizador bioquímico'),
- (31, N'Perfil hepático', N'Analizador bioquímico'),
- (32, N'CA-19.9', N'Analizador de inmunoensayo'),
- (32, N'Vitamina D', N'Analizador de inmunoensayo'),
- (33, N'Triglicéridos', N'Analizador bioquímico'),
- (34, N'Mioglobina', N'Analizador de inmunoensayo'),
- (34, N'Urocultivo + antibiograma', N'Microscopio binocular'),
- (35, N'Calcio sérico', N'Analizador bioquímico'),
- (35, N'Examen completo de orina', N'Microscopio binocular'),
- (36, N'Calcio sérico', N'Analizador bioquímico'),
- (36, N'Triglicéridos', N'Analizador de inmunoensayo'),
- (36, N'Vitamina D', N'Analizador de inmunoensayo'),
- (37, N'Dengue (NS1, IgM - IgG)', N'Microscopio binocular'),
- (38, N'Descarte de leishmaniasis', N'Microscopio binocular'),
- (38, N'Hemoglobina glicosilada (HbA1c)', N'Analizador bioquímico'),
- (39, N'Colesterol', N'Analizador bioquímico'),
- (39, N'Herpes I, II (IgG/IgM)', N'Analizador de inmunoensayo'),
- (40, N'Cultivo de secreción uretral', N'Microscopio binocular'),
- (40, N'Vitamina D', N'Analizador de inmunoensayo'),
- (41, N'Perfil recién nacido', N'Analizador bioquímico'),
- (42, N'GGT', N'Analizador bioquímico'),
- (43, N'TGP (ALT)', N'Analizador bioquímico'),
- (43, N'Tiempo de protrombina', N'Analizador hematológico'),
- (44, N'Dengue (NS1, IgM - IgG)', N'Microscopio binocular'),
- (44, N'Mioglobina', N'Analizador de inmunoensayo'),
- (44, N'VSG', N'Analizador de inmunoensayo'),
- (45, N'Proteína C reactiva cualitativa', N'Microscopio binocular'),
- (45, N'T4 libre', N'Analizador de inmunoensayo'),
- (46, N'CA-19.9', N'Analizador de inmunoensayo'),
- (46, N'Descarte de leishmaniasis', N'Microscopio binocular'),
- (47, N'Descarte de leishmaniasis', N'Microscopio binocular'),
- (47, N'VIH I, II y P24', N'Analizador de inmunoensayo'),
- (48, N'Gota gruesa', N'Microscopio binocular'),
- (48, N'Grupo sanguíneo y factor Rh', N'Microscopio binocular'),
- (49, N'Creatinina', N'Analizador bioquímico'),
- (49, N'Tolerancia a la glucosa', N'Analizador bioquímico'),
- (50, N'Perfil pre operatorio', N'Analizador bioquímico'),
- (51, N'ANCA', N'Analizador de inmunoensayo'),
- (52, N'Tiempo de coagulación y sangría', N'Microscopio binocular'),
- (53, N'Factor reumatoide cualitativo', N'Microscopio binocular'),
- (53, N'Parasitológico seriado', N'Analizador de inmunoensayo'),
- (53, N'PSA libre', N'Analizador de inmunoensayo'),
- (54, N'Glucosa post prandial', N'Analizador bioquímico'),
- (54, N'Helicobacter pylori antígeno en heces', N'Microscopio binocular'),
- (54, N'Progesterona', N'Analizador de inmunoensayo'),
- (55, N'Hemoglobina glicosilada (HbA1c)', N'Analizador bioquímico'),
- (55, N'Parasitológico seriado', N'Microscopio binocular'),
- (56, N'Tiempo de protrombina', N'Analizador hematológico'),
- (57, N'Hematocrito', N'Analizador hematológico'),
- (58, N'CA-125', N'Analizador de inmunoensayo'),
- (58, N'Tiempo de protrombina', N'Analizador hematológico'),
- (58, N'Urocultivo + antibiograma', N'Microscopio binocular'),
- (59, N'GGT', N'Analizador bioquímico'),
- (59, N'Hemoglobina', N'Analizador hematológico'),
- (60, N'CA-15.3', N'Analizador de inmunoensayo'),
- (60, N'Hemograma completo', N'Analizador hematológico'),
- (61, N'Vitamina D', N'Analizador de inmunoensayo'),
- (62, N'TGO (AST)', N'Analizador bioquímico'),
- (63, N'Creatinina', N'Analizador bioquímico'),
- (63, N'Triglicéridos', N'Analizador bioquímico'),
- (64, N'TGO (AST)', N'Analizador bioquímico'),
- (64, N'Tiempo de protrombina', N'Analizador hematológico'),
- (64, N'Vitamina D', N'Analizador de inmunoensayo'),
- (65, N'Ácido fólico', N'Analizador de inmunoensayo'),
- (65, N'Colesterol LDL', N'Analizador bioquímico'),
- (65, N'Dengue (NS1, IgM - IgG)', N'Microscopio binocular'),
- (66, N'Ferritina', N'Analizador de inmunoensayo'),
- (66, N'Gota gruesa', N'Microscopio binocular'),
- (66, N'PCR cuantitativo (cardíaco)', N'Microscopio binocular'),
- (67, N'Examen completo de orina', N'Microscopio binocular'),
- (68, N'Urocultivo + antibiograma', N'Microscopio binocular'),
- (69, N'Ultra TSH', N'Analizador de inmunoensayo'),
- (70, N'T4 libre', N'Analizador de inmunoensayo'),
- (71, N'Helicobacter pylori antígeno en heces', N'Microscopio binocular'),
- (71, N'Rotavirus y adenovirus', N'Microscopio binocular'),
- (71, N'Sífilis (prueba rápida)', N'Microscopio binocular'),
- (72, N'B-HCG cualitativa', N'Microscopio binocular'),
- (72, N'Hemograma completo', N'Analizador hematológico'),
- (73, N'Calcio sérico', N'Analizador bioquímico'),
- (73, N'Sífilis (prueba rápida)', N'Microscopio binocular'),
- (74, N'Ácido úrico', N'Analizador bioquímico'),
- (74, N'Ferritina', N'Analizador de inmunoensayo'),
- (75, N'Ultra TSH', N'Analizador de inmunoensayo'),
- (76, N'Cortisol', N'Analizador de inmunoensayo'),
- (76, N'Cultivo de semen (espermocultivo)', N'Microscopio binocular'),
- (77, N'Troponina I', N'Analizador de inmunoensayo'),
- (77, N'VSG', N'Microscopio binocular'),
- (78, N'CA-15.3', N'Analizador de inmunoensayo'),
- (78, N'Estradiol', N'Microscopio binocular'),
- (78, N'Factor reumatoide cualitativo', N'Microscopio binocular'),
- (79, N'Prolactina', N'Analizador de inmunoensayo'),
- (80, N'Glucosa post prandial', N'Analizador bioquímico'),
- (80, N'Parasitológico seriado', N'Microscopio binocular'),
- (81, N'Perfil pre operatorio', N'Analizador bioquímico'),
- (81, N'PSA total', N'Analizador de inmunoensayo'),
- (82, N'Hepatitis A', N'Analizador de inmunoensayo'),
- (83, N'Calcio sérico', N'Analizador bioquímico'),
- (83, N'Mioglobina', N'Analizador de inmunoensayo'),
- (83, N'Parasitológico simple', N'Microscopio binocular'),
- (84, N'VIH I, II y P24', N'Analizador de inmunoensayo'),
- (85, N'FSH', N'Analizador de inmunoensayo'),
- (85, N'Gota gruesa', N'Microscopio binocular'),
- (85, N'Parasitológico seriado', N'Microscopio binocular'),
- (86, N'CEA (antígeno carcinoembrionario)', N'Analizador de inmunoensayo'),
- (86, N'Urea', N'Analizador bioquímico'),
- (87, N'Hemograma completo', N'Analizador hematológico'),
- (87, N'Vitamina B12', N'Analizador de inmunoensayo'),
- (88, N'Grupo sanguíneo y factor Rh', N'Microscopio binocular'),
- (88, N'TGO (AST)', N'Analizador bioquímico'),
- (89, N'DHEA-S', N'Analizador de inmunoensayo'),
- (90, N'Ferritina', N'Analizador de inmunoensayo'),
- (90, N'PSA libre', N'Analizador de inmunoensayo'),
- (91, N'Factor reumatoide cualitativo', N'Microscopio binocular'),
- (91, N'Perfil lipídico', N'Analizador bioquímico'),
- (92, N'Calcio sérico', N'Analizador bioquímico'),
- (92, N'Gota gruesa', N'Microscopio binocular'),
- (93, N'CK-MB', N'Analizador de inmunoensayo'),
- (94, N'Dengue (NS1, IgM - IgG)', N'Microscopio binocular'),
- (94, N'Grupo sanguíneo y factor Rh', N'Analizador hematológico'),
- (94, N'Hemograma completo', N'Analizador de inmunoensayo'),
- (94, N'VIH I, II y P24', N'Analizador de inmunoensayo'),
- (95, N'Vitamina D', N'Analizador de inmunoensayo'),
- (96, N'AFP (alfa feto proteína)', N'Analizador de inmunoensayo'),
- (97, N'Ferritina', N'Analizador de inmunoensayo'),
- (97, N'Grupo sanguíneo y factor Rh', N'Microscopio binocular'),
- (97, N'T4 total', N'Microscopio binocular'),
- (98, N'Cultivo de secreción vaginal', N'Microscopio binocular'),
- (99, N'Albúmina', N'Analizador bioquímico'),
- (99, N'Grupo sanguíneo y factor Rh', N'Microscopio binocular'),
- (99, N'Parasitológico seriado', N'Microscopio binocular'),
- (100, N'Gota gruesa', N'Microscopio binocular'),
- (100, N'T4 libre', N'Analizador de inmunoensayo');
-INSERT INTO #CasoRes VALUES
- (1, N'Aglutinaciones', N'Tífico O', N'Negativo (menor a 1/80)'),
- (1, N'Aglutinaciones', N'Tífico H', N'Negativo (menor a 1/80)'),
- (1, N'Aglutinaciones', N'Paratífico A', N'Negativo (menor a 1/80)'),
- (1, N'Aglutinaciones', N'Paratífico B', N'Negativo (menor a 1/80)'),
- (1, N'Aglutinaciones', N'Brucella', N'Negativo (menor a 1/80)'),
- (1, N'Calcio sérico', N'Calcio', N'7.4'),
- (1, N'Hemograma completo', N'Hemoglobina', N'14.2'),
- (1, N'Hemograma completo', N'Leucocitos', N'7.4'),
- (1, N'Hemograma completo', N'Plaquetas', N'384'),
- (2, N'Insulina', N'Insulina', N'11.0'),
- (2, N'Reacción inflamatoria', N'Leucocitos por campo', N'0 a 5 por campo'),
- (2, N'Reacción inflamatoria', N'Moco', N'Ausente'),
- (2, N'Testosterona total', N'Testosterona total', N'970'),
- (3, N'Glucosa post prandial', N'Glucosa post prandial', N'36'),
- (3, N'Hemoglobina', N'Hemoglobina', N'17.3'),
- (3, N'Hemograma completo', N'Hemoglobina', N'14.4'),
- (3, N'Hemograma completo', N'Leucocitos', N'12.0'),
- (3, N'Hemograma completo', N'Plaquetas', N'197'),
- (4, N'FSH', N'FSH', N'5.2'),
- (4, N'Vitamina D', N'25-OH vitamina D', N'77'),
- (5, N'Hemoglobina', N'Hemoglobina', N'11.3'),
- (6, N'Perfil recién nacido', N'Hemoglobina', N'21.5'),
- (6, N'Perfil recién nacido', N'Hematocrito', N'51'),
- (6, N'Perfil recién nacido', N'Glucosa', N'90'),
- (6, N'Perfil recién nacido', N'Grupo sanguíneo', N'B'),
- (6, N'Perfil recién nacido', N'Factor Rh', N'Positivo'),
- (6, N'Perfil recién nacido', N'Proteína C reactiva', N'3.8'),
- (7, N'Cultivo de secreción vaginal', N'Germen aislado', N'Sin crecimiento bacteriano'),
- (7, N'Cultivo de secreción vaginal', N'Antibiograma', N'No se realizó (cultivo negativo)'),
- (7, N'Prolactina', N'Prolactina', N'7.4'),
- (7, N'Tiempo de protrombina', N'Tiempo de protrombina', N'12.5'),
- (7, N'Tiempo de protrombina', N'INR', N'0.98'),
- (8, N'Perfil de coagulación', N'Tiempo de protrombina', N'13.1'),
- (8, N'Perfil de coagulación', N'Tiempo parcial de tromboplastina', N'30'),
- (8, N'Perfil de coagulación', N'Plaquetas', N'255'),
- (8, N'Perfil de coagulación', N'Tiempo de coagulación', N'7.2'),
- (8, N'Perfil de coagulación', N'Tiempo de sangría', N'2.8'),
- (9, N'Fosfatasa alcalina', N'Fosfatasa alcalina', N'93'),
- (10, N'Aglutinaciones', N'Tífico O', N'Negativo (menor a 1/80)'),
- (10, N'Aglutinaciones', N'Tífico H', N'Negativo (menor a 1/80)'),
- (10, N'Aglutinaciones', N'Paratífico A', N'Negativo (menor a 1/80)'),
- (10, N'Aglutinaciones', N'Paratífico B', N'Negativo (menor a 1/80)'),
- (10, N'Aglutinaciones', N'Brucella', N'Negativo (menor a 1/80)'),
- (11, N'ANCA', N'p-ANCA', N'Negativo'),
- (11, N'ANCA', N'c-ANCA', N'Positivo'),
- (11, N'Tiempo de coagulación y sangría', N'Tiempo de coagulación', N'11.5'),
- (11, N'Tiempo de coagulación y sangría', N'Tiempo de sangría', N'1.7'),
- (12, N'Gota gruesa', N'Plasmodium', N'Se observan'),
- (12, N'Progesterona', N'Progesterona', N'13.8'),
- (12, N'Proteína C reactiva cuantitativa', N'Proteína C reactiva', N'7.7'),
- (13, N'CA-15.3', N'CA-15.3', N'9.8'),
- (13, N'Calcio sérico', N'Calcio', N'8.8'),
- (13, N'Examen completo de orina', N'Aspecto', N'Transparente'),
- (13, N'Examen completo de orina', N'Leucocitos por campo', N'0 a 5 por campo'),
- (14, N'Grupo sanguíneo y factor Rh', N'Grupo sanguíneo', N'O'),
- (14, N'Grupo sanguíneo y factor Rh', N'Factor Rh', N'Positivo'),
- (14, N'LH', N'LH', N'6.4'),
- (15, N'Colesterol', N'Colesterol total', N'51'),
- (15, N'Recuento de reticulocitos', N'Reticulocitos', N'1.68'),
- (16, N'CA-15.3', N'CA-15.3', N'23.7'),
- (16, N'Progesterona', N'Progesterona', N'15.5'),
- (17, N'Triglicéridos', N'Triglicéridos', N'75'),
- (18, N'Bilirrubina total y fraccionada', N'Bilirrubina total', N'0.40'),
- (18, N'Bilirrubina total y fraccionada', N'Bilirrubina directa', N'0.11'),
- (18, N'Bilirrubina total y fraccionada', N'Bilirrubina indirecta', N'0.85'),
- (19, N'Fosfatasa alcalina', N'Fosfatasa alcalina', N'84'),
- (20, N'Ácido fólico', N'Ácido fólico', N'19.9'),
- (20, N'Ultra TSH', N'TSH', N'5.4'),
- (21, N'Calcio sérico', N'Calcio', N'8.7'),
- (21, N'Perfil lipídico', N'Colesterol total', N'76'),
- (21, N'Perfil lipídico', N'Triglicéridos', N'105'),
- (21, N'Perfil lipídico', N'Colesterol HDL', N'52'),
- (21, N'Perfil lipídico', N'Colesterol LDL', N'155'),
- (22, N'Aglutinaciones', N'Tífico O', N'Negativo (menor a 1/80)'),
- (22, N'Aglutinaciones', N'Tífico H', N'Negativo (menor a 1/80)'),
- (22, N'Aglutinaciones', N'Paratífico A', N'Negativo (menor a 1/80)'),
- (22, N'Aglutinaciones', N'Paratífico B', N'Negativo (menor a 1/80)'),
- (22, N'Aglutinaciones', N'Brucella', N'Negativo (menor a 1/80)'),
- (22, N'Colesterol HDL', N'Colesterol HDL', N'63'),
- (22, N'Urocultivo + antibiograma', N'Germen aislado', N'Sin crecimiento bacteriano'),
- (22, N'Urocultivo + antibiograma', N'Recuento de colonias', N'0'),
- (22, N'Urocultivo + antibiograma', N'Antibiograma', N'No se realizó (cultivo negativo)'),
- (23, N'Hepatitis A', N'Anti-HAV IgM', N'No reactivo'),
- (23, N'T4 libre', N'T4 libre', N'1.65'),
- (23, N'VIH I, II y P24', N'VIH I, II y antígeno P24', N'No reactivo'),
- (24, N'VSG', N'Velocidad de sedimentación', N'14.9'),
- (25, N'Ácido úrico', N'Ácido úrico', N'6.6'),
- (25, N'CA-19.9', N'CA-19.9', N'33'),
- (25, N'Perfil hepático', N'TGO (AST)', N'4'),
- (25, N'Perfil hepático', N'TGP (ALT)', N'31'),
- (25, N'Perfil hepático', N'Bilirrubina total', N'0.46'),
- (25, N'Perfil hepático', N'Bilirrubina directa', N'0.23'),
- (25, N'Perfil hepático', N'Bilirrubina indirecta', N'0.59'),
- (25, N'Perfil hepático', N'Fosfatasa alcalina', N'120'),
- (25, N'Perfil hepático', N'Proteínas totales', N'6.9'),
- (25, N'Perfil hepático', N'Albúmina', N'4.5'),
- (25, N'Perfil hepático', N'Globulina', N'1.4'),
- (25, N'Perfil hepático', N'GGT', N'13'),
- (25, N'Ultra TSH', N'TSH', N'3.6'),
- (26, N'Glucosa basal', N'Glucosa', N'83'),
- (26, N'Parasitológico simple', N'Consistencia', N'Formada'),
- (26, N'Parasitológico simple', N'Parásitos', N'No se observan'),
- (26, N'Perfil lipídico', N'Colesterol total', N'172'),
- (26, N'Perfil lipídico', N'Triglicéridos', N'76'),
- (26, N'Perfil lipídico', N'Colesterol HDL', N'29'),
- (26, N'Perfil lipídico', N'Colesterol LDL', N'120'),
- (27, N'CEA (antígeno carcinoembrionario)', N'CEA', N'2.5'),
- (27, N'DHEA-S', N'DHEA-S', N'209'),
- (27, N'Ferritina', N'Ferritina', N'266'),
- (28, N'Hematocrito', N'Hematocrito', N'47'),
- (28, N'Mioglobina', N'Mioglobina', N'54'),
- (29, N'Antimulleriana (AMH)', N'Hormona antimulleriana', N'0.8'),
- (29, N'Vitamina B12', N'Vitamina B12', N'428'),
- (30, N'DHEA-S', N'DHEA-S', N'368'),
- (30, N'Proteína en orina de 24 horas', N'Volumen urinario de 24 h', N'1312'),
- (30, N'Proteína en orina de 24 horas', N'Proteínas en orina de 24 h', N'43'),
- (30, N'TGP (ALT)', N'TGP (ALT)', N'16'),
- (31, N'Hemoglobina glicosilada (HbA1c)', N'Hemoglobina glicosilada', N'3.0'),
- (31, N'Perfil hepático', N'TGO (AST)', N'8'),
- (31, N'Perfil hepático', N'TGP (ALT)', N'13'),
- (31, N'Perfil hepático', N'Bilirrubina total', N'0.57'),
- (31, N'Perfil hepático', N'Bilirrubina directa', N'0.27'),
- (31, N'Perfil hepático', N'Bilirrubina indirecta', N'0.53'),
- (31, N'Perfil hepático', N'Fosfatasa alcalina', N'112'),
- (31, N'Perfil hepático', N'Proteínas totales', N'7.6'),
- (31, N'Perfil hepático', N'Albúmina', N'5.0'),
- (31, N'Perfil hepático', N'Globulina', N'2.4'),
- (31, N'Perfil hepático', N'GGT', N'34'),
- (32, N'CA-19.9', N'CA-19.9', N'19'),
- (32, N'Vitamina D', N'25-OH vitamina D', N'82'),
- (33, N'Triglicéridos', N'Triglicéridos', N'142'),
- (34, N'Mioglobina', N'Mioglobina', N'36'),
- (34, N'Urocultivo + antibiograma', N'Germen aislado', N'Escherichia coli'),
- (34, N'Urocultivo + antibiograma', N'Recuento de colonias', N'100000'),
- (34, N'Urocultivo + antibiograma', N'Antibiograma', N'Sensible a nitrofurantoína y ciprofloxacino; resistente a ampicilina'),
- (35, N'Calcio sérico', N'Calcio', N'10.0'),
- (35, N'Examen completo de orina', N'Aspecto', N'Transparente'),
- (35, N'Examen completo de orina', N'Leucocitos por campo', N'0 a 5 por campo'),
- (36, N'Calcio sérico', N'Calcio', N'9.7'),
- (36, N'Triglicéridos', N'Triglicéridos', N'127'),
- (36, N'Vitamina D', N'25-OH vitamina D', N'27'),
- (37, N'Dengue (NS1, IgM - IgG)', N'Dengue NS1', N'Negativo'),
- (37, N'Dengue (NS1, IgM - IgG)', N'Dengue IgM', N'Negativo'),
- (37, N'Dengue (NS1, IgM - IgG)', N'Dengue IgG', N'Negativo'),
- (38, N'Descarte de leishmaniasis', N'Amastigotes de Leishmania', N'No se observan'),
- (38, N'Hemoglobina glicosilada (HbA1c)', N'Hemoglobina glicosilada', N'3.7'),
- (39, N'Colesterol', N'Colesterol total', N'104'),
- (39, N'Herpes I, II (IgG/IgM)', N'Herpes I, II IgG', N'No reactivo'),
- (39, N'Herpes I, II (IgG/IgM)', N'Herpes I, II IgM', N'No reactivo'),
- (40, N'Cultivo de secreción uretral', N'Germen aislado', N'Sin crecimiento bacteriano'),
- (40, N'Cultivo de secreción uretral', N'Antibiograma', N'No se realizó (cultivo negativo)'),
- (40, N'Vitamina D', N'25-OH vitamina D', N'38'),
- (41, N'Perfil recién nacido', N'Hemoglobina', N'20.5'),
- (41, N'Perfil recién nacido', N'Hematocrito', N'54'),
- (41, N'Perfil recién nacido', N'Glucosa', N'78'),
- (41, N'Perfil recién nacido', N'Grupo sanguíneo', N'O'),
- (41, N'Perfil recién nacido', N'Factor Rh', N'Positivo'),
- (41, N'Perfil recién nacido', N'Proteína C reactiva', N'3.9'),
- (42, N'GGT', N'GGT', N'47'),
- (43, N'TGP (ALT)', N'TGP (ALT)', N'12'),
- (43, N'Tiempo de protrombina', N'Tiempo de protrombina', N'13.1'),
- (43, N'Tiempo de protrombina', N'INR', N'1.04'),
- (44, N'Dengue (NS1, IgM - IgG)', N'Dengue NS1', N'Negativo'),
- (44, N'Dengue (NS1, IgM - IgG)', N'Dengue IgM', N'Negativo'),
- (44, N'Dengue (NS1, IgM - IgG)', N'Dengue IgG', N'Negativo'),
- (44, N'Mioglobina', N'Mioglobina', N'83'),
- (44, N'VSG', N'Velocidad de sedimentación', N'15.7'),
- (45, N'Proteína C reactiva cualitativa', N'Proteína C reactiva', N'Negativo'),
- (45, N'T4 libre', N'T4 libre', N'1.45'),
- (46, N'CA-19.9', N'CA-19.9', N'30'),
- (46, N'Descarte de leishmaniasis', N'Amastigotes de Leishmania', N'No se observan'),
- (47, N'Descarte de leishmaniasis', N'Amastigotes de Leishmania', N'No se observan'),
- (47, N'VIH I, II y P24', N'VIH I, II y antígeno P24', N'No reactivo'),
- (48, N'Gota gruesa', N'Plasmodium', N'No se observan'),
- (48, N'Grupo sanguíneo y factor Rh', N'Grupo sanguíneo', N'O'),
- (48, N'Grupo sanguíneo y factor Rh', N'Factor Rh', N'Positivo'),
- (49, N'Creatinina', N'Creatinina', N'0.53'),
- (49, N'Tolerancia a la glucosa', N'Glucosa basal', N'74'),
- (49, N'Tolerancia a la glucosa', N'Glucosa a la 1 hora', N'48'),
- (49, N'Tolerancia a la glucosa', N'Glucosa a las 2 horas', N'85'),
- (50, N'Perfil pre operatorio', N'Hemoglobina', N'19.3'),
- (50, N'Perfil pre operatorio', N'Hematocrito', N'39'),
- (50, N'Perfil pre operatorio', N'Leucocitos', N'10.5'),
- (50, N'Perfil pre operatorio', N'Plaquetas', N'303'),
- (50, N'Perfil pre operatorio', N'Glucosa', N'81'),
- (50, N'Perfil pre operatorio', N'Urea', N'49'),
- (50, N'Perfil pre operatorio', N'Creatinina', N'0.61'),
- (50, N'Perfil pre operatorio', N'VIH', N'No reactivo'),
- (50, N'Perfil pre operatorio', N'Sífilis', N'No reactivo'),
- (50, N'Perfil pre operatorio', N'HBsAg', N'No reactivo'),
- (50, N'Perfil pre operatorio', N'Grupo sanguíneo', N'O'),
- (50, N'Perfil pre operatorio', N'Factor Rh', N'Positivo'),
- (50, N'Perfil pre operatorio', N'Tiempo de coagulación', N'7.9'),
- (50, N'Perfil pre operatorio', N'Tiempo de sangría', N'2.5'),
- (50, N'Perfil pre operatorio', N'Examen completo de orina', N'Sin alteraciones'),
- (51, N'ANCA', N'p-ANCA', N'Negativo'),
- (51, N'ANCA', N'c-ANCA', N'Negativo'),
- (52, N'Tiempo de coagulación y sangría', N'Tiempo de coagulación', N'5.5'),
- (52, N'Tiempo de coagulación y sangría', N'Tiempo de sangría', N'2.3'),
- (53, N'Factor reumatoide cualitativo', N'Factor reumatoide', N'Negativo');
-INSERT INTO #CasoRes VALUES
- (53, N'Parasitológico seriado', N'Parásitos', N'No se observan'),
- (53, N'PSA libre', N'PSA libre', N'0.87'),
- (53, N'PSA libre', N'Relación PSA libre / total', N'90'),
- (54, N'Glucosa post prandial', N'Glucosa post prandial', N'84'),
- (54, N'Helicobacter pylori antígeno en heces', N'Helicobacter pylori (antígeno)', N'Negativo'),
- (54, N'Progesterona', N'Progesterona', N'19.2'),
- (55, N'Hemoglobina glicosilada (HbA1c)', N'Hemoglobina glicosilada', N'4.2'),
- (55, N'Parasitológico seriado', N'Parásitos', N'Se observan'),
- (56, N'Tiempo de protrombina', N'Tiempo de protrombina', N'12.4'),
- (56, N'Tiempo de protrombina', N'INR', N'1.17'),
- (57, N'Hematocrito', N'Hematocrito', N'42'),
- (58, N'CA-125', N'CA-125', N'30'),
- (58, N'Tiempo de protrombina', N'Tiempo de protrombina', N'13.3'),
- (58, N'Tiempo de protrombina', N'INR', N'1.12'),
- (58, N'Urocultivo + antibiograma', N'Germen aislado', N'Sin crecimiento bacteriano'),
- (58, N'Urocultivo + antibiograma', N'Recuento de colonias', N'100000'),
- (58, N'Urocultivo + antibiograma', N'Antibiograma', N'No se realizó (cultivo negativo)'),
- (59, N'GGT', N'GGT', N'17'),
- (59, N'Hemoglobina', N'Hemoglobina', N'8.9'),
- (60, N'CA-15.3', N'CA-15.3', N'19.4'),
- (60, N'Hemograma completo', N'Hemoglobina', N'14.6'),
- (60, N'Hemograma completo', N'Leucocitos', N'5.3'),
- (60, N'Hemograma completo', N'Plaquetas', N'358'),
- (61, N'Vitamina D', N'25-OH vitamina D', N'86'),
- (62, N'TGO (AST)', N'TGO (AST)', N'10'),
- (63, N'Creatinina', N'Creatinina', N'0.56'),
- (63, N'Triglicéridos', N'Triglicéridos', N'142'),
- (64, N'TGO (AST)', N'TGO (AST)', N'28'),
- (64, N'Tiempo de protrombina', N'Tiempo de protrombina', N'8.2'),
- (64, N'Tiempo de protrombina', N'INR', N'0.89'),
- (64, N'Vitamina D', N'25-OH vitamina D', N'40'),
- (65, N'Ácido fólico', N'Ácido fólico', N'22.3'),
- (65, N'Colesterol LDL', N'Colesterol LDL', N'160'),
- (65, N'Dengue (NS1, IgM - IgG)', N'Dengue NS1', N'Negativo'),
- (65, N'Dengue (NS1, IgM - IgG)', N'Dengue IgM', N'Negativo'),
- (65, N'Dengue (NS1, IgM - IgG)', N'Dengue IgG', N'Negativo'),
- (66, N'Ferritina', N'Ferritina', N'312'),
- (66, N'Gota gruesa', N'Plasmodium', N'Se observan'),
- (66, N'PCR cuantitativo (cardíaco)', N'Proteína C reactiva', N'6.3'),
- (67, N'Examen completo de orina', N'Aspecto', N'Transparente'),
- (67, N'Examen completo de orina', N'Leucocitos por campo', N'0 a 5 por campo'),
- (68, N'Urocultivo + antibiograma', N'Germen aislado', N'Sin crecimiento bacteriano'),
- (68, N'Urocultivo + antibiograma', N'Recuento de colonias', N'0'),
- (68, N'Urocultivo + antibiograma', N'Antibiograma', N'No se realizó (cultivo negativo)'),
- (69, N'Ultra TSH', N'TSH', N'3.1'),
- (70, N'T4 libre', N'T4 libre', N'0.69'),
- (71, N'Helicobacter pylori antígeno en heces', N'Helicobacter pylori (antígeno)', N'Negativo'),
- (71, N'Rotavirus y adenovirus', N'Rotavirus', N'Negativo'),
- (71, N'Rotavirus y adenovirus', N'Adenovirus', N'Positivo'),
- (71, N'Sífilis (prueba rápida)', N'Sífilis', N'No reactivo'),
- (72, N'B-HCG cualitativa', N'B-HCG', N'Negativo'),
- (72, N'Hemograma completo', N'Hemoglobina', N'15.1'),
- (72, N'Hemograma completo', N'Leucocitos', N'9.9'),
- (72, N'Hemograma completo', N'Plaquetas', N'221'),
- (73, N'Calcio sérico', N'Calcio', N'10.1'),
- (73, N'Sífilis (prueba rápida)', N'Sífilis', N'No reactivo'),
- (74, N'Ácido úrico', N'Ácido úrico', N'5.3'),
- (74, N'Ferritina', N'Ferritina', N'80'),
- (75, N'Ultra TSH', N'TSH', N'2.6'),
- (76, N'Cortisol', N'Cortisol (mañana)', N'5.8'),
- (76, N'Cultivo de semen (espermocultivo)', N'Germen aislado', N'Sin crecimiento bacteriano'),
- (76, N'Cultivo de semen (espermocultivo)', N'Antibiograma', N'No se realizó (cultivo negativo)'),
- (77, N'Troponina I', N'Troponina I', N'0.028'),
- (77, N'VSG', N'Velocidad de sedimentación', N'13.9'),
- (78, N'CA-15.3', N'CA-15.3', N'21.7'),
- (78, N'Estradiol', N'Estradiol', N'285'),
- (78, N'Factor reumatoide cualitativo', N'Factor reumatoide', N'Negativo'),
- (79, N'Prolactina', N'Prolactina', N'30.0'),
- (80, N'Glucosa post prandial', N'Glucosa post prandial', N'107'),
- (80, N'Parasitológico seriado', N'Parásitos', N'No se observan'),
- (81, N'Perfil pre operatorio', N'Hemoglobina', N'15.9'),
- (81, N'Perfil pre operatorio', N'Hematocrito', N'48'),
- (81, N'Perfil pre operatorio', N'Leucocitos', N'9.2'),
- (81, N'Perfil pre operatorio', N'Plaquetas', N'584'),
- (81, N'Perfil pre operatorio', N'Glucosa', N'79'),
- (81, N'Perfil pre operatorio', N'Urea', N'33'),
- (81, N'Perfil pre operatorio', N'Creatinina', N'1.43'),
- (81, N'Perfil pre operatorio', N'VIH', N'Reactivo'),
- (81, N'Perfil pre operatorio', N'Sífilis', N'No reactivo'),
- (81, N'Perfil pre operatorio', N'HBsAg', N'No reactivo'),
- (81, N'Perfil pre operatorio', N'Grupo sanguíneo', N'O'),
- (81, N'Perfil pre operatorio', N'Factor Rh', N'Positivo'),
- (81, N'Perfil pre operatorio', N'Tiempo de coagulación', N'9.2'),
- (81, N'Perfil pre operatorio', N'Tiempo de sangría', N'2.1'),
- (81, N'Perfil pre operatorio', N'Examen completo de orina', N'Sin alteraciones'),
- (81, N'PSA total', N'PSA total', N'1.3'),
- (82, N'Hepatitis A', N'Anti-HAV IgM', N'No reactivo'),
- (83, N'Calcio sérico', N'Calcio', N'10.1'),
- (83, N'Mioglobina', N'Mioglobina', N'41'),
- (83, N'Parasitológico simple', N'Consistencia', N'Blanda'),
- (83, N'Parasitológico simple', N'Parásitos', N'No se observan'),
- (84, N'VIH I, II y P24', N'VIH I, II y antígeno P24', N'No reactivo'),
- (85, N'FSH', N'FSH', N'3.6'),
- (85, N'Gota gruesa', N'Plasmodium', N'No se observan'),
- (85, N'Parasitológico seriado', N'Parásitos', N'No se observan'),
- (86, N'CEA (antígeno carcinoembrionario)', N'CEA', N'1.7'),
- (86, N'Urea', N'Urea', N'28'),
- (87, N'Hemograma completo', N'Hemoglobina', N'14.0'),
- (87, N'Hemograma completo', N'Leucocitos', N'10.0'),
- (87, N'Hemograma completo', N'Plaquetas', N'263'),
- (87, N'Vitamina B12', N'Vitamina B12', N'248'),
- (88, N'Grupo sanguíneo y factor Rh', N'Grupo sanguíneo', N'O'),
- (88, N'Grupo sanguíneo y factor Rh', N'Factor Rh', N'Positivo'),
- (88, N'TGO (AST)', N'TGO (AST)', N'18'),
- (89, N'DHEA-S', N'DHEA-S', N'333'),
- (90, N'Ferritina', N'Ferritina', N'144'),
- (90, N'PSA libre', N'PSA libre', N'0.62'),
- (90, N'PSA libre', N'Relación PSA libre / total', N'36'),
- (91, N'Factor reumatoide cualitativo', N'Factor reumatoide', N'Negativo'),
- (91, N'Perfil lipídico', N'Colesterol total', N'176'),
- (91, N'Perfil lipídico', N'Triglicéridos', N'123'),
- (91, N'Perfil lipídico', N'Colesterol HDL', N'45'),
- (91, N'Perfil lipídico', N'Colesterol LDL', N'94'),
- (92, N'Calcio sérico', N'Calcio', N'9.1'),
- (92, N'Gota gruesa', N'Plasmodium', N'No se observan'),
- (93, N'CK-MB', N'CK-MB', N'11.6'),
- (94, N'Dengue (NS1, IgM - IgG)', N'Dengue NS1', N'Negativo'),
- (94, N'Dengue (NS1, IgM - IgG)', N'Dengue IgM', N'Negativo'),
- (94, N'Dengue (NS1, IgM - IgG)', N'Dengue IgG', N'Negativo'),
- (94, N'Grupo sanguíneo y factor Rh', N'Grupo sanguíneo', N'B'),
- (94, N'Grupo sanguíneo y factor Rh', N'Factor Rh', N'Positivo'),
- (94, N'Hemograma completo', N'Hemoglobina', N'13.8'),
- (94, N'Hemograma completo', N'Leucocitos', N'6.7'),
- (94, N'Hemograma completo', N'Plaquetas', N'251'),
- (94, N'VIH I, II y P24', N'VIH I, II y antígeno P24', N'No reactivo'),
- (95, N'Vitamina D', N'25-OH vitamina D', N'69'),
- (96, N'AFP (alfa feto proteína)', N'AFP', N'2.7'),
- (97, N'Ferritina', N'Ferritina', N'35'),
- (97, N'Grupo sanguíneo y factor Rh', N'Grupo sanguíneo', N'O'),
- (97, N'Grupo sanguíneo y factor Rh', N'Factor Rh', N'Positivo'),
- (97, N'T4 total', N'T4 total', N'12.1'),
- (98, N'Cultivo de secreción vaginal', N'Germen aislado', N'Sin crecimiento bacteriano'),
- (98, N'Cultivo de secreción vaginal', N'Antibiograma', N'No se realizó (cultivo negativo)'),
- (99, N'Albúmina', N'Albúmina', N'4.0'),
- (99, N'Grupo sanguíneo y factor Rh', N'Grupo sanguíneo', N'O'),
- (99, N'Grupo sanguíneo y factor Rh', N'Factor Rh', N'Positivo'),
- (99, N'Parasitológico seriado', N'Parásitos', N'No se observan'),
- (100, N'Gota gruesa', N'Plasmodium', N'No se observan'),
- (100, N'T4 libre', N'T4 libre', N'1.40');
-INSERT INTO #CasoSec VALUES
- (1, N'Aglutinaciones', N'Inmunología', N'Aglutinaciones
-  Parámetro                   Resultado     Unidad      Referencia
-  Tífico O                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Tífico H                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico A                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico B                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Brucella                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-'),
- (1, N'Calcio sérico', N'Bioquímica', N'Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      7.4 *         mg/dL       8.6 - 10.3
-'),
- (1, N'Hemograma completo', N'Hematología', N'Hemograma completo
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 14.2          g/dL        13.5 - 17.5
-  Leucocitos                  7.4           x10³/µL     4.5 - 11
-  Plaquetas                   384           x10³/µL     150 - 450
-'),
- (2, N'Insulina', N'Otros análisis', N'Insulina
-  Parámetro                   Resultado     Unidad      Referencia
-  Insulina                    11.0          µUI/mL      2.6 - 24.9
-'),
- (2, N'Reacción inflamatoria', N'Parasitología', N'Reacción inflamatoria
-  Parámetro                   Resultado     Unidad      Referencia
-  Leucocitos por campo        0 a 5 por campo            0 a 5 por campo
-  Moco                        Ausente                   Ausente
-'),
- (2, N'Testosterona total', N'Hormonas', N'Testosterona total
-  Parámetro                   Resultado     Unidad      Referencia
-  Testosterona total          970 *         ng/dL       249 - 836
-'),
- (3, N'Glucosa post prandial', N'Bioquímica', N'Glucosa post prandial
-  Parámetro                   Resultado     Unidad      Referencia
-  Glucosa post prandial       36            mg/dL       ≤ 140
-'),
- (3, N'Hemoglobina', N'Hematología', N'Hemoglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 17.3          g/dL        13.5 - 17.5
-'),
- (3, N'Hemograma completo', N'Hematología', N'Hemograma completo
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 14.4          g/dL        13.5 - 17.5
-  Leucocitos                  12.0 *        x10³/µL     4.5 - 11
-  Plaquetas                   197           x10³/µL     150 - 450
-'),
- (4, N'FSH', N'Hormonas', N'FSH
-  Parámetro                   Resultado     Unidad      Referencia
-  FSH                         5.2           mUI/mL      1.5 - 12.4
-'),
- (4, N'Vitamina D', N'Otros análisis', N'Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            77            ng/mL       30 - 100
-'),
- (5, N'Hemoglobina', N'Hematología', N'Hemoglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 11.3          g/dL        11 - 15.5
-'),
- (6, N'Perfil recién nacido', N'Perfiles', N'Perfil recién nacido
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 21.5          g/dL        14 - 24
-  Hematocrito                 51            %           44 - 64
-  Glucosa                     90            mg/dL       40 - 100
-  Grupo sanguíneo             B                         
-  Factor Rh                   Positivo                  
-  Proteína C reactiva         3.8           mg/L        ≤ 5
-'),
- (7, N'Cultivo de secreción vaginal', N'Cultivos', N'Cultivo de secreción vaginal
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Antibiograma                No se realizó (cultivo negativo)            
-'),
- (7, N'Prolactina', N'Hormonas', N'Prolactina
-  Parámetro                   Resultado     Unidad      Referencia
-  Prolactina                  7.4           ng/mL       4.8 - 23.3
-'),
- (7, N'Tiempo de protrombina', N'Hematología', N'Tiempo de protrombina
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       12.5          s           11 - 13.5
-  INR                         0.98          índice      0.8 - 1.2
-'),
- (8, N'Perfil de coagulación', N'Perfiles', N'Perfil de coagulación
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       13.1          s           11 - 13.5
-  Tiempo parcial de tromboplastina30            s           25 - 35
-  Plaquetas                   255           x10³/µL     150 - 450
-  Tiempo de coagulación       7.2           min         5 - 10
-  Tiempo de sangría           2.8           min         1 - 3
-'),
- (9, N'Fosfatasa alcalina', N'Bioquímica', N'Fosfatasa alcalina
-  Parámetro                   Resultado     Unidad      Referencia
-  Fosfatasa alcalina          93            U/L         40 - 129
-'),
- (10, N'Aglutinaciones', N'Inmunología', N'Aglutinaciones
-  Parámetro                   Resultado     Unidad      Referencia
-  Tífico O                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Tífico H                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico A                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico B                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Brucella                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-'),
- (11, N'ANCA', N'Otros análisis', N'ANCA
-  Parámetro                   Resultado     Unidad      Referencia
-  p-ANCA                      Negativo                  Negativo
-  c-ANCA                      Positivo                  Negativo
-'),
- (11, N'Tiempo de coagulación y sangría', N'Hematología', N'Tiempo de coagulación y sangría
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de coagulación       11.5 *        min         5 - 10
-  Tiempo de sangría           1.7           min         1 - 3
-'),
- (12, N'Gota gruesa', N'Parasitología', N'Gota gruesa
-  Parámetro                   Resultado     Unidad      Referencia
-  Plasmodium                  Se observan               No se observan
-'),
- (12, N'Progesterona', N'Hormonas', N'Progesterona
-  Parámetro                   Resultado     Unidad      Referencia
-  Progesterona                13.8          ng/mL       Varía según fase del ciclo
-'),
- (12, N'Proteína C reactiva cuantitativa', N'Inmunología', N'Proteína C reactiva cuantitativa
-  Parámetro                   Resultado     Unidad      Referencia
-  Proteína C reactiva         7.7 *         mg/L        ≤ 5
-'),
- (13, N'CA-15.3', N'Marcadores tumorales', N'CA-15.3
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-15.3                     9.8           U/mL        ≤ 30
-'),
- (13, N'Calcio sérico', N'Bioquímica', N'Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      8.8           mg/dL       8.6 - 10.3
-'),
- (13, N'Examen completo de orina', N'Uroanálisis', N'Examen completo de orina
-  Parámetro                   Resultado     Unidad      Referencia
-  Aspecto                     Transparente              Transparente
-  Leucocitos por campo        0 a 5 por campo            0 a 5 por campo
-'),
- (14, N'Grupo sanguíneo y factor Rh', N'Inmunología', N'Grupo sanguíneo y factor Rh
-  Parámetro                   Resultado     Unidad      Referencia
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-'),
- (14, N'LH', N'Hormonas', N'LH
-  Parámetro                   Resultado     Unidad      Referencia
-  LH                          6.4           mUI/mL      1.7 - 8.6
-'),
- (15, N'Colesterol', N'Bioquímica', N'Colesterol
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol total            51            mg/dL       ≤ 200
-'),
- (15, N'Recuento de reticulocitos', N'Hematología', N'Recuento de reticulocitos
-  Parámetro                   Resultado     Unidad      Referencia
-  Reticulocitos               1.68          %           0.5 - 2.5
-'),
- (16, N'CA-15.3', N'Marcadores tumorales', N'CA-15.3
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-15.3                     23.7          U/mL        ≤ 30
-'),
- (16, N'Progesterona', N'Hormonas', N'Progesterona
-  Parámetro                   Resultado     Unidad      Referencia
-  Progesterona                15.5          ng/mL       Varía según fase del ciclo
-'),
- (17, N'Triglicéridos', N'Bioquímica', N'Triglicéridos
-  Parámetro                   Resultado     Unidad      Referencia
-  Triglicéridos               75            mg/dL       ≤ 150
-'),
- (18, N'Bilirrubina total y fraccionada', N'Bioquímica', N'Bilirrubina total y fraccionada
-  Parámetro                   Resultado     Unidad      Referencia
-  Bilirrubina total           0.40          mg/dL       0.2 - 1.2
-  Bilirrubina directa         0.11          mg/dL       ≤ 0.3
-  Bilirrubina indirecta       0.85          mg/dL       0.1 - 1
-'),
- (19, N'Fosfatasa alcalina', N'Bioquímica', N'Fosfatasa alcalina
-  Parámetro                   Resultado     Unidad      Referencia
-  Fosfatasa alcalina          84            U/L         40 - 129
-'),
- (20, N'Ácido fólico', N'Otros análisis', N'Ácido fólico
-  Parámetro                   Resultado     Unidad      Referencia
-  Ácido fólico                19.9          ng/mL       3.9 - 26.8
-'),
- (20, N'Ultra TSH', N'Hormonas', N'Ultra TSH
-  Parámetro                   Resultado     Unidad      Referencia
-  TSH                         5.4 *         µUI/mL      0.27 - 4.2
-'),
- (21, N'Calcio sérico', N'Bioquímica', N'Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      8.7           mg/dL       8.6 - 10.3
-'),
- (21, N'Perfil lipídico', N'Perfiles', N'Perfil lipídico
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol total            76            mg/dL       ≤ 200
-  Triglicéridos               105           mg/dL       ≤ 150
-  Colesterol HDL              52            mg/dL       ≥ 40
-  Colesterol LDL              155 *         mg/dL       ≤ 130
-'),
- (22, N'Aglutinaciones', N'Inmunología', N'Aglutinaciones
-  Parámetro                   Resultado     Unidad      Referencia
-  Tífico O                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Tífico H                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico A                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Paratífico B                Negativo (menor a 1/80)            Negativo (menor a 1/80)
-  Brucella                    Negativo (menor a 1/80)            Negativo (menor a 1/80)
-'),
- (22, N'Colesterol HDL', N'Bioquímica', N'Colesterol HDL
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol HDL              63            mg/dL       ≥ 40
-'),
- (22, N'Urocultivo + antibiograma', N'Cultivos', N'Urocultivo + antibiograma
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Recuento de colonias        0             UFC/mL      ≤ 10000
-  Antibiograma                No se realizó (cultivo negativo)            
-'),
- (23, N'Hepatitis A', N'Inmunología', N'Hepatitis A
-  Parámetro                   Resultado     Unidad      Referencia
-  Anti-HAV IgM                No reactivo               No reactivo
-'),
- (23, N'T4 libre', N'Hormonas', N'T4 libre
-  Parámetro                   Resultado     Unidad      Referencia
-  T4 libre                    1.65          ng/dL       0.93 - 1.7
-'),
- (23, N'VIH I, II y P24', N'Inmunología', N'VIH I, II y P24
-  Parámetro                   Resultado     Unidad      Referencia
-  VIH I, II y antígeno P24    No reactivo               No reactivo
-'),
- (24, N'VSG', N'Hematología', N'VSG
-  Parámetro                   Resultado     Unidad      Referencia
-  Velocidad de sedimentación  14.9          mm/h        0 - 20
-'),
- (25, N'Ácido úrico', N'Bioquímica', N'Ácido úrico
-  Parámetro                   Resultado     Unidad      Referencia
-  Ácido úrico                 6.6           mg/dL       3.4 - 7
-'),
- (25, N'CA-19.9', N'Marcadores tumorales', N'CA-19.9
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-19.9                     33            U/mL        ≤ 37
-'),
- (25, N'Perfil hepático', N'Perfiles', N'Perfil hepático
-  Parámetro                   Resultado     Unidad      Referencia
-  TGO (AST)                   4 *           U/L         5 - 40
-  TGP (ALT)                   31            U/L         5 - 41
-  Bilirrubina total           0.46          mg/dL       0.2 - 1.2
-  Bilirrubina directa         0.23          mg/dL       ≤ 0.3
-  Bilirrubina indirecta       0.59          mg/dL       0.1 - 1
-  Fosfatasa alcalina          120           U/L         40 - 129
-  Proteínas totales           6.9           g/dL        6.4 - 8.3
-  Albúmina                    4.5           g/dL        3.5 - 5.2
-  Globulina                   1.4 *         g/dL        2 - 3.5
-  GGT                         13            U/L         8 - 61
-'),
- (25, N'Ultra TSH', N'Hormonas', N'Ultra TSH
-  Parámetro                   Resultado     Unidad      Referencia
-  TSH                         3.6           µUI/mL      0.27 - 4.2
-'),
- (26, N'Glucosa basal', N'Bioquímica', N'Glucosa basal
-  Parámetro                   Resultado     Unidad      Referencia
-  Glucosa                     83            mg/dL       70 - 100
-'),
- (26, N'Parasitológico simple', N'Parasitología', N'Parasitológico simple
-  Parámetro                   Resultado     Unidad      Referencia
-  Consistencia                Formada                   
-  Parásitos                   No se observan            No se observan
-'),
- (26, N'Perfil lipídico', N'Perfiles', N'Perfil lipídico
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol total            172           mg/dL       ≤ 200
-  Triglicéridos               76            mg/dL       ≤ 150
-  Colesterol HDL              29 *          mg/dL       ≥ 40
-  Colesterol LDL              120           mg/dL       ≤ 130
-'),
- (27, N'CEA (antígeno carcinoembrionario)', N'Marcadores tumorales', N'CEA (antígeno carcinoembrionario)
-  Parámetro                   Resultado     Unidad      Referencia
-  CEA                         2.5           ng/mL       ≤ 5
-'),
- (27, N'DHEA-S', N'Hormonas', N'DHEA-S
-  Parámetro                   Resultado     Unidad      Referencia
-  DHEA-S                      209           µg/dL       80 - 560
-'),
- (27, N'Ferritina', N'Otros análisis', N'Ferritina
-  Parámetro                   Resultado     Unidad      Referencia
-  Ferritina                   266           ng/mL       30 - 400
-'),
- (28, N'Hematocrito', N'Hematología', N'Hematocrito
-  Parámetro                   Resultado     Unidad      Referencia
-  Hematocrito                 47            %           41 - 53
-'),
- (28, N'Mioglobina', N'Marcadores cardíacos', N'Mioglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Mioglobina                  54            ng/mL       ≤ 70
-'),
- (29, N'Antimulleriana (AMH)', N'Hormonas', N'Antimulleriana (AMH)
-  Parámetro                   Resultado     Unidad      Referencia
-  Hormona antimulleriana      0.8           ng/mL       Varía según la edad
-'),
- (29, N'Vitamina B12', N'Otros análisis', N'Vitamina B12
-  Parámetro                   Resultado     Unidad      Referencia
-  Vitamina B12                428           pg/mL       200 - 900
-'),
- (30, N'DHEA-S', N'Hormonas', N'DHEA-S
-  Parámetro                   Resultado     Unidad      Referencia
-  DHEA-S                      368           µg/dL       80 - 560
-'),
- (30, N'Proteína en orina de 24 horas', N'Uroanálisis', N'Proteína en orina de 24 horas
-  Parámetro                   Resultado     Unidad      Referencia
-  Volumen urinario de 24 h    1312          mL          800 - 2000
-  Proteínas en orina de 24 h  43            mg/24 h     ≤ 150
-'),
- (30, N'TGP (ALT)', N'Bioquímica', N'TGP (ALT)
-  Parámetro                   Resultado     Unidad      Referencia
-  TGP (ALT)                   16            U/L         5 - 41
-'),
- (31, N'Hemoglobina glicosilada (HbA1c)', N'Bioquímica', N'Hemoglobina glicosilada (HbA1c)
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina glicosilada     3.0 *         %           4 - 5.7
-'),
- (31, N'Perfil hepático', N'Perfiles', N'Perfil hepático
-  Parámetro                   Resultado     Unidad      Referencia
-  TGO (AST)                   8             U/L         5 - 40
-  TGP (ALT)                   13            U/L         5 - 41
-  Bilirrubina total           0.57          mg/dL       0.2 - 1.2
-  Bilirrubina directa         0.27          mg/dL       ≤ 0.3
-  Bilirrubina indirecta       0.53          mg/dL       0.1 - 1
-  Fosfatasa alcalina          112           U/L         40 - 129
-  Proteínas totales           7.6           g/dL        6.4 - 8.3
-  Albúmina                    5.0           g/dL        3.5 - 5.2
-  Globulina                   2.4           g/dL        2 - 3.5
-  GGT                         34            U/L         8 - 61
-'),
- (32, N'CA-19.9', N'Marcadores tumorales', N'CA-19.9
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-19.9                     19            U/mL        ≤ 37
-'),
- (32, N'Vitamina D', N'Otros análisis', N'Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            82            ng/mL       30 - 100
-'),
- (33, N'Triglicéridos', N'Bioquímica', N'Triglicéridos
-  Parámetro                   Resultado     Unidad      Referencia
-  Triglicéridos               142           mg/dL       ≤ 150
-'),
- (34, N'Mioglobina', N'Marcadores cardíacos', N'Mioglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Mioglobina                  36            ng/mL       ≤ 70
-'),
- (34, N'Urocultivo + antibiograma', N'Cultivos', N'Urocultivo + antibiograma
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Escherichia coli            Sin crecimiento bacteriano
-  Recuento de colonias        100000 *      UFC/mL      ≤ 10000
-  Antibiograma                Sensible a nitrofurantoína y ciprofloxacino; resistente a ampicilina            
-'),
- (35, N'Calcio sérico', N'Bioquímica', N'Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      10.0          mg/dL       8.6 - 10.3
-'),
- (35, N'Examen completo de orina', N'Uroanálisis', N'Examen completo de orina
-  Parámetro                   Resultado     Unidad      Referencia
-  Aspecto                     Transparente              Transparente
-  Leucocitos por campo        0 a 5 por campo            0 a 5 por campo
-'),
- (36, N'Calcio sérico', N'Bioquímica', N'Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      9.7           mg/dL       8.6 - 10.3
-'),
- (36, N'Triglicéridos', N'Bioquímica', N'Triglicéridos
-  Parámetro                   Resultado     Unidad      Referencia
-  Triglicéridos               127           mg/dL       ≤ 150
-'),
- (36, N'Vitamina D', N'Otros análisis', N'Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            27 *          ng/mL       30 - 100
-'),
- (37, N'Dengue (NS1, IgM - IgG)', N'Inmunología', N'Dengue (NS1, IgM - IgG)
-  Parámetro                   Resultado     Unidad      Referencia
-  Dengue NS1                  Negativo                  Negativo
-  Dengue IgM                  Negativo                  Negativo
-  Dengue IgG                  Negativo                  Negativo
-'),
- (38, N'Descarte de leishmaniasis', N'Parasitología', N'Descarte de leishmaniasis
-  Parámetro                   Resultado     Unidad      Referencia
-  Amastigotes de Leishmania   No se observan            No se observan
-'),
- (38, N'Hemoglobina glicosilada (HbA1c)', N'Bioquímica', N'Hemoglobina glicosilada (HbA1c)
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina glicosilada     3.7 *         %           4 - 5.7
-'),
- (39, N'Colesterol', N'Bioquímica', N'Colesterol
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol total            104           mg/dL       ≤ 200
-'),
- (39, N'Herpes I, II (IgG/IgM)', N'Otros análisis', N'Herpes I, II (IgG/IgM)
-  Parámetro                   Resultado     Unidad      Referencia
-  Herpes I, II IgG            No reactivo               No reactivo
-  Herpes I, II IgM            No reactivo               No reactivo
-'),
- (40, N'Cultivo de secreción uretral', N'Cultivos', N'Cultivo de secreción uretral
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Antibiograma                No se realizó (cultivo negativo)            
-'),
- (40, N'Vitamina D', N'Otros análisis', N'Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            38            ng/mL       30 - 100
-'),
- (41, N'Perfil recién nacido', N'Perfiles', N'Perfil recién nacido
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 20.5          g/dL        14 - 24
-  Hematocrito                 54            %           44 - 64
-  Glucosa                     78            mg/dL       40 - 100
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-  Proteína C reactiva         3.9           mg/L        ≤ 5
-'),
- (42, N'GGT', N'Bioquímica', N'GGT
-  Parámetro                   Resultado     Unidad      Referencia
-  GGT                         47            U/L         8 - 61
-'),
- (43, N'TGP (ALT)', N'Bioquímica', N'TGP (ALT)
-  Parámetro                   Resultado     Unidad      Referencia
-  TGP (ALT)                   12            U/L         5 - 41
-'),
- (43, N'Tiempo de protrombina', N'Hematología', N'Tiempo de protrombina
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       13.1          s           11 - 13.5
-  INR                         1.04          índice      0.8 - 1.2
-'),
- (44, N'Dengue (NS1, IgM - IgG)', N'Inmunología', N'Dengue (NS1, IgM - IgG)
-  Parámetro                   Resultado     Unidad      Referencia
-  Dengue NS1                  Negativo                  Negativo
-  Dengue IgM                  Negativo                  Negativo
-  Dengue IgG                  Negativo                  Negativo
-'),
- (44, N'Mioglobina', N'Marcadores cardíacos', N'Mioglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Mioglobina                  83 *          ng/mL       ≤ 70
-'),
- (44, N'VSG', N'Hematología', N'VSG
-  Parámetro                   Resultado     Unidad      Referencia
-  Velocidad de sedimentación  15.7          mm/h        0 - 20
-'),
- (45, N'Proteína C reactiva cualitativa', N'Inmunología', N'Proteína C reactiva cualitativa
-  Parámetro                   Resultado     Unidad      Referencia
-  Proteína C reactiva         Negativo                  Negativo
-'),
- (45, N'T4 libre', N'Hormonas', N'T4 libre
-  Parámetro                   Resultado     Unidad      Referencia
-  T4 libre                    1.45          ng/dL       0.93 - 1.7
-'),
- (46, N'CA-19.9', N'Marcadores tumorales', N'CA-19.9
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-19.9                     30            U/mL        ≤ 37
-'),
- (46, N'Descarte de leishmaniasis', N'Parasitología', N'Descarte de leishmaniasis
-  Parámetro                   Resultado     Unidad      Referencia
-  Amastigotes de Leishmania   No se observan            No se observan
-'),
- (47, N'Descarte de leishmaniasis', N'Parasitología', N'Descarte de leishmaniasis
-  Parámetro                   Resultado     Unidad      Referencia
-  Amastigotes de Leishmania   No se observan            No se observan
-'),
- (47, N'VIH I, II y P24', N'Inmunología', N'VIH I, II y P24
-  Parámetro                   Resultado     Unidad      Referencia
-  VIH I, II y antígeno P24    No reactivo               No reactivo
-'),
- (48, N'Gota gruesa', N'Parasitología', N'Gota gruesa
-  Parámetro                   Resultado     Unidad      Referencia
-  Plasmodium                  No se observan            No se observan
-'),
- (48, N'Grupo sanguíneo y factor Rh', N'Inmunología', N'Grupo sanguíneo y factor Rh
-  Parámetro                   Resultado     Unidad      Referencia
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-'),
- (49, N'Creatinina', N'Bioquímica', N'Creatinina
-  Parámetro                   Resultado     Unidad      Referencia
-  Creatinina                  0.53 *        mg/dL       0.7 - 1.3
-'),
- (49, N'Tolerancia a la glucosa', N'Bioquímica', N'Tolerancia a la glucosa
-  Parámetro                   Resultado     Unidad      Referencia
-  Glucosa basal               74            mg/dL       70 - 100
-  Glucosa a la 1 hora         48            mg/dL       ≤ 180
-  Glucosa a las 2 horas       85            mg/dL       ≤ 140
-');
-INSERT INTO #CasoSec VALUES
- (50, N'Perfil pre operatorio', N'Perfiles', N'Perfil pre operatorio
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 19.3 *        g/dL        12 - 16
-  Hematocrito                 39            %           36 - 46
-  Leucocitos                  10.5          x10³/µL     4.5 - 11
-  Plaquetas                   303           x10³/µL     150 - 450
-  Glucosa                     81            mg/dL       70 - 100
-  Urea                        49 *          mg/dL       15 - 45
-  Creatinina                  0.61          mg/dL       0.5 - 1.1
-  VIH                         No reactivo               No reactivo
-  Sífilis                     No reactivo               No reactivo
-  HBsAg                       No reactivo               No reactivo
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-  Tiempo de coagulación       7.9           min         5 - 10
-  Tiempo de sangría           2.5           min         1 - 3
-  Examen completo de orina    Sin alteraciones            Sin alteraciones
-'),
- (51, N'ANCA', N'Otros análisis', N'ANCA
-  Parámetro                   Resultado     Unidad      Referencia
-  p-ANCA                      Negativo                  Negativo
-  c-ANCA                      Negativo                  Negativo
-'),
- (52, N'Tiempo de coagulación y sangría', N'Hematología', N'Tiempo de coagulación y sangría
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de coagulación       5.5           min         5 - 10
-  Tiempo de sangría           2.3           min         1 - 3
-'),
- (53, N'Factor reumatoide cualitativo', N'Inmunología', N'Factor reumatoide cualitativo
-  Parámetro                   Resultado     Unidad      Referencia
-  Factor reumatoide           Negativo                  Negativo
-'),
- (53, N'Parasitológico seriado', N'Parasitología', N'Parasitológico seriado
-  Parámetro                   Resultado     Unidad      Referencia
-  Parásitos                   No se observan            No se observan
-'),
- (53, N'PSA libre', N'Marcadores tumorales', N'PSA libre
-  Parámetro                   Resultado     Unidad      Referencia
-  PSA libre                   0.87          ng/mL       
-  Relación PSA libre / total  90            %           25 - 100
-'),
- (54, N'Glucosa post prandial', N'Bioquímica', N'Glucosa post prandial
-  Parámetro                   Resultado     Unidad      Referencia
-  Glucosa post prandial       84            mg/dL       ≤ 140
-'),
- (54, N'Helicobacter pylori antígeno en heces', N'Otros análisis', N'Helicobacter pylori antígeno en heces
-  Parámetro                   Resultado     Unidad      Referencia
-  Helicobacter pylori (antígeno)Negativo                  Negativo
-'),
- (54, N'Progesterona', N'Hormonas', N'Progesterona
-  Parámetro                   Resultado     Unidad      Referencia
-  Progesterona                19.2          ng/mL       Varía según fase del ciclo
-'),
- (55, N'Hemoglobina glicosilada (HbA1c)', N'Bioquímica', N'Hemoglobina glicosilada (HbA1c)
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina glicosilada     4.2           %           4 - 5.7
-'),
- (55, N'Parasitológico seriado', N'Parasitología', N'Parasitológico seriado
-  Parámetro                   Resultado     Unidad      Referencia
-  Parásitos                   Se observan               No se observan
-'),
- (56, N'Tiempo de protrombina', N'Hematología', N'Tiempo de protrombina
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       12.4          s           11 - 13.5
-  INR                         1.17          índice      0.8 - 1.2
-'),
- (57, N'Hematocrito', N'Hematología', N'Hematocrito
-  Parámetro                   Resultado     Unidad      Referencia
-  Hematocrito                 42            %           41 - 53
-'),
- (58, N'CA-125', N'Marcadores tumorales', N'CA-125
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-125                      30            U/mL        ≤ 35
-'),
- (58, N'Tiempo de protrombina', N'Hematología', N'Tiempo de protrombina
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       13.3          s           11 - 13.5
-  INR                         1.12          índice      0.8 - 1.2
-'),
- (58, N'Urocultivo + antibiograma', N'Cultivos', N'Urocultivo + antibiograma
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Recuento de colonias        100000 *      UFC/mL      ≤ 10000
-  Antibiograma                No se realizó (cultivo negativo)            
-'),
- (59, N'GGT', N'Bioquímica', N'GGT
-  Parámetro                   Resultado     Unidad      Referencia
-  GGT                         17            U/L         8 - 61
-'),
- (59, N'Hemoglobina', N'Hematología', N'Hemoglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 8.9 *         g/dL        12 - 16
-'),
- (60, N'CA-15.3', N'Marcadores tumorales', N'CA-15.3
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-15.3                     19.4          U/mL        ≤ 30
-'),
- (60, N'Hemograma completo', N'Hematología', N'Hemograma completo
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 14.6          g/dL        12 - 16
-  Leucocitos                  5.3           x10³/µL     4.5 - 11
-  Plaquetas                   358           x10³/µL     150 - 450
-'),
- (61, N'Vitamina D', N'Otros análisis', N'Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            86            ng/mL       30 - 100
-'),
- (62, N'TGO (AST)', N'Bioquímica', N'TGO (AST)
-  Parámetro                   Resultado     Unidad      Referencia
-  TGO (AST)                   10            U/L         5 - 40
-'),
- (63, N'Creatinina', N'Bioquímica', N'Creatinina
-  Parámetro                   Resultado     Unidad      Referencia
-  Creatinina                  0.56          mg/dL       0.5 - 1.1
-'),
- (63, N'Triglicéridos', N'Bioquímica', N'Triglicéridos
-  Parámetro                   Resultado     Unidad      Referencia
-  Triglicéridos               142           mg/dL       ≤ 150
-'),
- (64, N'TGO (AST)', N'Bioquímica', N'TGO (AST)
-  Parámetro                   Resultado     Unidad      Referencia
-  TGO (AST)                   28            U/L         5 - 40
-'),
- (64, N'Tiempo de protrombina', N'Hematología', N'Tiempo de protrombina
-  Parámetro                   Resultado     Unidad      Referencia
-  Tiempo de protrombina       8.2 *         s           11 - 13.5
-  INR                         0.89          índice      0.8 - 1.2
-'),
- (64, N'Vitamina D', N'Otros análisis', N'Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            40            ng/mL       30 - 100
-'),
- (65, N'Ácido fólico', N'Otros análisis', N'Ácido fólico
-  Parámetro                   Resultado     Unidad      Referencia
-  Ácido fólico                22.3          ng/mL       3.9 - 26.8
-'),
- (65, N'Colesterol LDL', N'Bioquímica', N'Colesterol LDL
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol LDL              160 *         mg/dL       ≤ 130
-'),
- (65, N'Dengue (NS1, IgM - IgG)', N'Inmunología', N'Dengue (NS1, IgM - IgG)
-  Parámetro                   Resultado     Unidad      Referencia
-  Dengue NS1                  Negativo                  Negativo
-  Dengue IgM                  Negativo                  Negativo
-  Dengue IgG                  Negativo                  Negativo
-'),
- (66, N'Ferritina', N'Otros análisis', N'Ferritina
-  Parámetro                   Resultado     Unidad      Referencia
-  Ferritina                   312           ng/mL       30 - 400
-'),
- (66, N'Gota gruesa', N'Parasitología', N'Gota gruesa
-  Parámetro                   Resultado     Unidad      Referencia
-  Plasmodium                  Se observan               No se observan
-'),
- (66, N'PCR cuantitativo (cardíaco)', N'Marcadores cardíacos', N'PCR cuantitativo (cardíaco)
-  Parámetro                   Resultado     Unidad      Referencia
-  Proteína C reactiva         6.3 *         mg/L        ≤ 5
-'),
- (67, N'Examen completo de orina', N'Uroanálisis', N'Examen completo de orina
-  Parámetro                   Resultado     Unidad      Referencia
-  Aspecto                     Transparente              Transparente
-  Leucocitos por campo        0 a 5 por campo            0 a 5 por campo
-'),
- (68, N'Urocultivo + antibiograma', N'Cultivos', N'Urocultivo + antibiograma
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Recuento de colonias        0             UFC/mL      ≤ 10000
-  Antibiograma                No se realizó (cultivo negativo)            
-'),
- (69, N'Ultra TSH', N'Hormonas', N'Ultra TSH
-  Parámetro                   Resultado     Unidad      Referencia
-  TSH                         3.1           µUI/mL      0.27 - 4.2
-'),
- (70, N'T4 libre', N'Hormonas', N'T4 libre
-  Parámetro                   Resultado     Unidad      Referencia
-  T4 libre                    0.69 *        ng/dL       0.93 - 1.7
-'),
- (71, N'Helicobacter pylori antígeno en heces', N'Otros análisis', N'Helicobacter pylori antígeno en heces
-  Parámetro                   Resultado     Unidad      Referencia
-  Helicobacter pylori (antígeno)Negativo                  Negativo
-'),
- (71, N'Rotavirus y adenovirus', N'Parasitología', N'Rotavirus y adenovirus
-  Parámetro                   Resultado     Unidad      Referencia
-  Rotavirus                   Negativo                  Negativo
-  Adenovirus                  Positivo                  Negativo
-'),
- (71, N'Sífilis (prueba rápida)', N'Inmunología', N'Sífilis (prueba rápida)
-  Parámetro                   Resultado     Unidad      Referencia
-  Sífilis                     No reactivo               No reactivo
-'),
- (72, N'B-HCG cualitativa', N'Inmunología', N'B-HCG cualitativa
-  Parámetro                   Resultado     Unidad      Referencia
-  B-HCG                       Negativo                  Negativo
-'),
- (72, N'Hemograma completo', N'Hematología', N'Hemograma completo
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 15.1          g/dL        12 - 16
-  Leucocitos                  9.9           x10³/µL     4.5 - 11
-  Plaquetas                   221           x10³/µL     150 - 450
-'),
- (73, N'Calcio sérico', N'Bioquímica', N'Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      10.1          mg/dL       8.6 - 10.3
-'),
- (73, N'Sífilis (prueba rápida)', N'Inmunología', N'Sífilis (prueba rápida)
-  Parámetro                   Resultado     Unidad      Referencia
-  Sífilis                     No reactivo               No reactivo
-'),
- (74, N'Ácido úrico', N'Bioquímica', N'Ácido úrico
-  Parámetro                   Resultado     Unidad      Referencia
-  Ácido úrico                 5.3           mg/dL       3.4 - 7
-'),
- (74, N'Ferritina', N'Otros análisis', N'Ferritina
-  Parámetro                   Resultado     Unidad      Referencia
-  Ferritina                   80            ng/mL       30 - 400
-'),
- (75, N'Ultra TSH', N'Hormonas', N'Ultra TSH
-  Parámetro                   Resultado     Unidad      Referencia
-  TSH                         2.6           µUI/mL      0.27 - 4.2
-'),
- (76, N'Cortisol', N'Otros análisis', N'Cortisol
-  Parámetro                   Resultado     Unidad      Referencia
-  Cortisol (mañana)           5.8 *         µg/dL       6.2 - 19.4
-'),
- (76, N'Cultivo de semen (espermocultivo)', N'Cultivos', N'Cultivo de semen (espermocultivo)
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Antibiograma                No se realizó (cultivo negativo)            
-'),
- (77, N'Troponina I', N'Marcadores cardíacos', N'Troponina I
-  Parámetro                   Resultado     Unidad      Referencia
-  Troponina I                 0.028         ng/mL       ≤ 0.04
-'),
- (77, N'VSG', N'Hematología', N'VSG
-  Parámetro                   Resultado     Unidad      Referencia
-  Velocidad de sedimentación  13.9          mm/h        0 - 20
-'),
- (78, N'CA-15.3', N'Marcadores tumorales', N'CA-15.3
-  Parámetro                   Resultado     Unidad      Referencia
-  CA-15.3                     21.7          U/mL        ≤ 30
-'),
- (78, N'Estradiol', N'Hormonas', N'Estradiol
-  Parámetro                   Resultado     Unidad      Referencia
-  Estradiol                   285           pg/mL       Varía según fase del ciclo
-'),
- (78, N'Factor reumatoide cualitativo', N'Inmunología', N'Factor reumatoide cualitativo
-  Parámetro                   Resultado     Unidad      Referencia
-  Factor reumatoide           Negativo                  Negativo
-'),
- (79, N'Prolactina', N'Hormonas', N'Prolactina
-  Parámetro                   Resultado     Unidad      Referencia
-  Prolactina                  30.0 *        ng/mL       4.8 - 23.3
-'),
- (80, N'Glucosa post prandial', N'Bioquímica', N'Glucosa post prandial
-  Parámetro                   Resultado     Unidad      Referencia
-  Glucosa post prandial       107           mg/dL       ≤ 140
-'),
- (80, N'Parasitológico seriado', N'Parasitología', N'Parasitológico seriado
-  Parámetro                   Resultado     Unidad      Referencia
-  Parásitos                   No se observan            No se observan
-'),
- (81, N'Perfil pre operatorio', N'Perfiles', N'Perfil pre operatorio
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 15.9          g/dL        13.5 - 17.5
-  Hematocrito                 48            %           41 - 53
-  Leucocitos                  9.2           x10³/µL     4.5 - 11
-  Plaquetas                   584 *         x10³/µL     150 - 450
-  Glucosa                     79            mg/dL       70 - 100
-  Urea                        33            mg/dL       15 - 45
-  Creatinina                  1.43 *        mg/dL       0.7 - 1.3
-  VIH                         Reactivo                  No reactivo
-  Sífilis                     No reactivo               No reactivo
-  HBsAg                       No reactivo               No reactivo
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-  Tiempo de coagulación       9.2           min         5 - 10
-  Tiempo de sangría           2.1           min         1 - 3
-  Examen completo de orina    Sin alteraciones            Sin alteraciones
-'),
- (81, N'PSA total', N'Marcadores tumorales', N'PSA total
-  Parámetro                   Resultado     Unidad      Referencia
-  PSA total                   1.3           ng/mL       ≤ 4
-'),
- (82, N'Hepatitis A', N'Inmunología', N'Hepatitis A
-  Parámetro                   Resultado     Unidad      Referencia
-  Anti-HAV IgM                No reactivo               No reactivo
-'),
- (83, N'Calcio sérico', N'Bioquímica', N'Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      10.1          mg/dL       8.6 - 10.3
-'),
- (83, N'Mioglobina', N'Marcadores cardíacos', N'Mioglobina
-  Parámetro                   Resultado     Unidad      Referencia
-  Mioglobina                  41            ng/mL       ≤ 70
-'),
- (83, N'Parasitológico simple', N'Parasitología', N'Parasitológico simple
-  Parámetro                   Resultado     Unidad      Referencia
-  Consistencia                Blanda                    
-  Parásitos                   No se observan            No se observan
-'),
- (84, N'VIH I, II y P24', N'Inmunología', N'VIH I, II y P24
-  Parámetro                   Resultado     Unidad      Referencia
-  VIH I, II y antígeno P24    No reactivo               No reactivo
-'),
- (85, N'FSH', N'Hormonas', N'FSH
-  Parámetro                   Resultado     Unidad      Referencia
-  FSH                         3.6           mUI/mL      Varía según fase del ciclo
-'),
- (85, N'Gota gruesa', N'Parasitología', N'Gota gruesa
-  Parámetro                   Resultado     Unidad      Referencia
-  Plasmodium                  No se observan            No se observan
-'),
- (85, N'Parasitológico seriado', N'Parasitología', N'Parasitológico seriado
-  Parámetro                   Resultado     Unidad      Referencia
-  Parásitos                   No se observan            No se observan
-'),
- (86, N'CEA (antígeno carcinoembrionario)', N'Marcadores tumorales', N'CEA (antígeno carcinoembrionario)
-  Parámetro                   Resultado     Unidad      Referencia
-  CEA                         1.7           ng/mL       ≤ 5
-'),
- (86, N'Urea', N'Bioquímica', N'Urea
-  Parámetro                   Resultado     Unidad      Referencia
-  Urea                        28            mg/dL       15 - 45
-'),
- (87, N'Hemograma completo', N'Hematología', N'Hemograma completo
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 14.0          g/dL        13.5 - 17.5
-  Leucocitos                  10.0          x10³/µL     4.5 - 11
-  Plaquetas                   263           x10³/µL     150 - 450
-'),
- (87, N'Vitamina B12', N'Otros análisis', N'Vitamina B12
-  Parámetro                   Resultado     Unidad      Referencia
-  Vitamina B12                248           pg/mL       200 - 900
-'),
- (88, N'Grupo sanguíneo y factor Rh', N'Inmunología', N'Grupo sanguíneo y factor Rh
-  Parámetro                   Resultado     Unidad      Referencia
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-'),
- (88, N'TGO (AST)', N'Bioquímica', N'TGO (AST)
-  Parámetro                   Resultado     Unidad      Referencia
-  TGO (AST)                   18            U/L         5 - 40
-'),
- (89, N'DHEA-S', N'Hormonas', N'DHEA-S
-  Parámetro                   Resultado     Unidad      Referencia
-  DHEA-S                      333           µg/dL       35 - 430
-'),
- (90, N'Ferritina', N'Otros análisis', N'Ferritina
-  Parámetro                   Resultado     Unidad      Referencia
-  Ferritina                   144           ng/mL       30 - 400
-'),
- (90, N'PSA libre', N'Marcadores tumorales', N'PSA libre
-  Parámetro                   Resultado     Unidad      Referencia
-  PSA libre                   0.62          ng/mL       
-  Relación PSA libre / total  36            %           25 - 100
-'),
- (91, N'Factor reumatoide cualitativo', N'Inmunología', N'Factor reumatoide cualitativo
-  Parámetro                   Resultado     Unidad      Referencia
-  Factor reumatoide           Negativo                  Negativo
-'),
- (91, N'Perfil lipídico', N'Perfiles', N'Perfil lipídico
-  Parámetro                   Resultado     Unidad      Referencia
-  Colesterol total            176           mg/dL       ≤ 200
-  Triglicéridos               123           mg/dL       ≤ 150
-  Colesterol HDL              45            mg/dL       ≥ 40
-  Colesterol LDL              94            mg/dL       ≤ 130
-'),
- (92, N'Calcio sérico', N'Bioquímica', N'Calcio sérico
-  Parámetro                   Resultado     Unidad      Referencia
-  Calcio                      9.1           mg/dL       8.6 - 10.3
-'),
- (92, N'Gota gruesa', N'Parasitología', N'Gota gruesa
-  Parámetro                   Resultado     Unidad      Referencia
-  Plasmodium                  No se observan            No se observan
-'),
- (93, N'CK-MB', N'Marcadores cardíacos', N'CK-MB
-  Parámetro                   Resultado     Unidad      Referencia
-  CK-MB                       11.6          U/L         ≤ 24
-'),
- (94, N'Dengue (NS1, IgM - IgG)', N'Inmunología', N'Dengue (NS1, IgM - IgG)
-  Parámetro                   Resultado     Unidad      Referencia
-  Dengue NS1                  Negativo                  Negativo
-  Dengue IgM                  Negativo                  Negativo
-  Dengue IgG                  Negativo                  Negativo
-'),
- (94, N'Grupo sanguíneo y factor Rh', N'Inmunología', N'Grupo sanguíneo y factor Rh
-  Parámetro                   Resultado     Unidad      Referencia
-  Grupo sanguíneo             B                         
-  Factor Rh                   Positivo                  
-'),
- (94, N'Hemograma completo', N'Hematología', N'Hemograma completo
-  Parámetro                   Resultado     Unidad      Referencia
-  Hemoglobina                 13.8          g/dL        12 - 16
-  Leucocitos                  6.7           x10³/µL     4.5 - 11
-  Plaquetas                   251           x10³/µL     150 - 450
-'),
- (94, N'VIH I, II y P24', N'Inmunología', N'VIH I, II y P24
-  Parámetro                   Resultado     Unidad      Referencia
-  VIH I, II y antígeno P24    No reactivo               No reactivo
-'),
- (95, N'Vitamina D', N'Otros análisis', N'Vitamina D
-  Parámetro                   Resultado     Unidad      Referencia
-  25-OH vitamina D            69            ng/mL       30 - 100
-'),
- (96, N'AFP (alfa feto proteína)', N'Marcadores tumorales', N'AFP (alfa feto proteína)
-  Parámetro                   Resultado     Unidad      Referencia
-  AFP                         2.7           ng/mL       ≤ 7
-'),
- (97, N'Ferritina', N'Otros análisis', N'Ferritina
-  Parámetro                   Resultado     Unidad      Referencia
-  Ferritina                   35            ng/mL       13 - 150
-'),
- (97, N'Grupo sanguíneo y factor Rh', N'Inmunología', N'Grupo sanguíneo y factor Rh
-  Parámetro                   Resultado     Unidad      Referencia
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-'),
- (97, N'T4 total', N'Hormonas', N'T4 total
-  Parámetro                   Resultado     Unidad      Referencia
-  T4 total                    12.1          µg/dL       5.1 - 14.1
-'),
- (98, N'Cultivo de secreción vaginal', N'Cultivos', N'Cultivo de secreción vaginal
-  Parámetro                   Resultado     Unidad      Referencia
-  Germen aislado              Sin crecimiento bacteriano            Sin crecimiento bacteriano
-  Antibiograma                No se realizó (cultivo negativo)            
-'),
- (99, N'Albúmina', N'Bioquímica', N'Albúmina
-  Parámetro                   Resultado     Unidad      Referencia
-  Albúmina                    4.0           g/dL        3.5 - 5.2
-'),
- (99, N'Grupo sanguíneo y factor Rh', N'Inmunología', N'Grupo sanguíneo y factor Rh
-  Parámetro                   Resultado     Unidad      Referencia
-  Grupo sanguíneo             O                         
-  Factor Rh                   Positivo                  
-'),
- (99, N'Parasitológico seriado', N'Parasitología', N'Parasitológico seriado
-  Parámetro                   Resultado     Unidad      Referencia
-  Parásitos                   No se observan            No se observan
-'),
- (100, N'Gota gruesa', N'Parasitología', N'Gota gruesa
-  Parámetro                   Resultado     Unidad      Referencia
-  Plasmodium                  No se observan            No se observan
-'),
- (100, N'T4 libre', N'Hormonas', N'T4 libre
-  Parámetro                   Resultado     Unidad      Referencia
-  T4 libre                    1.40          ng/dL       0.93 - 1.7
-');
-IF NOT EXISTS (SELECT 1 FROM Plantilla WHERE Nombre = N'Otros análisis') OR (SELECT COUNT(*) FROM Examen) < 119
-    THROW 50001, N'Primero ejecute 03_CEIBIO_Analisis.sql.', 1;
-
-DECLARE @uAdm INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'admision'),
-        @uEnf INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'enfermera'),
-        @uCaj INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'cajero'),
-        @uOri INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'orientador'),
-        @uFle INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'flebotomista'),
-        @uIti INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'itinerante'),
-        @uAux INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'auxlab'),
-        @uAna INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'analista'),
-        @uPat INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'patologo'),
-        @uDig INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'digitador'),
-        @uCal INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'calidad'),
-        @uDir INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'director'),
-        @uEnt INT = (SELECT IdUsuario FROM Usuario WHERE NombreUsuario = N'entregas');
-
-IF @uAdm IS NULL OR @uEnf IS NULL OR @uCaj IS NULL OR @uOri IS NULL OR @uFle IS NULL OR @uIti IS NULL OR @uAux IS NULL
-   OR @uAna IS NULL OR @uPat IS NULL OR @uDig IS NULL OR @uCal IS NULL OR @uDir IS NULL OR @uEnt IS NULL
-    THROW 50002, N'Faltan usuarios de prueba (admision, enfermera, cajero, etc.). Ejecute primero 01_CEIBIO_DB_Tablas.sql.', 1;
-
-DECLARE @Creados INT = 0, @Omitidos INT = 0;
-DECLARE @K INT, @Etapa VARCHAR(3), @Dni CHAR(8), @Nombres NVARCHAR(80), @Apellidos NVARCHAR(80), @Nac DATE, @Sexo NVARCHAR(10),
-        @Direccion NVARCHAR(150), @Telefono VARCHAR(9), @Dom BIT, @Convenio NVARCHAR(120), @Medio VARCHAR(10), @BoxNum VARCHAR(10),
-        @T0 DATETIME, @TGen DATETIME, @TEnt DATETIME, @Contenido NVARCHAR(MAX);
-DECLARE @IdPaciente INT, @IdAtencion INT, @IdConvenio INT, @Pct DECIMAL(5,2), @Sub DECIMAL(10,2), @Desc DECIMAL(10,2), @Total DECIMAL(10,2),
-        @Estado NVARCHAR(40), @Off INT, @IdMedio INT, @IdPago INT, @IdComp INT, @NumComp VARCHAR(15), @Turno INT, @IdBox INT,
-        @IdVisita INT, @IdMuestra INT, @CodMuestra VARCHAR(12), @EstMuestra NVARCHAR(30), @Minutos INT, @IdReporte INT,
-        @EstRep NVARCHAR(40), @NumAt VARCHAR(12), @Ayuno INT, @Req BIT;
-DECLARE @c TABLE (Serie VARCHAR(10), Ultimo INT);
-
-DECLARE cur CURSOR LOCAL FAST_FORWARD FOR
-    SELECT K, Etapa, Dni, Nombres, Apellidos, FechaNacimiento, Sexo, Direccion, Telefono, Domicilio, Convenio, Medio, Box, T0, TGen, TEnt, Contenido
-    FROM #Caso ORDER BY T0, K;
-OPEN cur;
-FETCH NEXT FROM cur INTO @K, @Etapa, @Dni, @Nombres, @Apellidos, @Nac, @Sexo, @Direccion, @Telefono, @Dom, @Convenio, @Medio, @BoxNum, @T0, @TGen, @TEnt, @Contenido;
-WHILE @@FETCH_STATUS = 0
+IF NOT EXISTS (SELECT 1 FROM Examen) OR NOT EXISTS (SELECT 1 FROM Parametro)
 BEGIN
-    IF EXISTS (SELECT 1 FROM Paciente WHERE Dni = @Dni)
-       OR EXISTS (SELECT 1 FROM #CasoEx x WHERE x.K = @K AND NOT EXISTS (SELECT 1 FROM Examen e WHERE e.Nombre = x.Examen AND e.Habilitado = 1))
-    BEGIN
-        SET @Omitidos += 1;
-    END
-    ELSE
-    BEGIN
-    BEGIN TRY
-        BEGIN TRAN;
-
-        SET @Off = CASE WHEN @Dom = 1 THEN 60 ELSE 0 END;
-        SET @Estado = CASE @Etapa WHEN 'CUL' THEN N'Culminada' WHEN 'REC' THEN N'Muestra recolectada'
-                                  WHEN 'RRA' THEN N'Recibida para análisis' WHEN 'PVA' THEN N'Recibida para análisis'
-                                  ELSE N'Lista para reporte' END;
-
-        INSERT INTO Paciente (Dni, Nombres, Apellidos, FechaNacimiento, Sexo, Direccion, Telefono, IdUsuarioRegistro, FechaRegistro)
-        VALUES (@Dni, @Nombres, @Apellidos, @Nac, @Sexo, @Direccion, @Telefono, @uAdm, DATEADD(MINUTE, -5, @T0));
-        SET @IdPaciente = SCOPE_IDENTITY();
-
-        SELECT @IdConvenio = NULL, @Pct = 0;
-        SELECT TOP 1 @IdConvenio = IdConvenio, @Pct = PorcentajeDescuento FROM Convenio
-        WHERE Institucion = @Convenio AND Habilitado = 1 AND CAST(@T0 AS DATE) BETWEEN FechaInicio AND FechaFin;
-
-        SELECT @Sub = SUM(e.Tarifa) FROM #CasoEx x INNER JOIN Examen e ON e.Nombre = x.Examen WHERE x.K = @K;
-        SET @Desc = ROUND(@Sub * @Pct / 100, 2);
-        SET @Total = @Sub - @Desc;
-
-        INSERT INTO Atencion (IdPaciente, FechaRegistro, Modalidad, IdConvenio, Subtotal, Descuento, CostoTotal, Estado, IdUsuarioRegistro)
-        VALUES (@IdPaciente, @T0, CASE WHEN @Dom = 1 THEN N'A domicilio' ELSE N'En sede' END, @IdConvenio, @Sub, @Desc, @Total, @Estado, @uAdm);
-        SET @IdAtencion = SCOPE_IDENTITY();
-        SELECT @NumAt = NumeroAtencion FROM Atencion WHERE IdAtencion = @IdAtencion;
-
-        INSERT INTO AtencionExamen (IdAtencion, IdExamen, Tarifa)
-        SELECT DISTINCT @IdAtencion, e.IdExamen, e.Tarifa FROM #CasoEx x INNER JOIN Examen e ON e.Nombre = x.Examen WHERE x.K = @K;
-
-        INSERT INTO Auditoria (Tabla, IdRegistro, Accion, Detalle, IdUsuario, FechaHora)
-        VALUES (N'Paciente', @IdPaciente, N'Registro', @Dni, @uAdm, DATEADD(MINUTE, -5, @T0)),
-               (N'Atencion', @IdAtencion, N'Registro', N'Pendiente de evaluación', @uAdm, @T0);
-
-        IF @Dom = 1
-        BEGIN
-            INSERT INTO VisitaDomiciliaria (IdAtencion, Direccion, Referencia, Telefono, FechaProgramada, Estado, IdTecnico, IdUsuarioRegistro, FechaRegistro)
-            VALUES (@IdAtencion, @Direccion, N'Frente a la plaza', @Telefono, CAST(@T0 AS DATE), N'Realizada', @uIti, @uAdm, DATEADD(MINUTE, 2, @T0));
-            SET @IdVisita = SCOPE_IDENTITY();
-            INSERT INTO Auditoria (Tabla, IdRegistro, Accion, Detalle, IdUsuario, FechaHora)
-            VALUES (N'VisitaDomiciliaria', @IdVisita, N'Registro', N'Programada', @uAdm, DATEADD(MINUTE, 2, @T0));
-        END
-
-        SET @Ayuno = 8 + (@K % 5);
-        SET @Req = CASE WHEN EXISTS (SELECT 1 FROM #CasoEx x INNER JOIN Examen e ON e.Nombre = x.Examen
-                                     WHERE x.K = @K AND e.TipoMuestra IN (N'Orina', N'Heces')) THEN 1 ELSE 0 END;
-        INSERT INTO EvaluacionPreanalitica (IdAtencion, HorasAyuno, Medicamentos, RotuladoCorrecto, RecipienteHermetico, VolumenSuficiente,
-                    ConservacionAdecuada, Observaciones, IdUsuarioObservacion, FechaObservacion, Resultado, IdUsuarioResultado, FechaResultado)
-        VALUES (@IdAtencion, @Ayuno, CASE WHEN @K % 6 = 0 THEN N'Losartán 50 mg' END,
-                CASE WHEN @Req = 1 THEN 1 END, CASE WHEN @Req = 1 THEN 1 END, CASE WHEN @Req = 1 THEN 1 END, CASE WHEN @Req = 1 THEN 1 END,
-                NULL, @uEnf, DATEADD(MINUTE, 8, @T0), N'Apto', @uEnf, DATEADD(MINUTE, 12, @T0));
-        INSERT INTO Auditoria (Tabla, IdRegistro, Accion, Detalle, IdUsuario, FechaHora)
-        VALUES (N'Atencion', @IdAtencion, N'Cambio de estado', N'Pendiente de pago', @uEnf, DATEADD(MINUTE, 12, @T0));
-
-        SET @IdMedio = (SELECT IdMedioPago FROM MedioPago WHERE Codigo = @Medio);
-        INSERT INTO Pago (IdAtencion, IdMedioPago, Importe, MontoRecibido, Vuelto, Estado, IdCajero, FechaRegistro, FechaConformidad)
-        VALUES (@IdAtencion, @IdMedio, @Total,
-                CASE WHEN @Medio = 'EFE' THEN CEILING(@Total / 10) * 10 ELSE @Total END,
-                CASE WHEN @Medio = 'EFE' THEN CEILING(@Total / 10) * 10 - @Total ELSE 0 END,
-                N'Conforme', @uCaj, DATEADD(MINUTE, 20, @T0), DATEADD(MINUTE, 20, @T0));
-        SET @IdPago = SCOPE_IDENTITY();
-        INSERT INTO Auditoria (Tabla, IdRegistro, Accion, Detalle, IdUsuario, FechaHora)
-        VALUES (N'Atencion', @IdAtencion, N'Cambio de estado', N'Pagada', @uCaj, DATEADD(MINUTE, 20, @T0));
-
-        DELETE FROM @c;
-        UPDATE Correlativo SET Ultimo = Ultimo + 1 OUTPUT inserted.Serie, inserted.Ultimo INTO @c WHERE Tipo = 'COMPROBANTE';
-        SELECT @NumComp = Serie + '-' + RIGHT('000000' + CAST(Ultimo AS VARCHAR(10)), 6) FROM @c;
-        INSERT INTO Comprobante (NumeroComprobante, IdAtencion, IdPago, FechaEmision, Subtotal, Descuento, Total, IdCajero)
-        VALUES (@NumComp, @IdAtencion, @IdPago, DATEADD(MINUTE, 21, @T0), @Sub, @Desc, @Total, @uCaj);
-        SET @IdComp = SCOPE_IDENTITY();
-        INSERT INTO Recaudacion (IdComprobante, Fecha, Importe, IdMedioPago, IdCajero, Tipo, FechaRegistro)
-        VALUES (@IdComp, CAST(@T0 AS DATE), @Total, @IdMedio, @uCaj, N'Ingreso', DATEADD(MINUTE, 21, @T0));
-
-        IF @Dom = 0
-        BEGIN
-            SELECT @Turno = ISNULL(MAX(NumeroTurno), 0) + 1 FROM Atencion WHERE CAST(FechaDerivacion AS DATE) = CAST(@T0 AS DATE);
-            SET @IdBox = (SELECT MIN(IdBox) FROM Box WHERE Numero = @BoxNum);
-            IF @IdBox IS NULL SET @IdBox = (SELECT MIN(IdBox) FROM Box WHERE Habilitado = 1);
-            UPDATE Atencion SET NumeroTurno = @Turno, FechaDerivacion = DATEADD(MINUTE, 25, @T0), IdBox = @IdBox WHERE IdAtencion = @IdAtencion;
-            INSERT INTO Auditoria (Tabla, IdRegistro, Accion, Detalle, IdUsuario, FechaHora)
-            VALUES (N'Atencion', @IdAtencion, N'Cambio de estado', N'En espera de toma de muestra - turno ' + CAST(@Turno AS NVARCHAR(10)), @uCaj, DATEADD(MINUTE, 25, @T0)),
-                   (N'Atencion', @IdAtencion, N'Cambio de estado', N'En toma de muestra - box ' + ISNULL((SELECT Numero FROM Box WHERE IdBox = @IdBox), N''), @uOri, DATEADD(MINUTE, 40, @T0));
-        END
-        ELSE
-        BEGIN
-            UPDATE Atencion SET FechaDerivacion = DATEADD(MINUTE, 25, @T0) WHERE IdAtencion = @IdAtencion;
-            INSERT INTO Auditoria (Tabla, IdRegistro, Accion, Detalle, IdUsuario, FechaHora)
-            VALUES (N'Atencion', @IdAtencion, N'Cambio de estado', N'Visita asignada - técnico ' + CAST(@uIti AS NVARCHAR(10)), @uCaj, DATEADD(MINUTE, 25, @T0)),
-                   (N'VisitaDomiciliaria', @IdVisita, N'Cambio de estado', N'Realizada', @uIti, DATEADD(MINUTE, 50 + @Off, @T0));
-        END
-
-        DELETE FROM @c;
-        UPDATE Correlativo SET Ultimo = Ultimo + 1 OUTPUT inserted.Serie, inserted.Ultimo INTO @c WHERE Tipo = 'MUESTRA';
-        SELECT @CodMuestra = Serie + '-' + RIGHT('000000' + CAST(Ultimo AS VARCHAR(10)), 6) FROM @c;
-        SET @EstMuestra = CASE WHEN @Etapa = 'REC' THEN N'Muestra recolectada' ELSE N'Recibida para análisis' END;
-        SELECT @Minutos = NULLIF(MAX(t.MinutosCentrifugacion), 0)
-        FROM #CasoEx x INNER JOIN Examen e ON e.Nombre = x.Examen
-        INNER JOIN TuboExamen te ON te.IdExamen = e.IdExamen INNER JOIN Tubo t ON t.IdTubo = te.IdTubo
-        WHERE x.K = @K;
-
-        INSERT INTO Muestra (IdAtencion, Codigo, FechaGeneracion, IdUsuarioGenera, HoraExtraccion, IdUsuarioToma, FechaValidacion,
-                             CondicionesDeclaradas, FechaIngreso, IdUsuarioIngreso, EstadoConservacion, MinutosCentrifugacion,
-                             FechaAcondicionamiento, IdUsuarioAcondiciona, FechaRecepcion, IdUsuarioRecepcion, Estado)
-        VALUES (@IdAtencion, @CodMuestra, DATEADD(MINUTE, 41 + @Off, @T0), CASE WHEN @Dom = 1 THEN @uIti ELSE @uFle END,
-                DATEADD(MINUTE, 48 + @Off, @T0), CASE WHEN @Dom = 1 THEN @uIti ELSE @uFle END, DATEADD(MINUTE, 50 + @Off, @T0),
-                CASE WHEN @Dom = 1 THEN N'Paciente en ayunas de ' + CAST(@Ayuno AS NVARCHAR(10)) + N' horas' END,
-                CASE WHEN @Etapa = 'REC' THEN NULL ELSE DATEADD(MINUTE, 120 + @Off, @T0) END,
-                CASE WHEN @Etapa = 'REC' THEN NULL ELSE @uAux END,
-                CASE WHEN @Etapa = 'REC' THEN NULL ELSE N'Adecuado' END,
-                CASE WHEN @Etapa = 'REC' THEN NULL ELSE @Minutos END,
-                CASE WHEN @Etapa = 'REC' THEN NULL ELSE DATEADD(MINUTE, 135 + @Off, @T0) END,
-                CASE WHEN @Etapa = 'REC' THEN NULL ELSE @uAux END,
-                CASE WHEN @Etapa = 'REC' THEN NULL ELSE DATEADD(MINUTE, 150 + @Off, @T0) END,
-                CASE WHEN @Etapa = 'REC' THEN NULL ELSE @uAna END,
-                @EstMuestra);
-        SET @IdMuestra = SCOPE_IDENTITY();
-        INSERT INTO Auditoria (Tabla, IdRegistro, Accion, Detalle, IdUsuario, FechaHora)
-        VALUES (N'Atencion', @IdAtencion, N'Cambio de estado', N'Muestra recolectada', CASE WHEN @Dom = 1 THEN @uIti ELSE @uFle END, DATEADD(MINUTE, 50 + @Off, @T0));
-
-        IF @Etapa <> 'REC'
-        BEGIN
-            INSERT INTO MovimientoMuestra (IdMuestra, TipoMovimiento, FechaHora, IdUsuario, Detalle)
-            VALUES (@IdMuestra, N'Ingreso', DATEADD(MINUTE, 120 + @Off, @T0), @uAux, NULL),
-                   (@IdMuestra, N'Acondicionamiento', DATEADD(MINUTE, 135 + @Off, @T0), @uAux,
-                    N'Conservación: Adecuado; centrifugación: ' + ISNULL(CAST(@Minutos AS NVARCHAR(10)) + N' min', N'no aplica')),
-                   (@IdMuestra, N'Recepción', DATEADD(MINUTE, 150 + @Off, @T0), @uAna, NULL);
-            INSERT INTO Auditoria (Tabla, IdRegistro, Accion, Detalle, IdUsuario, FechaHora)
-            VALUES (N'Atencion', @IdAtencion, N'Cambio de estado', N'Recibida para análisis', @uAna, DATEADD(MINUTE, 150 + @Off, @T0));
-
-            INSERT INTO UsoEquipo (IdEquipo, IdMuestra, HoraInicio, IdTecnico, RequiereNuevaCorrida)
-            SELECT q.IdEquipo, @IdMuestra, DATEADD(MINUTE, 170 + @Off, @T0), @uAna, 0
-            FROM (SELECT DISTINCT (SELECT MIN(IdEquipo) FROM Equipo eq WHERE eq.Nombre = x.Equipo) AS IdEquipo FROM #CasoEx x WHERE x.K = @K) q
-            WHERE q.IdEquipo IS NOT NULL;
-        END
-
-        IF @Etapa NOT IN ('REC', 'RRA')
-        BEGIN
-            INSERT INTO ResultadoAnalitico (IdAtencion, IdParametro, Valor, Estado, IdTecnico, FechaRegistro, FechaEnvio, IdMedico, FechaValidacion)
-            SELECT @IdAtencion, pa.IdParametro, r.Valor,
-                   CASE WHEN @Etapa = 'PVA' THEN N'Pendiente de validación' ELSE N'Validado' END,
-                   @uAna, DATEADD(MINUTE, 240 + @Off, @T0), DATEADD(MINUTE, 250 + @Off, @T0),
-                   CASE WHEN @Etapa = 'PVA' THEN NULL ELSE @uPat END,
-                   CASE WHEN @Etapa = 'PVA' THEN NULL ELSE DATEADD(MINUTE, 400 + @Off, @T0) END
-            FROM #CasoRes r
-            INNER JOIN Examen e ON e.Nombre = r.Examen
-            INNER JOIN AtencionExamen ae ON ae.IdAtencion = @IdAtencion AND ae.IdExamen = e.IdExamen
-            CROSS APPLY (SELECT MIN(IdParametro) AS IdParametro FROM Parametro p WHERE p.IdExamen = e.IdExamen AND p.Nombre = r.Parametro AND p.Habilitado = 1) pa
-            WHERE r.K = @K AND pa.IdParametro IS NOT NULL;
-
-            INSERT INTO Auditoria (Tabla, IdRegistro, Accion, Detalle, IdUsuario, FechaHora)
-            SELECT N'Atencion', @IdAtencion, N'Envío a validación',
-                   CAST(COUNT(*) AS NVARCHAR(10)) + N' resultado(s) del examen ' + CAST(pa.IdExamen AS NVARCHAR(10)) + N' enviados a validación',
-                   @uAna, DATEADD(MINUTE, 250 + @Off, @T0)
-            FROM ResultadoAnalitico ra INNER JOIN Parametro pa ON pa.IdParametro = ra.IdParametro
-            WHERE ra.IdAtencion = @IdAtencion
-            GROUP BY pa.IdExamen;
-
-            IF @Etapa <> 'PVA'
-                INSERT INTO Auditoria (Tabla, IdRegistro, Accion, Detalle, IdUsuario, FechaHora)
-                VALUES (N'Atencion', @IdAtencion, N'Cambio de estado', N'Lista para reporte', @uPat, DATEADD(MINUTE, 400 + @Off, @T0));
-        END
-
-        IF @Contenido IS NOT NULL
-        BEGIN
-            SET @Contenido = REPLACE(@Contenido, N'{AT}', @NumAt);
-            SET @EstRep = CASE @Etapa WHEN 'REV' THEN N'En revisión de calidad' WHEN 'PAU' THEN N'Pendiente de autorización'
-                                      WHEN 'DIS' THEN N'Disponible para entrega' ELSE N'Entregado' END;
-            INSERT INTO ReporteClinico (IdAtencion, Version, Contenido, Estado, Definitivo, IdDigitador, FechaGeneracion, IdDirector, FechaAutorizacion)
-            VALUES (@IdAtencion, 1, @Contenido, @EstRep, CASE WHEN @Etapa = 'REV' THEN 0 ELSE 1 END, @uDig, @TGen,
-                    CASE WHEN @Etapa IN ('REV', 'PAU') THEN NULL ELSE @uDir END,
-                    CASE WHEN @Etapa IN ('REV', 'PAU') THEN NULL ELSE DATEADD(MINUTE, 180, @TGen) END);
-            SET @IdReporte = SCOPE_IDENTITY();
-
-            INSERT INTO ReporteSeccion (IdReporte, Version, IdExamen, IdPlantilla, Contenido)
-            SELECT @IdReporte, 1, e.IdExamen, pl.IdPlantilla, s.Contenido
-            FROM #CasoSec s
-            INNER JOIN Examen e ON e.Nombre = s.Examen
-            CROSS APPLY (SELECT MIN(IdPlantilla) AS IdPlantilla FROM Plantilla WHERE Nombre = s.Plantilla) pl
-            WHERE s.K = @K AND pl.IdPlantilla IS NOT NULL;
-
-            INSERT INTO ReporteHistorial (IdReporte, Version, Accion, Observacion, Contenido, IdUsuario, Fecha)
-            SELECT @IdReporte, 1, h.Accion, NULL, CASE WHEN h.Orden = 1 THEN @Contenido END, h.IdUsuario, DATEADD(MINUTE, h.Minuto, @TGen)
-            FROM (VALUES (1, N'Generado', @uDig, 0), (2, N'Enviado a revisión', @uDig, 10), (3, N'Conformidad de calidad', @uCal, 90),
-                         (4, N'Guardado como definitivo', @uDig, 100), (5, N'Enviado a autorización', @uDig, 105),
-                         (6, N'Autorizado', @uDir, 180), (7, N'Enviado a entrega', @uDir, 185)) h (Orden, Accion, IdUsuario, Minuto)
-            WHERE h.Orden <= CASE @Etapa WHEN 'REV' THEN 2 WHEN 'PAU' THEN 5 ELSE 7 END;
-
-            IF @Etapa IN ('CUL', 'ENT')
-            BEGIN
-                INSERT INTO Entrega (IdReporte, NombreRecibe, DniRecibe, Relacion, IdUsuario, FechaEntrega)
-                VALUES (@IdReporte, @Nombres + N' ' + @Apellidos, @Dni, N'Paciente', @uEnt, @TEnt);
-                INSERT INTO ReporteHistorial (IdReporte, Version, Accion, IdUsuario, Fecha)
-                VALUES (@IdReporte, 1, N'Entregado', @uEnt, @TEnt);
-                IF @Etapa = 'CUL'
-                    INSERT INTO Auditoria (Tabla, IdRegistro, Accion, Detalle, IdUsuario, FechaHora)
-                    VALUES (N'Atencion', @IdAtencion, N'Cambio de estado', N'Culminada', @uEnt, DATEADD(MINUTE, 5, @TEnt));
-            END
-        END
-
-        COMMIT;
-        SET @Creados += 1;
-    END TRY
-    BEGIN CATCH
-        IF @@TRANCOUNT > 0 ROLLBACK;
-        CLOSE cur;
-        DEALLOCATE cur;
-        THROW;
-    END CATCH
-    END
-
-    FETCH NEXT FROM cur INTO @K, @Etapa, @Dni, @Nombres, @Apellidos, @Nac, @Sexo, @Direccion, @Telefono, @Dom, @Convenio, @Medio, @BoxNum, @T0, @TGen, @TEnt, @Contenido;
+    RAISERROR(N'Faltan los exámenes. Ejecute primero 03_CEIBIO_Analisis.sql y luego este script. No se cargó nada.', 16, 1);
+    SET NOEXEC ON;
 END
-CLOSE cur;
-DEALLOCATE cur;
-
-PRINT N'Pacientes con atención registrados: ' + CAST(@Creados AS NVARCHAR(10));
-IF @Omitidos > 0 PRINT N'Omitidos porque ya existían (o falta algún examen): ' + CAST(@Omitidos AS NVARCHAR(10));
-GO
-DROP TABLE IF EXISTS #Caso, #CasoEx, #CasoRes, #CasoSec;
 GO
 
+IF EXISTS (SELECT 1 FROM Paciente) OR EXISTS (SELECT 1 FROM Atencion)
+BEGIN
+    RAISERROR(N'La base de datos ya tiene pacientes. Ejecute primero 01, 02 y 03 para empezar desde cero. No se cargó nada.', 16, 1);
+    SET NOEXEC ON;
+END
+GO
+
+SET XACT_ABORT ON;
+
+SET IDENTITY_INSERT Paciente OFF;
+SET IDENTITY_INSERT Atencion OFF;
+SET IDENTITY_INSERT VisitaDomiciliaria OFF;
+SET IDENTITY_INSERT Pago OFF;
+SET IDENTITY_INSERT Comprobante OFF;
+SET IDENTITY_INSERT Muestra OFF;
+SET IDENTITY_INSERT RechazoMuestra OFF;
+SET IDENTITY_INSERT Reporte OFF;
+SET IDENTITY_INSERT Entrega OFF;
+
+BEGIN TRY
+DECLARE @Ahora DATETIME = GETDATE();
+DECLARE @Hoy DATETIME = CAST(CAST(@Ahora AS DATE) AS DATETIME);
+DECLARE @F FLOAT = CASE WHEN DATEDIFF(SECOND, @Hoy, @Ahora) >= 1034 * 60 THEN 60.0 ELSE DATEDIFF(SECOND, @Hoy, @Ahora) / 1034.0 END;
+
+BEGIN TRAN;
+
+SET IDENTITY_INSERT Paciente ON;
+INSERT INTO Paciente (IdPaciente, Dni, Nombres, Apellidos, FechaNacimiento, Sexo, Direccion, Telefono, FechaRegistro) VALUES
+(1, N'66453983', N'Ana Yolanda', N'Díaz Cruz', N'1951-08-09', N'Femenino', N'Av. Cahuide 1221 - Rioja', N'975888073', DATEADD(MINUTE, -86400, @Hoy)),
+(2, N'10340220', N'Iván', N'Panduro Guerrero', N'1966-10-12', N'Masculino', N'Jr. Bolognesi 326 - Rioja', N'923160265', DATEADD(MINUTE, -86400, @Hoy)),
+(3, N'38215876', N'Karina Pilar', N'Ruiz Pérez', N'1986-03-31', N'Femenino', N'Jr. Faustino Maldonado 812 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(4, N'55686986', N'Óscar', N'Shupingahua Ramírez', N'2013-11-02', N'Masculino', N'Jr. Coronel Portillo 1201 - Rioja', N'971397604', DATEADD(MINUTE, -86400, @Hoy)),
+(5, N'59505484', N'Lucía', N'Castillo Rodríguez', N'1989-04-08', N'Femenino', N'Jr. Cajamarca 964 - Rioja', N'988613714', DATEADD(MINUTE, -86400, @Hoy)),
+(6, N'77962320', N'Alberto', N'Vásquez Arévalo', N'1949-11-19', N'Masculino', N'Psje. Las Flores 1329 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(7, N'74315788', N'Milagros', N'Paredes Del Águila', N'1975-11-12', N'Femenino', N'Jr. Coronel Portillo 151 - Rioja', N'927313932', DATEADD(MINUTE, -86400, @Hoy)),
+(8, N'67634371', N'Luis', N'Upiachihua Díaz', N'1979-09-18', N'Masculino', N'Jr. Libertad 1087 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(9, N'43689519', N'Ana', N'Saavedra Lozano', N'1971-08-30', N'Femenino', N'Jr. Ucayali 1471 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(10, N'63948553', N'Alberto', N'Shupingahua Lozano', N'1983-01-12', N'Masculino', N'Jr. San Martín 702 - Rioja', N'911245123', DATEADD(MINUTE, -86400, @Hoy)),
+(11, N'75701930', N'Rosa Silvia', N'Saavedra Upiachihua', N'1989-08-04', N'Femenino', N'Jr. San Martín 632 - Rioja', N'972633522', DATEADD(MINUTE, -86400, @Hoy)),
+(12, N'14512393', N'Ricardo', N'Ruiz Arévalo', N'1947-04-18', N'Masculino', N'Jr. Faustino Maldonado 748 - Rioja', N'923203533', DATEADD(MINUTE, -86400, @Hoy)),
+(13, N'70789987', N'Karina', N'Shupingahua Paredes', N'2005-06-17', N'Femenino', N'Jr. Ucayali 1081 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(14, N'36116972', N'Elmer Fernando', N'Tuesta Díaz', N'1954-10-26', N'Masculino', N'Jr. Ucayali 399 - Rioja', N'911883416', DATEADD(MINUTE, -86400, @Hoy)),
+(15, N'36681370', N'Carmen Ruth', N'Fasabi Torres', N'1999-08-25', N'Femenino', N'Jr. Bolognesi 1371 - Rioja', N'983343091', DATEADD(MINUTE, -86400, @Hoy)),
+(16, N'10688684', N'Manuel', N'Vargas Chávez', N'1993-10-06', N'Masculino', N'Jr. Santo Toribio 1294 - Rioja', N'976033634', DATEADD(MINUTE, -86400, @Hoy)),
+(17, N'39920845', N'Valeria', N'Rojas Fasabi', N'1979-06-14', N'Femenino', N'Av. Cahuide 368 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(18, N'31491145', N'Diego', N'Torres Del Águila', N'2009-09-27', N'Masculino', N'Psje. Las Flores 1300 - Rioja', N'965302958', DATEADD(MINUTE, -86400, @Hoy)),
+(19, N'60466696', N'Milagros', N'Upiachihua Huamán', N'2020-08-12', N'Femenino', N'Jr. Bolognesi 897 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(20, N'13433596', N'Luis', N'Vargas Rodríguez', N'1976-02-04', N'Masculino', N'Jr. Cajamarca 771 - Rioja', N'970416819', DATEADD(MINUTE, -86400, @Hoy)),
+(21, N'32915476', N'Gloria', N'Ruiz Saavedra', N'2008-01-29', N'Femenino', N'Av. Cahuide 1164 - Rioja', N'993663689', DATEADD(MINUTE, -86400, @Hoy)),
+(22, N'63573955', N'Raúl', N'Cruz Ramírez', N'2018-10-26', N'Masculino', N'Jr. San Martín 1425 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(23, N'35303973', N'Rosa', N'Sánchez Panduro', N'1978-06-23', N'Femenino', N'Jr. Alfonso Ugarte 1489 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(24, N'28484701', N'Jorge', N'Tapia Upiachihua', N'2007-06-30', N'Masculino', N'Jr. Santo Toribio 480 - Rioja', N'967090084', DATEADD(MINUTE, -86400, @Hoy)),
+(25, N'50924228', N'Flor', N'Torres Pinedo', N'2005-02-01', N'Femenino', N'Jr. Huallaga 457 - Rioja', N'976787065', DATEADD(MINUTE, -86400, @Hoy)),
+(26, N'33751475', N'Iván', N'Ríos Saavedra', N'1992-08-27', N'Masculino', N'Jr. Coronel Portillo 1087 - Rioja', N'980766545', DATEADD(MINUTE, -86400, @Hoy)),
+(27, N'41049233', N'Yolanda', N'Díaz Tapia', N'2021-06-11', N'Femenino', N'Jr. Bolognesi 1030 - Rioja', N'964761163', DATEADD(MINUTE, -86400, @Hoy)),
+(28, N'57237950', N'Alberto', N'Ruiz Rodríguez', N'1945-12-08', N'Masculino', N'Jr. Libertad 820 - Rioja', N'986817133', DATEADD(MINUTE, -86400, @Hoy)),
+(29, N'49553980', N'Flor Silvia', N'Salazar Tapia', N'1971-05-23', N'Femenino', N'Jr. Faustino Maldonado 1472 - Rioja', N'923617158', DATEADD(MINUTE, -86400, @Hoy)),
+(30, N'18110255', N'Manuel Segundo', N'Mendoza Díaz', N'1953-10-12', N'Masculino', N'Jr. Huallaga 479 - Rioja', N'924270032', DATEADD(MINUTE, -86400, @Hoy)),
+(31, N'52225137', N'Yolanda Ruth', N'Ramírez Ríos', N'2007-05-28', N'Femenino', N'Jr. Faustino Maldonado 624 - Rioja', N'965249698', DATEADD(MINUTE, -86400, @Hoy)),
+(32, N'41571416', N'Iván José', N'Sánchez Díaz', N'2019-10-28', N'Masculino', N'Jr. Faustino Maldonado 351 - Rioja', N'985320070', DATEADD(MINUTE, -86400, @Hoy)),
+(33, N'71209284', N'Ruth', N'Vargas Pérez', N'1967-05-28', N'Femenino', N'Jr. Santo Toribio 1440 - Rioja', N'915101730', DATEADD(MINUTE, -86400, @Hoy)),
+(34, N'26030999', N'Wilmer Pedro', N'Saavedra Arévalo', N'1960-04-18', N'Masculino', N'Jr. Huallaga 1126 - Rioja', N'943766169', DATEADD(MINUTE, -86400, @Hoy)),
+(35, N'13176036', N'Milagros Teresa', N'Sánchez Arévalo', N'1996-08-20', N'Femenino', N'Jr. Alfonso Ugarte 776 - Rioja', N'926416872', DATEADD(MINUTE, -86400, @Hoy)),
+(36, N'55967403', N'César', N'Pérez Rodríguez', N'2004-03-03', N'Masculino', N'Jr. Coronel Portillo 214 - Rioja', N'925112594', DATEADD(MINUTE, -86400, @Hoy)),
+(37, N'26868746', N'Elena', N'Vásquez Flores', N'1974-12-31', N'Femenino', N'Jr. Huallaga 1322 - Rioja', N'998019964', DATEADD(MINUTE, -86400, @Hoy)),
+(38, N'65740367', N'César Julio', N'Rojas Vargas', N'1987-06-04', N'Masculino', N'Jr. Ucayali 590 - Rioja', N'998931731', DATEADD(MINUTE, -86400, @Hoy)),
+(39, N'13814081', N'Juana', N'Ruiz Fasabi', N'1962-07-13', N'Femenino', N'Jr. Alfonso Ugarte 1208 - Rioja', N'963265435', DATEADD(MINUTE, -86400, @Hoy)),
+(40, N'12227450', N'Manuel', N'Cruz Rodríguez', N'1997-01-17', N'Masculino', N'Jr. Coronel Portillo 1080 - Rioja', N'952244317', DATEADD(MINUTE, -86400, @Hoy)),
+(41, N'15101456', N'Lucía', N'Torres Ruiz', N'1963-07-20', N'Femenino', N'Jr. Coronel Portillo 643 - Rioja', N'979853472', DATEADD(MINUTE, -86400, @Hoy)),
+(42, N'42588937', N'Iván', N'Sánchez García', N'1979-09-02', N'Masculino', N'Jr. Grau 554 - Rioja', N'930246318', DATEADD(MINUTE, -86400, @Hoy)),
+(43, N'41207329', N'Noemí', N'Tello Tuesta', N'1971-07-02', N'Femenino', N'Jr. Faustino Maldonado 803 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(44, N'51901923', N'Óscar Elmer', N'Saavedra Lozano', N'2005-01-09', N'Masculino', N'Jr. Libertad 1386 - Rioja', N'975076364', DATEADD(MINUTE, -86400, @Hoy)),
+(45, N'15034008', N'María', N'Upiachihua Del Águila', N'1964-07-18', N'Femenino', N'Jr. Libertad 272 - Rioja', N'983380123', DATEADD(MINUTE, -86400, @Hoy)),
+(46, N'39141699', N'Andrés Diego', N'Díaz Rodríguez', N'1945-08-23', N'Masculino', N'Jr. Alfonso Ugarte 1292 - Rioja', N'915991890', DATEADD(MINUTE, -86400, @Hoy)),
+(47, N'24082320', N'Milagros Yolanda', N'Mendoza Shupingahua', N'2014-03-18', N'Femenino', N'Jr. Libertad 897 - Rioja', N'945090429', DATEADD(MINUTE, -86400, @Hoy)),
+(48, N'49314126', N'César Julio', N'Huamán Mendoza', N'1995-05-23', N'Masculino', N'Jr. Coronel Portillo 684 - Rioja', N'962158604', DATEADD(MINUTE, -86400, @Hoy)),
+(49, N'66727512', N'Sofía', N'García Lozano', N'1989-12-22', N'Femenino', N'Psje. Las Flores 1200 - Rioja', N'979281900', DATEADD(MINUTE, -86400, @Hoy)),
+(50, N'13814208', N'José Alberto', N'Chávez Mendoza', N'1942-04-16', N'Masculino', N'Jr. Bolognesi 1154 - Rioja', N'996356336', DATEADD(MINUTE, -86400, @Hoy)),
+(51, N'50620832', N'Esther Teresa', N'Ramírez Tuesta', N'2002-06-27', N'Femenino', N'Jr. Coronel Portillo 415 - Rioja', N'943306810', DATEADD(MINUTE, -86400, @Hoy)),
+(52, N'19815488', N'Jorge Raúl', N'Ruiz Díaz', N'1987-09-07', N'Masculino', N'Jr. Faustino Maldonado 1363 - Rioja', N'925777156', DATEADD(MINUTE, -86400, @Hoy)),
+(53, N'79651800', N'Teresa', N'Ruiz Vásquez', N'1999-09-21', N'Femenino', N'Jr. Huallaga 1499 - Rioja', N'988559672', DATEADD(MINUTE, -86400, @Hoy)),
+(54, N'51879451', N'Óscar Iván', N'Torres Ruiz', N'1998-01-30', N'Masculino', N'Psje. Las Flores 1455 - Rioja', N'953621033', DATEADD(MINUTE, -86400, @Hoy)),
+(55, N'76195414', N'Diana', N'Fernández Pérez', N'1985-09-21', N'Femenino', N'Jr. Huallaga 461 - Rioja', N'972143747', DATEADD(MINUTE, -86400, @Hoy)),
+(56, N'64988991', N'Víctor', N'Vargas Vargas', N'1947-04-11', N'Masculino', N'Psje. Las Flores 1308 - Rioja', N'930720337', DATEADD(MINUTE, -86400, @Hoy)),
+(57, N'45920556', N'Karina', N'Rojas Arévalo', N'1992-05-15', N'Femenino', N'Jr. Bolognesi 755 - Rioja', N'969652955', DATEADD(MINUTE, -86400, @Hoy)),
+(58, N'54529634', N'Manuel Elmer', N'Salazar Cruz', N'2009-01-04', N'Masculino', N'Jr. Coronel Portillo 352 - Rioja', N'987093109', DATEADD(MINUTE, -86400, @Hoy)),
+(59, N'54180436', N'Karina', N'Tello Rodríguez', N'1961-05-28', N'Femenino', N'Jr. Ucayali 789 - Rioja', N'976395419', DATEADD(MINUTE, -86400, @Hoy)),
+(60, N'38174073', N'Edwin', N'Fasabi Upiachihua', N'1983-10-22', N'Masculino', N'Jr. Huallaga 1427 - Rioja', N'963655345', DATEADD(MINUTE, -86400, @Hoy)),
+(61, N'54830558', N'Noemí Patricia', N'Paredes Rojas', N'1969-12-10', N'Femenino', N'Jr. Santo Toribio 1352 - Rioja', N'973879958', DATEADD(MINUTE, -86400, @Hoy)),
+(62, N'46056809', N'Fernando Luis', N'Cruz Vásquez', N'1992-07-31', N'Masculino', N'Jr. Grau 528 - Rioja', N'979114285', DATEADD(MINUTE, -86400, @Hoy)),
+(63, N'35186307', N'Patricia', N'Tuesta Torres', N'1973-07-13', N'Femenino', N'Psje. Las Flores 123 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(64, N'32921388', N'Jorge Víctor', N'Saavedra Tapia', N'1958-08-03', N'Masculino', N'Jr. Faustino Maldonado 272 - Rioja', N'980034919', DATEADD(MINUTE, -86400, @Hoy)),
+(65, N'13798947', N'Pilar', N'Rojas Díaz', N'1997-07-31', N'Femenino', N'Jr. Ucayali 191 - Rioja', N'978910905', DATEADD(MINUTE, -86400, @Hoy)),
+(66, N'56111589', N'Víctor', N'Lozano Fernández', N'1990-09-18', N'Masculino', N'Jr. Huallaga 1342 - Rioja', N'975540675', DATEADD(MINUTE, -86400, @Hoy)),
+(67, N'27882406', N'Gloria', N'Flores Ruiz', N'2019-12-06', N'Femenino', N'Jr. Cajamarca 849 - Rioja', N'972561166', DATEADD(MINUTE, -86400, @Hoy)),
+(68, N'39298954', N'Pedro Ricardo', N'Tello Castillo', N'1969-09-10', N'Masculino', N'Jr. Grau 941 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(69, N'50078202', N'Noemí', N'Shupingahua Fasabi', N'1978-08-03', N'Femenino', N'Av. Cahuide 285 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(70, N'55581583', N'Ricardo', N'Ruiz Pérez', N'1989-07-30', N'Masculino', N'Jr. Libertad 259 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(71, N'61382379', N'Elena', N'Upiachihua Upiachihua', N'1965-04-25', N'Femenino', N'Jr. Bolognesi 1347 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(72, N'78187209', N'José', N'Tapia Arévalo', N'1945-02-18', N'Masculino', N'Jr. Coronel Portillo 359 - Rioja', N'946330439', DATEADD(MINUTE, -86400, @Hoy)),
+(73, N'53722847', N'Esther', N'Ruiz Rojas', N'1989-04-01', N'Femenino', N'Jr. Santo Toribio 902 - Rioja', N'982355938', DATEADD(MINUTE, -86400, @Hoy)),
+(74, N'27616973', N'Pedro Alberto', N'Chávez Chávez', N'1950-05-09', N'Masculino', N'Psje. Las Flores 1445 - Rioja', N'999475391', DATEADD(MINUTE, -86400, @Hoy)),
+(75, N'45911099', N'Rosa Isabel', N'Ruiz Rojas', N'1973-05-29', N'Femenino', N'Jr. Alfonso Ugarte 830 - Rioja', N'932588066', DATEADD(MINUTE, -86400, @Hoy)),
+(76, N'65555028', N'Miguel', N'Ruiz Chávez', N'1964-05-10', N'Masculino', N'Av. Cahuide 1102 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(77, N'22346567', N'María Yolanda', N'Tuesta Fasabi', N'1980-02-09', N'Femenino', N'Jr. Santo Toribio 933 - Rioja', N'953554102', DATEADD(MINUTE, -86400, @Hoy)),
+(78, N'11015315', N'Jorge', N'Flores Lozano', N'2016-08-30', N'Masculino', N'Jr. Bolognesi 822 - Rioja', N'944524517', DATEADD(MINUTE, -86400, @Hoy)),
+(79, N'35679466', N'Gloria', N'Mendoza Shupingahua', N'1943-11-30', N'Femenino', N'Jr. Bolognesi 965 - Rioja', N'936767803', DATEADD(MINUTE, -86400, @Hoy)),
+(80, N'59975934', N'Miguel Edwin', N'Ruiz Tapia', N'2007-08-30', N'Masculino', N'Jr. Coronel Portillo 964 - Rioja', N'971657845', DATEADD(MINUTE, -86400, @Hoy)),
+(81, N'74667003', N'Teresa', N'Castillo Panduro', N'2013-08-26', N'Femenino', N'Jr. San Martín 500 - Rioja', N'920578873', DATEADD(MINUTE, -86400, @Hoy)),
+(82, N'33101803', N'Óscar', N'Mendoza Vásquez', N'2003-08-15', N'Masculino', N'Jr. Santo Toribio 987 - Rioja', N'967431352', DATEADD(MINUTE, -86400, @Hoy)),
+(83, N'48536141', N'María', N'Chávez Salazar', N'1955-07-29', N'Femenino', N'Jr. Huallaga 915 - Rioja', N'979929784', DATEADD(MINUTE, -86400, @Hoy)),
+(84, N'28514997', N'Hugo', N'Vargas Ruiz', N'2012-03-29', N'Masculino', N'Psje. Las Flores 394 - Rioja', N'958183454', DATEADD(MINUTE, -86400, @Hoy)),
+(85, N'44206273', N'Karina Mercedes', N'Sánchez Pérez', N'1960-09-11', N'Femenino', N'Jr. Bolognesi 1044 - Rioja', N'983295957', DATEADD(MINUTE, -86400, @Hoy)),
+(86, N'49830184', N'Ricardo', N'Díaz Salazar', N'2018-07-18', N'Masculino', N'Jr. Bolognesi 1308 - Rioja', N'980818310', DATEADD(MINUTE, -86400, @Hoy)),
+(87, N'74240714', N'Karina', N'Pinedo Saavedra', N'1973-05-14', N'Femenino', N'Jr. Grau 413 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(88, N'44218572', N'Jorge Wilmer', N'Torres Mendoza', N'2020-03-31', N'Masculino', N'Jr. Grau 245 - Rioja', N'979902347', DATEADD(MINUTE, -86400, @Hoy)),
+(89, N'51209230', N'Ana', N'Fernández Chávez', N'1979-08-25', N'Femenino', N'Jr. San Martín 759 - Rioja', N'972903586', DATEADD(MINUTE, -86400, @Hoy)),
+(90, N'66219399', N'Diego Víctor', N'Shupingahua Pérez', N'2018-03-07', N'Masculino', N'Jr. Cajamarca 610 - Rioja', N'968857550', DATEADD(MINUTE, -86400, @Hoy)),
+(91, N'74805280', N'Sofía', N'Lozano Pinedo', N'1974-05-05', N'Femenino', N'Jr. Grau 1121 - Rioja', NULL, DATEADD(MINUTE, -86400, @Hoy)),
+(92, N'28829146', N'Wilmer', N'Upiachihua Saavedra', N'1995-06-13', N'Masculino', N'Jr. San Martín 1167 - Rioja', N'967943072', DATEADD(MINUTE, -86400, @Hoy)),
+(93, N'32328494', N'Noemí', N'Vargas Upiachihua', N'1974-04-20', N'Femenino', N'Jr. Bolognesi 1252 - Rioja', N'939098671', DATEADD(MINUTE, -86400, @Hoy)),
+(94, N'24906099', N'Julio Miguel', N'Saavedra Tello', N'1949-12-15', N'Masculino', N'Jr. Bolognesi 951 - Rioja', N'910774614', DATEADD(MINUTE, -86400, @Hoy)),
+(95, N'45754149', N'Juana Patricia', N'Mendoza Upiachihua', N'1988-04-22', N'Femenino', N'Jr. Bolognesi 622 - Rioja', N'914878080', DATEADD(MINUTE, -86400, @Hoy)),
+(96, N'14774607', N'Pedro', N'Vásquez Panduro', N'1989-12-22', N'Masculino', N'Jr. Alfonso Ugarte 1056 - Rioja', N'979187742', DATEADD(MINUTE, -86400, @Hoy)),
+(97, N'16310160', N'Mercedes', N'Huamán Lozano', N'1995-10-01', N'Femenino', N'Jr. Bolognesi 444 - Rioja', N'947463204', DATEADD(MINUTE, -86400, @Hoy)),
+(98, N'44808258', N'Pedro Martín', N'Flores Lozano', N'2015-06-27', N'Masculino', N'Jr. Alfonso Ugarte 1219 - Rioja', N'995321016', DATEADD(MINUTE, -86400, @Hoy)),
+(99, N'17143479', N'Yolanda', N'Guerrero Ruiz', N'1973-04-15', N'Femenino', N'Jr. Huallaga 567 - Rioja', N'972280141', DATEADD(MINUTE, -86400, @Hoy)),
+(100, N'21995552', N'Carlos José', N'Del Águila Pinedo', N'1982-04-22', N'Masculino', N'Jr. Santo Toribio 1374 - Rioja', N'941794273', DATEADD(MINUTE, -86400, @Hoy));
+SET IDENTITY_INSERT Paciente OFF;
+
+SET IDENTITY_INSERT Atencion ON;
+INSERT INTO Atencion (IdAtencion, IdPaciente, FechaRegistro, Modalidad, IdConvenio, Subtotal, Descuento, Total, HorasAyuno, Medicamentos, Estado, NumeroTurno, FechaTurno, MotivoAnulacion) VALUES
+(1, 41, DATEADD(MINUTE, -61322, @Hoy), N'En sede', NULL, 95.00, 0.00, 95.00, 8, N'Atorvastatina 20 mg', N'Entregada', 1, CAST(DATEADD(DAY, -43, @Hoy) AS DATE), NULL),
+(2, 90, DATEADD(MINUTE, -61270, @Hoy), N'A domicilio', NULL, 90.00, 0.00, 90.00, NULL, NULL, N'Entregada', NULL, NULL, NULL),
+(3, 27, DATEADD(MINUTE, -59782, @Hoy), N'En sede', NULL, 20.00, 0.00, 20.00, 8, NULL, N'Entregada', 1, CAST(DATEADD(DAY, -42, @Hoy) AS DATE), NULL),
+(4, 72, DATEADD(MINUTE, -58571, @Hoy), N'En sede', NULL, 100.00, 0.00, 100.00, 12, NULL, N'Entregada', 1, CAST(DATEADD(DAY, -41, @Hoy) AS DATE), NULL),
+(5, 20, DATEADD(MINUTE, -58528, @Hoy), N'En sede', 1, 45.00, 4.50, 40.50, 0, N'Atorvastatina 20 mg', N'Entregada', 2, CAST(DATEADD(DAY, -41, @Hoy) AS DATE), NULL),
+(6, 22, DATEADD(MINUTE, -58462, @Hoy), N'En sede', 1, 95.00, 9.50, 85.50, 8, NULL, N'Entregada', 3, CAST(DATEADD(DAY, -41, @Hoy) AS DATE), NULL),
+(7, 93, DATEADD(MINUTE, -57112, @Hoy), N'A domicilio', 1, 105.00, 10.50, 94.50, NULL, N'Metformina 850 mg', N'Entregada', NULL, NULL, NULL),
+(8, 96, DATEADD(MINUTE, -55589, @Hoy), N'En sede', NULL, 165.00, 0.00, 165.00, 0, N'Levotiroxina 50 µg', N'Entregada', 1, CAST(DATEADD(DAY, -39, @Hoy) AS DATE), NULL),
+(9, 22, DATEADD(MINUTE, -55582, @Hoy), N'En sede', NULL, 220.00, 0.00, 220.00, 12, N'Atorvastatina 20 mg', N'Entregada', 2, CAST(DATEADD(DAY, -39, @Hoy) AS DATE), NULL),
+(10, 8, DATEADD(MINUTE, -55539, @Hoy), N'En sede', NULL, 15.00, 0.00, 15.00, 12, NULL, N'Entregada', 3, CAST(DATEADD(DAY, -39, @Hoy) AS DATE), NULL),
+(11, 35, DATEADD(MINUTE, -54075, @Hoy), N'En sede', NULL, 55.00, 0.00, 55.00, 10, NULL, N'Entregada', 1, CAST(DATEADD(DAY, -38, @Hoy) AS DATE), NULL),
+(12, 57, DATEADD(MINUTE, -49757, @Hoy), N'En sede', NULL, 10.00, 0.00, 10.00, 0, N'Ninguno', N'Entregada', 1, CAST(DATEADD(DAY, -35, @Hoy) AS DATE), NULL),
+(13, 46, DATEADD(MINUTE, -48504, @Hoy), N'En sede', 2, 65.00, 9.75, 55.25, 10, NULL, N'Entregada', 1, CAST(DATEADD(DAY, -34, @Hoy) AS DATE), NULL),
+(14, 99, DATEADD(MINUTE, -48367, @Hoy), N'En sede', 2, 70.00, 10.50, 59.50, 12, N'Losartán 50 mg', N'Entregada', 2, CAST(DATEADD(DAY, -34, @Hoy) AS DATE), NULL),
+(15, 52, DATEADD(MINUTE, -47067, @Hoy), N'En sede', NULL, 45.00, 0.00, 45.00, 10, NULL, N'Entregada', 1, CAST(DATEADD(DAY, -33, @Hoy) AS DATE), NULL),
+(16, 77, DATEADD(MINUTE, -46956, @Hoy), N'En sede', NULL, 100.00, 0.00, 100.00, 8, N'Levotiroxina 50 µg', N'Entregada', 2, CAST(DATEADD(DAY, -33, @Hoy) AS DATE), NULL),
+(17, 83, DATEADD(MINUTE, -45658, @Hoy), N'En sede', NULL, 90.00, 0.00, 90.00, 12, N'Losartán 50 mg', N'Entregada', 1, CAST(DATEADD(DAY, -32, @Hoy) AS DATE), NULL),
+(18, 92, DATEADD(MINUTE, -44160, @Hoy), N'A domicilio', 1, 135.00, 13.50, 121.50, NULL, N'Levotiroxina 50 µg', N'Entregada', NULL, NULL, NULL),
+(19, 38, DATEADD(MINUTE, -44020, @Hoy), N'En sede', NULL, 20.00, 0.00, 20.00, 10, NULL, N'Entregada', 1, CAST(DATEADD(DAY, -31, @Hoy) AS DATE), NULL),
+(20, 76, DATEADD(MINUTE, -42689, @Hoy), N'En sede', NULL, 45.00, 0.00, 45.00, 12, N'Metformina 850 mg', N'Entregada', 1, CAST(DATEADD(DAY, -30, @Hoy) AS DATE), NULL),
+(21, 10, DATEADD(MINUTE, -42516, @Hoy), N'En sede', NULL, 55.00, 0.00, 55.00, 12, NULL, N'Entregada', 2, CAST(DATEADD(DAY, -30, @Hoy) AS DATE), NULL),
+(22, 45, DATEADD(MINUTE, -38383, @Hoy), N'En sede', NULL, 37.00, 0.00, 37.00, 12, N'Levotiroxina 50 µg', N'Entregada', 1, CAST(DATEADD(DAY, -27, @Hoy) AS DATE), NULL),
+(23, 65, DATEADD(MINUTE, -35334, @Hoy), N'En sede', NULL, 57.00, 0.00, 57.00, 12, N'Losartán 50 mg', N'Entregada', 1, CAST(DATEADD(DAY, -25, @Hoy) AS DATE), NULL),
+(24, 86, DATEADD(MINUTE, -34026, @Hoy), N'En sede', 1, 82.00, 8.20, 73.80, 12, NULL, N'Entregada', 1, CAST(DATEADD(DAY, -24, @Hoy) AS DATE), NULL),
+(25, 64, DATEADD(MINUTE, -31125, @Hoy), N'En sede', 1, 100.00, 10.00, 90.00, 0, NULL, N'Entregada', 1, CAST(DATEADD(DAY, -22, @Hoy) AS DATE), NULL),
+(26, 5, DATEADD(MINUTE, -30987, @Hoy), N'En sede', NULL, 145.00, 0.00, 145.00, 10, N'Ninguno', N'Entregada', 2, CAST(DATEADD(DAY, -22, @Hoy) AS DATE), NULL),
+(27, 98, DATEADD(MINUTE, -29673, @Hoy), N'A domicilio', 1, 30.00, 3.00, 27.00, NULL, N'Levotiroxina 50 µg', N'Entregada', NULL, NULL, NULL),
+(28, 58, DATEADD(MINUTE, -29542, @Hoy), N'En sede', 2, 57.00, 8.55, 48.45, 12, NULL, N'Entregada', 1, CAST(DATEADD(DAY, -21, @Hoy) AS DATE), NULL),
+(29, 38, DATEADD(MINUTE, -26761, @Hoy), N'A domicilio', NULL, 20.00, 0.00, 20.00, NULL, N'Losartán 50 mg', N'Entregada', NULL, NULL, NULL),
+(30, 25, DATEADD(MINUTE, -26747, @Hoy), N'En sede', NULL, 35.00, 0.00, 35.00, 12, NULL, N'Anulada', NULL, NULL, N'El paciente desistió de realizarse los exámenes'),
+(31, 75, DATEADD(MINUTE, -25301, @Hoy), N'En sede', NULL, 25.00, 0.00, 25.00, 12, N'Losartán 50 mg', N'Entregada', 1, CAST(DATEADD(DAY, -18, @Hoy) AS DATE), NULL),
+(32, 34, DATEADD(MINUTE, -25297, @Hoy), N'En sede', NULL, 15.00, 0.00, 15.00, 12, NULL, N'Entregada', 2, CAST(DATEADD(DAY, -18, @Hoy) AS DATE), NULL),
+(33, 14, DATEADD(MINUTE, -22574, @Hoy), N'A domicilio', NULL, 25.00, 0.00, 25.00, NULL, N'Atorvastatina 20 mg', N'Entregada', NULL, NULL, NULL),
+(34, 56, DATEADD(MINUTE, -22519, @Hoy), N'En sede', NULL, 65.00, 0.00, 65.00, 8, N'Levotiroxina 50 µg', N'Entregada', 1, CAST(DATEADD(DAY, -16, @Hoy) AS DATE), NULL),
+(35, 55, DATEADD(MINUTE, -21161, @Hoy), N'En sede', 2, 70.00, 10.50, 59.50, 12, N'Levotiroxina 50 µg', N'Entregada', 1, CAST(DATEADD(DAY, -15, @Hoy) AS DATE), NULL),
+(36, 54, DATEADD(MINUTE, -21056, @Hoy), N'En sede', NULL, 67.00, 0.00, 67.00, 12, N'Atorvastatina 20 mg', N'Entregada', 2, CAST(DATEADD(DAY, -15, @Hoy) AS DATE), NULL),
+(37, 31, DATEADD(MINUTE, -19704, @Hoy), N'En sede', 1, 87.00, 8.70, 78.30, 12, N'Losartán 50 mg', N'Entregada', 1, CAST(DATEADD(DAY, -14, @Hoy) AS DATE), NULL),
+(38, 91, DATEADD(MINUTE, -19621, @Hoy), N'En sede', 2, 82.00, 12.30, 69.70, 12, N'Levotiroxina 50 µg', N'Entregada', 2, CAST(DATEADD(DAY, -14, @Hoy) AS DATE), NULL),
+(39, 100, DATEADD(MINUTE, -19461, @Hoy), N'A domicilio', NULL, 32.00, 0.00, 32.00, NULL, NULL, N'Anulada', NULL, NULL, N'El paciente desistió de realizarse los exámenes'),
+(40, 73, DATEADD(MINUTE, -18259, @Hoy), N'A domicilio', NULL, 10.00, 0.00, 10.00, NULL, NULL, N'Entregada', NULL, NULL, NULL),
+(41, 85, DATEADD(MINUTE, -18230, @Hoy), N'En sede', NULL, 57.00, 0.00, 57.00, 12, N'Levotiroxina 50 µg', N'Entregada', 1, CAST(DATEADD(DAY, -13, @Hoy) AS DATE), NULL),
+(42, 44, DATEADD(MINUTE, -15136, @Hoy), N'En sede', NULL, 52.00, 0.00, 52.00, 12, N'Losartán 50 mg', N'Entregada', 1, CAST(DATEADD(DAY, -11, @Hoy) AS DATE), NULL),
+(43, 68, DATEADD(MINUTE, -13820, @Hoy), N'En sede', NULL, 25.00, 0.00, 25.00, 8, N'Atorvastatina 20 mg', N'Entregada', 1, CAST(DATEADD(DAY, -10, @Hoy) AS DATE), NULL),
+(44, 87, DATEADD(MINUTE, -12451, @Hoy), N'A domicilio', NULL, 122.00, 0.00, 122.00, NULL, N'Atorvastatina 20 mg', N'Entregada', NULL, NULL, NULL),
+(45, 30, DATEADD(MINUTE, -12395, @Hoy), N'En sede', NULL, 40.00, 0.00, 40.00, 12, NULL, N'Entregada', 1, CAST(DATEADD(DAY, -9, @Hoy) AS DATE), NULL),
+(46, 32, DATEADD(MINUTE, -12394, @Hoy), N'En sede', NULL, 65.00, 0.00, 65.00, 10, NULL, N'Entregada', 2, CAST(DATEADD(DAY, -9, @Hoy) AS DATE), NULL),
+(47, 9, DATEADD(MINUTE, -12261, @Hoy), N'A domicilio', NULL, 25.00, 0.00, 25.00, NULL, N'Metformina 850 mg', N'Entregada', NULL, NULL, NULL),
+(48, 66, DATEADD(MINUTE, -11009, @Hoy), N'En sede', 1, 70.00, 7.00, 63.00, 10, NULL, N'Entregada', 1, CAST(DATEADD(DAY, -8, @Hoy) AS DATE), NULL),
+(49, 89, DATEADD(MINUTE, -10852, @Hoy), N'En sede', NULL, 37.00, 0.00, 37.00, 12, NULL, N'Anulada', 2, CAST(DATEADD(DAY, -8, @Hoy) AS DATE), N'El paciente solicitó la devolución antes de la toma de muestra'),
+(50, 2, DATEADD(MINUTE, -8086, @Hoy), N'En sede', NULL, 45.00, 0.00, 45.00, 12, N'Atorvastatina 20 mg', N'Resultado listo', 1, CAST(DATEADD(DAY, -6, @Hoy) AS DATE), NULL),
+(51, 30, DATEADD(MINUTE, -6753, @Hoy), N'En sede', NULL, 95.00, 0.00, 95.00, 12, N'Losartán 50 mg', N'Resultado listo', 1, CAST(DATEADD(DAY, -5, @Hoy) AS DATE), NULL),
+(52, 84, DATEADD(MINUTE, -6705, @Hoy), N'En sede', 2, 145.00, 21.75, 123.25, 12, NULL, N'Resultado listo', 2, CAST(DATEADD(DAY, -5, @Hoy) AS DATE), NULL),
+(53, 23, DATEADD(MINUTE, -6608, @Hoy), N'En sede', 1, 90.00, 9.00, 81.00, 12, N'Metformina 850 mg', N'Resultado listo', 3, CAST(DATEADD(DAY, -5, @Hoy) AS DATE), NULL),
+(54, 36, DATEADD(MINUTE, -6560, @Hoy), N'En sede', 2, 165.00, 24.75, 140.25, 12, NULL, N'Anulada', NULL, NULL, N'El paciente desistió de realizarse los exámenes'),
+(55, 12, DATEADD(MINUTE, -6532, @Hoy), N'En sede', NULL, 25.00, 0.00, 25.00, 10, N'Metformina 850 mg', N'Resultado listo', 4, CAST(DATEADD(DAY, -5, @Hoy) AS DATE), NULL),
+(56, 61, DATEADD(MINUTE, -5319, @Hoy), N'En sede', NULL, 77.00, 0.00, 77.00, 12, N'Ninguno', N'Resultado listo', 1, CAST(DATEADD(DAY, -4, @Hoy) AS DATE), NULL),
+(57, 4, DATEADD(MINUTE, -5310, @Hoy), N'En sede', NULL, 135.00, 0.00, 135.00, 8, NULL, N'Resultado listo', 2, CAST(DATEADD(DAY, -4, @Hoy) AS DATE), NULL),
+(58, 80, DATEADD(MINUTE, -5289, @Hoy), N'En sede', NULL, 20.00, 0.00, 20.00, 10, NULL, N'Resultado listo', 3, CAST(DATEADD(DAY, -4, @Hoy) AS DATE), NULL),
+(59, 62, DATEADD(MINUTE, -3866, @Hoy), N'En sede', NULL, 55.00, 0.00, 55.00, 12, NULL, N'Resultado listo', 1, CAST(DATEADD(DAY, -3, @Hoy) AS DATE), NULL),
+(60, 33, DATEADD(MINUTE, -2434, @Hoy), N'En sede', 1, 30.00, 3.00, 27.00, 8, NULL, N'Resultado listo', 1, CAST(DATEADD(DAY, -2, @Hoy) AS DATE), NULL),
+(61, 52, DATEADD(MINUTE, -2419, @Hoy), N'En sede', 2, 15.00, 2.25, 12.75, 12, N'Levotiroxina 50 µg', N'Pendiente de validación', 2, CAST(DATEADD(DAY, -2, @Hoy) AS DATE), NULL),
+(62, 69, DATEADD(MINUTE, -2405, @Hoy), N'A domicilio', 1, 35.00, 3.50, 31.50, NULL, NULL, N'Visita programada', NULL, NULL, NULL),
+(63, 17, DATEADD(MINUTE, -2375, @Hoy), N'En sede', 1, 60.00, 6.00, 54.00, 12, N'Ninguno', N'Pendiente de validación', 3, CAST(DATEADD(DAY, -2, @Hoy) AS DATE), NULL),
+(64, 29, DATEADD(MINUTE, -2371, @Hoy), N'En sede', 1, 90.00, 9.00, 81.00, 12, NULL, N'Resultado listo', 4, CAST(DATEADD(DAY, -2, @Hoy) AS DATE), NULL),
+(65, 3, DATEADD(MINUTE, -2360, @Hoy), N'En sede', 2, 127.00, 19.05, 107.95, 8, NULL, N'Pendiente de validación', 5, CAST(DATEADD(DAY, -2, @Hoy) AS DATE), NULL),
+(66, 89, DATEADD(MINUTE, -2274, @Hoy), N'A domicilio', 1, 115.00, 11.50, 103.50, NULL, N'Losartán 50 mg', N'Pendiente de validación', NULL, NULL, NULL),
+(67, 37, DATEADD(MINUTE, -1005, @Hoy), N'A domicilio', NULL, 10.00, 0.00, 10.00, NULL, N'Ninguno', N'Visita programada', NULL, NULL, NULL),
+(68, 53, DATEADD(MINUTE, -1000, @Hoy), N'En sede', NULL, 60.00, 0.00, 60.00, 12, N'Metformina 850 mg', N'Anulada', 1, CAST(DATEADD(DAY, -1, @Hoy) AS DATE), N'El paciente solicitó la devolución antes de la toma de muestra'),
+(69, 77, DATEADD(MINUTE, -999, @Hoy), N'En sede', NULL, 35.00, 0.00, 35.00, 10, N'Ninguno', N'Pendiente de validación', 2, CAST(DATEADD(DAY, -1, @Hoy) AS DATE), NULL),
+(70, 11, DATEADD(MINUTE, -987, @Hoy), N'En sede', NULL, 75.00, 0.00, 75.00, 12, N'Losartán 50 mg', N'Resultado listo', 3, CAST(DATEADD(DAY, -1, @Hoy) AS DATE), NULL),
+(71, 47, DATEADD(MINUTE, -986, @Hoy), N'En sede', 1, 20.00, 2.00, 18.00, 12, NULL, N'Resultado listo', 4, CAST(DATEADD(DAY, -1, @Hoy) AS DATE), NULL),
+(72, 88, DATEADD(MINUTE, -951, @Hoy), N'En sede', 2, 50.00, 7.50, 42.50, 12, N'Levotiroxina 50 µg', N'En análisis', 5, CAST(DATEADD(DAY, -1, @Hoy) AS DATE), NULL),
+(73, 51, DATEADD(MINUTE, -917, @Hoy), N'En sede', NULL, 65.00, 0.00, 65.00, 10, NULL, N'En análisis', 6, CAST(DATEADD(DAY, -1, @Hoy) AS DATE), NULL),
+(74, 13, DATEADD(MINUTE, -906, @Hoy), N'En sede', NULL, 37.00, 0.00, 37.00, 12, N'Atorvastatina 20 mg', N'Resultado listo', 7, CAST(DATEADD(DAY, -1, @Hoy) AS DATE), NULL),
+(75, 21, DATEADD(MINUTE, -872, @Hoy), N'En sede', NULL, 80.00, 0.00, 80.00, 12, N'Atorvastatina 20 mg', N'En análisis', 8, CAST(DATEADD(DAY, -1, @Hoy) AS DATE), NULL),
+(76, 19, DATEADD(MINUTE, -857, @Hoy), N'En sede', 1, 110.00, 11.00, 99.00, 12, NULL, N'En análisis', 9, CAST(DATEADD(DAY, -1, @Hoy) AS DATE), NULL),
+(77, 24, DATEADD(MINUTE, -828, @Hoy), N'En sede', NULL, 60.00, 0.00, 60.00, 12, NULL, N'Pendiente de validación', 10, CAST(DATEADD(DAY, -1, @Hoy) AS DATE), NULL),
+(78, 50, DATEADD(MINUTE, -802, @Hoy), N'A domicilio', NULL, 72.00, 0.00, 72.00, NULL, N'Ninguno', N'Visita programada', NULL, NULL, NULL),
+(79, 39, DATEADD(MINUTE, -738, @Hoy), N'A domicilio', NULL, 10.00, 0.00, 10.00, NULL, NULL, N'Visita programada', NULL, NULL, NULL),
+(80, 78, DATEADD(SECOND, CAST(430 * @F AS INT), @Hoy), N'En sede', 1, 105.00, 10.50, 94.50, 8, N'Metformina 850 mg', N'Pendiente de pago', NULL, NULL, NULL),
+(81, 48, DATEADD(SECOND, CAST(435 * @F AS INT), @Hoy), N'En sede', NULL, 25.00, 0.00, 25.00, 10, N'Metformina 850 mg', N'En análisis', 1, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(82, 71, DATEADD(SECOND, CAST(438 * @F AS INT), @Hoy), N'En sede', 2, 32.00, 4.80, 27.20, 12, N'Ninguno', N'En espera de toma', 2, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(83, 50, DATEADD(SECOND, CAST(441 * @F AS INT), @Hoy), N'En sede', NULL, 170.00, 0.00, 170.00, 12, N'Atorvastatina 20 mg', N'Pendiente de validación', 3, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(84, 90, DATEADD(SECOND, CAST(441 * @F AS INT), @Hoy), N'A domicilio', NULL, 45.00, 0.00, 45.00, NULL, N'Atorvastatina 20 mg', N'Visita programada', NULL, NULL, NULL),
+(85, 29, DATEADD(SECOND, CAST(445 * @F AS INT), @Hoy), N'A domicilio', 1, 185.00, 18.50, 166.50, NULL, NULL, N'Visita programada', NULL, NULL, NULL),
+(86, 97, DATEADD(SECOND, CAST(446 * @F AS INT), @Hoy), N'En sede', NULL, 95.00, 0.00, 95.00, 12, N'Losartán 50 mg', N'Pendiente de validación', 4, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(87, 43, DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy), N'En sede', 1, 135.00, 13.50, 121.50, 8, NULL, N'Muestra tomada', 5, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(88, 63, DATEADD(SECOND, CAST(481 * @F AS INT), @Hoy), N'En sede', NULL, 65.00, 0.00, 65.00, 12, NULL, N'Pendiente de pago', NULL, NULL, NULL),
+(89, 17, DATEADD(SECOND, CAST(492 * @F AS INT), @Hoy), N'En sede', 2, 45.00, 6.75, 38.25, 12, NULL, N'Muestra tomada', 6, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(90, 92, DATEADD(SECOND, CAST(519 * @F AS INT), @Hoy), N'En sede', NULL, 82.00, 0.00, 82.00, 12, NULL, N'En espera de toma', 7, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(91, 79, DATEADD(SECOND, CAST(524 * @F AS INT), @Hoy), N'A domicilio', NULL, 48.00, 0.00, 48.00, NULL, NULL, N'Visita programada', NULL, NULL, NULL),
+(92, 1, DATEADD(SECOND, CAST(526 * @F AS INT), @Hoy), N'En sede', NULL, 62.00, 0.00, 62.00, 12, N'Losartán 50 mg', N'En espera de toma', 8, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(93, 60, DATEADD(SECOND, CAST(532 * @F AS INT), @Hoy), N'En sede', NULL, 30.00, 0.00, 30.00, 10, N'Atorvastatina 20 mg', N'Pendiente de pago', NULL, NULL, NULL),
+(94, 49, DATEADD(SECOND, CAST(549 * @F AS INT), @Hoy), N'En sede', 1, 80.00, 8.00, 72.00, 12, N'Levotiroxina 50 µg', N'En análisis', 9, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(95, 16, DATEADD(SECOND, CAST(550 * @F AS INT), @Hoy), N'En sede', NULL, 35.00, 0.00, 35.00, 12, NULL, N'Pendiente de pago', NULL, NULL, NULL),
+(96, 28, DATEADD(SECOND, CAST(551 * @F AS INT), @Hoy), N'En sede', NULL, 20.00, 0.00, 20.00, 12, N'Ninguno', N'En espera de toma', 10, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(97, 42, DATEADD(SECOND, CAST(557 * @F AS INT), @Hoy), N'En sede', 1, 45.00, 4.50, 40.50, 8, N'Ninguno', N'Muestra tomada', 11, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(98, 74, DATEADD(SECOND, CAST(576 * @F AS INT), @Hoy), N'A domicilio', NULL, 25.00, 0.00, 25.00, NULL, NULL, N'Pendiente de pago', NULL, NULL, NULL),
+(99, 59, DATEADD(SECOND, CAST(589 * @F AS INT), @Hoy), N'En sede', NULL, 22.00, 0.00, 22.00, 12, N'Levotiroxina 50 µg', N'En análisis', 12, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(100, 26, DATEADD(SECOND, CAST(604 * @F AS INT), @Hoy), N'En sede', NULL, 150.00, 0.00, 150.00, 8, N'Losartán 50 mg', N'Muestra tomada', 13, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(101, 18, DATEADD(SECOND, CAST(606 * @F AS INT), @Hoy), N'En sede', NULL, 15.00, 0.00, 15.00, 12, NULL, N'Pendiente de validación', 14, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(102, 86, DATEADD(SECOND, CAST(618 * @F AS INT), @Hoy), N'En sede', NULL, 95.00, 0.00, 95.00, 12, N'Losartán 50 mg', N'Muestra tomada', 15, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(103, 42, DATEADD(SECOND, CAST(619 * @F AS INT), @Hoy), N'En sede', NULL, 115.00, 0.00, 115.00, 12, NULL, N'En análisis', 16, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(104, 94, DATEADD(SECOND, CAST(625 * @F AS INT), @Hoy), N'En sede', NULL, 45.00, 0.00, 45.00, 12, N'Atorvastatina 20 mg', N'En espera de toma', 17, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(105, 83, DATEADD(SECOND, CAST(636 * @F AS INT), @Hoy), N'En sede', NULL, 70.00, 0.00, 70.00, 8, NULL, N'Pendiente de pago', NULL, NULL, NULL),
+(106, 43, DATEADD(SECOND, CAST(655 * @F AS INT), @Hoy), N'A domicilio', NULL, 55.00, 0.00, 55.00, NULL, N'Levotiroxina 50 µg', N'En análisis', NULL, NULL, NULL),
+(107, 13, DATEADD(SECOND, CAST(658 * @F AS INT), @Hoy), N'En sede', NULL, 20.00, 0.00, 20.00, 12, N'Ninguno', N'Pendiente de pago', NULL, NULL, NULL),
+(108, 82, DATEADD(SECOND, CAST(661 * @F AS INT), @Hoy), N'En sede', NULL, 50.00, 0.00, 50.00, 12, N'Ninguno', N'En espera de toma', 18, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(109, 98, DATEADD(SECOND, CAST(662 * @F AS INT), @Hoy), N'A domicilio', NULL, 97.00, 0.00, 97.00, NULL, N'Atorvastatina 20 mg', N'En análisis', NULL, NULL, NULL),
+(110, 15, DATEADD(SECOND, CAST(663 * @F AS INT), @Hoy), N'En sede', NULL, 25.00, 0.00, 25.00, 12, N'Metformina 850 mg', N'Pendiente de pago', NULL, NULL, NULL),
+(111, 70, DATEADD(SECOND, CAST(672 * @F AS INT), @Hoy), N'En sede', NULL, 25.00, 0.00, 25.00, 10, N'Levotiroxina 50 µg', N'Pendiente de pago', NULL, NULL, NULL),
+(112, 6, DATEADD(SECOND, CAST(689 * @F AS INT), @Hoy), N'En sede', NULL, 35.00, 0.00, 35.00, 12, N'Atorvastatina 20 mg', N'Pendiente de pago', NULL, NULL, NULL),
+(113, 40, DATEADD(SECOND, CAST(695 * @F AS INT), @Hoy), N'En sede', NULL, 42.00, 0.00, 42.00, 12, N'Losartán 50 mg', N'En espera de toma', 19, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(114, 95, DATEADD(SECOND, CAST(698 * @F AS INT), @Hoy), N'En sede', NULL, 152.00, 0.00, 152.00, 12, N'Atorvastatina 20 mg', N'Pendiente de validación', 20, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(115, 7, DATEADD(SECOND, CAST(706 * @F AS INT), @Hoy), N'A domicilio', NULL, 70.00, 0.00, 70.00, NULL, N'Atorvastatina 20 mg', N'Visita programada', NULL, NULL, NULL),
+(116, 67, DATEADD(SECOND, CAST(706 * @F AS INT), @Hoy), N'En sede', 2, 20.00, 3.00, 17.00, 8, N'Atorvastatina 20 mg', N'En espera de toma', 21, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL),
+(117, 81, DATEADD(SECOND, CAST(718 * @F AS INT), @Hoy), N'En sede', NULL, 110.00, 0.00, 110.00, 8, N'Levotiroxina 50 µg', N'Muestra tomada', 22, CAST(DATEADD(DAY, 0, @Hoy) AS DATE), NULL);
+SET IDENTITY_INSERT Atencion OFF;
+
+INSERT INTO AtencionExamen (IdAtencion, IdExamen, Tarifa, Estado, IdEquipo, FechaEnvio)
+SELECT x.IdAtencion, e.IdExamen, x.Tarifa, x.Estado, x.IdEquipo, x.FechaEnvio FROM (VALUES
+(1, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -60989, @Hoy)),
+(1, 'MTU01', 60.00, N'Aprobado', 3, DATEADD(MINUTE, -61044, @Hoy)),
+(2, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -60931, @Hoy)),
+(2, 'HOR13', 70.00, N'Aprobado', 3, DATEADD(MINUTE, -60958, @Hoy)),
+(3, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -59433, @Hoy)),
+(4, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -58268, @Hoy)),
+(4, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -58265, @Hoy)),
+(4, 'HOR01', 45.00, N'Aprobado', 3, DATEADD(MINUTE, -58313, @Hoy)),
+(4, 'URO01', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -58325, @Hoy)),
+(5, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -58199, @Hoy)),
+(5, 'INM01', 20.00, N'Aprobado', 6, DATEADD(MINUTE, -58228, @Hoy)),
+(6, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -58213, @Hoy)),
+(6, 'PER01', 70.00, N'Aprobado', 2, DATEADD(MINUTE, -58206, @Hoy)),
+(6, 'INM02', 15.00, N'Aprobado', 6, DATEADD(MINUTE, -58129, @Hoy)),
+(7, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -56831, @Hoy)),
+(7, 'HOR01', 45.00, N'Aprobado', 3, DATEADD(MINUTE, -56853, @Hoy)),
+(7, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -56817, @Hoy)),
+(7, 'BIO21', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -56762, @Hoy)),
+(8, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -55269, @Hoy)),
+(8, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -55315, @Hoy)),
+(8, 'OTR12', 120.00, N'Aprobado', 3, DATEADD(MINUTE, -55258, @Hoy)),
+(9, 'BIO05', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -55334, @Hoy)),
+(9, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -55225, @Hoy)),
+(9, 'HOR01', 45.00, N'Aprobado', 3, DATEADD(MINUTE, -55341, @Hoy)),
+(9, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -55333, @Hoy)),
+(9, 'OTR12', 120.00, N'Aprobado', 3, DATEADD(MINUTE, -55335, @Hoy)),
+(10, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -55229, @Hoy)),
+(11, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -53807, @Hoy)),
+(11, 'OTR16', 30.00, N'Aprobado', 6, DATEADD(MINUTE, -53773, @Hoy)),
+(12, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -49443, @Hoy)),
+(13, 'URO01', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -48196, @Hoy)),
+(13, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -48230, @Hoy)),
+(14, 'PER01', 70.00, N'Aprobado', 2, DATEADD(MINUTE, -48107, @Hoy)),
+(15, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -46711, @Hoy)),
+(15, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -46721, @Hoy)),
+(16, 'PER01', 70.00, N'Aprobado', 2, DATEADD(MINUTE, -46598, @Hoy)),
+(16, 'URO01', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -46619, @Hoy)),
+(17, 'INM01', 20.00, N'Aprobado', 6, DATEADD(MINUTE, -45345, @Hoy)),
+(17, 'PER01', 70.00, N'Aprobado', 2, DATEADD(MINUTE, -45345, @Hoy)),
+(18, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -43858, @Hoy)),
+(18, 'PER01', 70.00, N'Aprobado', 2, DATEADD(MINUTE, -43863, @Hoy)),
+(18, 'URO01', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -43887, @Hoy)),
+(19, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -43687, @Hoy)),
+(20, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -42398, @Hoy)),
+(20, 'BIO14', 20.00, N'Aprobado', 2, DATEADD(MINUTE, -42398, @Hoy)),
+(21, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -42237, @Hoy)),
+(21, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -42157, @Hoy)),
+(21, 'BIO03', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -42163, @Hoy)),
+(21, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -42171, @Hoy)),
+(22, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -38107, @Hoy)),
+(22, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -38032, @Hoy)),
+(22, 'BIO12', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -38047, @Hoy)),
+(23, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -35013, @Hoy)),
+(23, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -35076, @Hoy)),
+(23, 'INM01', 20.00, N'Aprobado', 6, DATEADD(MINUTE, -35044, @Hoy)),
+(23, 'INM11', 15.00, N'Aprobado', 6, DATEADD(MINUTE, -35047, @Hoy)),
+(24, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -33780, @Hoy)),
+(24, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -33695, @Hoy)),
+(24, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -33740, @Hoy)),
+(24, 'INM01', 20.00, N'Aprobado', 6, DATEADD(MINUTE, -33768, @Hoy)),
+(25, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -30866, @Hoy)),
+(25, 'HOR01', 45.00, N'Aprobado', 3, DATEADD(MINUTE, -30834, @Hoy)),
+(25, 'BIO18', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -30794, @Hoy)),
+(26, 'URO01', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -30718, @Hoy)),
+(26, 'HOR01', 45.00, N'Aprobado', 3, DATEADD(MINUTE, -30636, @Hoy)),
+(26, 'PER01', 70.00, N'Aprobado', 2, DATEADD(MINUTE, -30705, @Hoy)),
+(27, 'INM01', 20.00, N'Aprobado', 6, DATEADD(MINUTE, -29415, @Hoy)),
+(27, 'INM04', 10.00, N'Aprobado', 6, DATEADD(MINUTE, -29323, @Hoy)),
+(28, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -29200, @Hoy)),
+(28, 'BIO05', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -29259, @Hoy)),
+(28, 'URO01', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -29242, @Hoy)),
+(29, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -26480, @Hoy)),
+(30, 'BIO04', 15.00, N'Pendiente', NULL, NULL),
+(30, 'PAR01', 20.00, N'Pendiente', NULL, NULL),
+(31, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -24973, @Hoy)),
+(31, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -24973, @Hoy)),
+(32, 'BIO05', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -25007, @Hoy)),
+(33, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -22288, @Hoy)),
+(33, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -22263, @Hoy)),
+(34, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -22219, @Hoy)),
+(34, 'URO01', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -22275, @Hoy)),
+(35, 'BIO05', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -20801, @Hoy)),
+(35, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -20856, @Hoy)),
+(35, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -20891, @Hoy)),
+(36, 'BIO03', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -20730, @Hoy)),
+(36, 'URO01', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -20746, @Hoy)),
+(36, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -20785, @Hoy)),
+(36, 'BIO05', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -20697, @Hoy)),
+(37, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -19414, @Hoy)),
+(37, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -19452, @Hoy)),
+(37, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -19393, @Hoy)),
+(37, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -19346, @Hoy)),
+(38, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -19352, @Hoy)),
+(38, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -19328, @Hoy)),
+(38, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -19285, @Hoy)),
+(38, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -19320, @Hoy)),
+(39, 'PAR01', 20.00, N'Pendiente', NULL, NULL),
+(39, 'BIO10', 12.00, N'Pendiente', NULL, NULL),
+(40, 'BIO03', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -17970, @Hoy)),
+(41, 'HOR01', 45.00, N'Aprobado', 3, DATEADD(MINUTE, -17893, @Hoy)),
+(41, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -17965, @Hoy)),
+(42, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -14818, @Hoy)),
+(42, 'MCA04', 40.00, N'Aprobado', 3, DATEADD(MINUTE, -14848, @Hoy)),
+(43, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -13479, @Hoy)),
+(44, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -12156, @Hoy)),
+(44, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -12091, @Hoy)),
+(44, 'URO01', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -12180, @Hoy)),
+(44, 'HOR01', 45.00, N'Aprobado', 3, DATEADD(MINUTE, -12143, @Hoy)),
+(45, 'BIO05', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -12106, @Hoy)),
+(45, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -12066, @Hoy)),
+(46, 'INM01', 20.00, N'Aprobado', 6, DATEADD(MINUTE, -12137, @Hoy)),
+(46, 'HOR01', 45.00, N'Aprobado', 3, DATEADD(MINUTE, -12133, @Hoy)),
+(47, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -12002, @Hoy)),
+(47, 'BIO12', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -11920, @Hoy)),
+(48, 'PER01', 70.00, N'Aprobado', 2, DATEADD(MINUTE, -10762, @Hoy)),
+(49, 'BIO06', 12.00, N'Pendiente', NULL, NULL),
+(49, 'HEM01', 25.00, N'Pendiente', NULL, NULL),
+(50, 'BIO03', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -7826, @Hoy)),
+(50, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -7734, @Hoy)),
+(51, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -6414, @Hoy)),
+(51, 'OTR05', 80.00, N'Aprobado', 3, DATEADD(MINUTE, -6416, @Hoy)),
+(52, 'PER01', 70.00, N'Aprobado', 2, DATEADD(MINUTE, -6377, @Hoy)),
+(52, 'BIO05', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -6417, @Hoy)),
+(52, 'MTU01', 60.00, N'Aprobado', 3, DATEADD(MINUTE, -6416, @Hoy)),
+(53, 'HOR01', 45.00, N'Aprobado', 3, DATEADD(MINUTE, -6286, @Hoy)),
+(53, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -6351, @Hoy)),
+(53, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -6308, @Hoy)),
+(53, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -6356, @Hoy)),
+(54, 'BIO05', 15.00, N'Pendiente', NULL, NULL),
+(54, 'INM01', 20.00, N'Pendiente', NULL, NULL),
+(54, 'PER01', 70.00, N'Pendiente', NULL, NULL),
+(54, 'BIO02', 35.00, N'Pendiente', NULL, NULL),
+(54, 'BIO17', 25.00, N'Pendiente', NULL, NULL),
+(55, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -6277, @Hoy)),
+(55, 'INM07', 15.00, N'Aprobado', 6, DATEADD(MINUTE, -6191, @Hoy)),
+(56, 'URO01', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -5022, @Hoy)),
+(56, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -4985, @Hoy)),
+(56, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -4983, @Hoy)),
+(56, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -5007, @Hoy)),
+(57, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -4980, @Hoy)),
+(57, 'PER01', 70.00, N'Aprobado', 2, DATEADD(MINUTE, -5029, @Hoy)),
+(57, 'INM01', 20.00, N'Aprobado', 6, DATEADD(MINUTE, -4956, @Hoy)),
+(57, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -5018, @Hoy)),
+(58, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -5045, @Hoy)),
+(59, 'INM01', 20.00, N'Aprobado', 6, DATEADD(MINUTE, -3582, @Hoy)),
+(59, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -3540, @Hoy)),
+(59, 'PAR01', 20.00, N'Aprobado', 5, DATEADD(MINUTE, -3514, @Hoy)),
+(60, 'URO01', 30.00, N'Aprobado', 2, DATEADD(MINUTE, -2077, @Hoy)),
+(61, 'BIO04', 15.00, N'Enviado', 2, DATEADD(MINUTE, -2073, @Hoy)),
+(62, 'HEM01', 25.00, N'Pendiente', NULL, NULL),
+(62, 'BIO03', 10.00, N'Pendiente', NULL, NULL),
+(63, 'BIO05', 15.00, N'Enviado', 2, DATEADD(MINUTE, -2107, @Hoy)),
+(63, 'BIO01', 10.00, N'Enviado', 2, DATEADD(MINUTE, -2130, @Hoy)),
+(63, 'OTR13', 35.00, N'Enviado', 3, DATEADD(MINUTE, -2072, @Hoy)),
+(64, 'INM01', 20.00, N'Aprobado', 6, DATEADD(MINUTE, -2119, @Hoy)),
+(64, 'HOR01', 45.00, N'Aprobado', 3, DATEADD(MINUTE, -2074, @Hoy)),
+(64, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -2114, @Hoy)),
+(64, 'BIO03', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -2017, @Hoy)),
+(65, 'HOR01', 45.00, N'Enviado', 3, DATEADD(MINUTE, -2032, @Hoy)),
+(65, 'PER01', 70.00, N'Enviado', 2, DATEADD(MINUTE, -2038, @Hoy)),
+(65, 'PAR05', 12.00, N'Enviado', 6, DATEADD(MINUTE, -2028, @Hoy)),
+(66, 'HOR01', 45.00, N'Enviado', 3, DATEADD(MINUTE, -1916, @Hoy)),
+(66, 'HOR11', 70.00, N'Enviado', 3, DATEADD(MINUTE, -2018, @Hoy)),
+(67, 'BIO03', 10.00, N'Pendiente', NULL, NULL),
+(68, 'BIO05', 15.00, N'Pendiente', NULL, NULL),
+(68, 'BIO04', 15.00, N'Pendiente', NULL, NULL),
+(68, 'BIO01', 10.00, N'Pendiente', NULL, NULL),
+(68, 'PAR01', 20.00, N'Pendiente', NULL, NULL),
+(69, 'BIO02', 35.00, N'Enviado', 2, DATEADD(MINUTE, -725, @Hoy)),
+(70, 'BIO02', 35.00, N'Aprobado', 2, DATEADD(MINUTE, -645, @Hoy)),
+(70, 'BIO05', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -745, @Hoy)),
+(70, 'BIO04', 15.00, N'Aprobado', 2, DATEADD(MINUTE, -701, @Hoy)),
+(70, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -732, @Hoy)),
+(71, 'BIO01', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -716, @Hoy)),
+(71, 'BIO03', 10.00, N'Aprobado', 2, DATEADD(MINUTE, -636, @Hoy)),
+(72, 'BIO03', 10.00, N'Enviado', 2, DATEADD(MINUTE, -695, @Hoy)),
+(72, 'BIO05', 15.00, N'Pendiente', NULL, NULL),
+(72, 'HEM01', 25.00, N'Pendiente', NULL, NULL),
+(73, 'INM01', 20.00, N'Enviado', 6, DATEADD(MINUTE, -634, @Hoy)),
+(73, 'HOR01', 45.00, N'Pendiente', NULL, NULL),
+(74, 'BIO06', 12.00, N'Aprobado', 2, DATEADD(MINUTE, -627, @Hoy)),
+(74, 'HEM01', 25.00, N'Aprobado', 1, DATEADD(MINUTE, -596, @Hoy)),
+(75, 'BIO03', 10.00, N'Enviado', 2, DATEADD(MINUTE, -522, @Hoy)),
+(75, 'PER01', 70.00, N'Pendiente', NULL, NULL),
+(76, 'PER01', 70.00, N'Enviado', 2, DATEADD(MINUTE, -587, @Hoy)),
+(76, 'URO01', 30.00, N'Pendiente', NULL, NULL),
+(76, 'BIO03', 10.00, N'Pendiente', NULL, NULL),
+(77, 'BIO04', 15.00, N'Enviado', 2, DATEADD(MINUTE, -582, @Hoy)),
+(77, 'HOR01', 45.00, N'Enviado', 3, DATEADD(MINUTE, -510, @Hoy)),
+(78, 'BIO06', 12.00, N'Pendiente', NULL, NULL),
+(78, 'BIO03', 10.00, N'Pendiente', NULL, NULL),
+(78, 'HOR10', 50.00, N'Pendiente', NULL, NULL),
+(79, 'BIO03', 10.00, N'Pendiente', NULL, NULL),
+(80, 'PER01', 70.00, N'Pendiente', NULL, NULL),
+(80, 'BIO02', 35.00, N'Pendiente', NULL, NULL),
+(81, 'HEM01', 25.00, N'Pendiente', NULL, NULL),
+(82, 'INM01', 20.00, N'Pendiente', NULL, NULL),
+(82, 'BIO06', 12.00, N'Pendiente', NULL, NULL),
+(83, 'PER01', 70.00, N'Enviado', 2, DATEADD(SECOND, CAST(715 * @F AS INT), @Hoy)),
+(83, 'BIO05', 15.00, N'Enviado', 2, DATEADD(SECOND, CAST(762 * @F AS INT), @Hoy)),
+(83, 'HOR01', 45.00, N'Enviado', 3, DATEADD(SECOND, CAST(699 * @F AS INT), @Hoy)),
+(83, 'BIO04', 15.00, N'Enviado', 2, DATEADD(SECOND, CAST(697 * @F AS INT), @Hoy)),
+(83, 'MCA06', 25.00, N'Enviado', 3, DATEADD(SECOND, CAST(709 * @F AS INT), @Hoy)),
+(84, 'HOR01', 45.00, N'Pendiente', NULL, NULL),
+(85, 'PAR01', 20.00, N'Pendiente', NULL, NULL),
+(85, 'PER01', 70.00, N'Pendiente', NULL, NULL),
+(85, 'INM01', 20.00, N'Pendiente', NULL, NULL),
+(85, 'BIO05', 15.00, N'Pendiente', NULL, NULL),
+(85, 'MCA01', 60.00, N'Pendiente', NULL, NULL),
+(86, 'BIO04', 15.00, N'Enviado', 2, DATEADD(SECOND, CAST(695 * @F AS INT), @Hoy)),
+(86, 'OTR09', 80.00, N'Enviado', 3, DATEADD(SECOND, CAST(764 * @F AS INT), @Hoy)),
+(87, 'BIO02', 35.00, N'Pendiente', NULL, NULL),
+(87, 'PER01', 70.00, N'Pendiente', NULL, NULL),
+(87, 'URO01', 30.00, N'Pendiente', NULL, NULL),
+(88, 'BIO02', 35.00, N'Pendiente', NULL, NULL),
+(88, 'BIO03', 10.00, N'Pendiente', NULL, NULL),
+(88, 'PAR01', 20.00, N'Pendiente', NULL, NULL),
+(89, 'URO01', 30.00, N'Pendiente', NULL, NULL),
+(89, 'BIO04', 15.00, N'Pendiente', NULL, NULL),
+(90, 'BIO05', 15.00, N'Pendiente', NULL, NULL),
+(90, 'INM01', 20.00, N'Pendiente', NULL, NULL),
+(90, 'BIO02', 35.00, N'Pendiente', NULL, NULL),
+(90, 'BIO06', 12.00, N'Pendiente', NULL, NULL),
+(91, 'INM01', 20.00, N'Pendiente', NULL, NULL),
+(91, 'BIO01', 10.00, N'Pendiente', NULL, NULL),
+(91, 'BIO03', 10.00, N'Pendiente', NULL, NULL),
+(91, 'HEM09', 8.00, N'Pendiente', NULL, NULL),
+(92, 'INM01', 20.00, N'Pendiente', NULL, NULL),
+(92, 'URO01', 30.00, N'Pendiente', NULL, NULL),
+(92, 'BIO06', 12.00, N'Pendiente', NULL, NULL),
+(93, 'URO01', 30.00, N'Pendiente', NULL, NULL),
+(94, 'BIO04', 15.00, N'Enviado', 2, DATEADD(SECOND, CAST(909 * @F AS INT), @Hoy)),
+(94, 'HOR01', 45.00, N'Pendiente', NULL, NULL),
+(94, 'PAR01', 20.00, N'Pendiente', NULL, NULL),
+(95, 'BIO03', 10.00, N'Pendiente', NULL, NULL),
+(95, 'BIO04', 15.00, N'Pendiente', NULL, NULL),
+(95, 'BIO01', 10.00, N'Pendiente', NULL, NULL),
+(96, 'BIO03', 10.00, N'Pendiente', NULL, NULL),
+(96, 'GLU01', 10.00, N'Pendiente', NULL, NULL),
+(97, 'HOR01', 45.00, N'Pendiente', NULL, NULL),
+(98, 'HEM01', 25.00, N'Pendiente', NULL, NULL),
+(99, 'BIO06', 12.00, N'Enviado', 2, DATEADD(SECOND, CAST(910 * @F AS INT), @Hoy)),
+(99, 'BIO07', 10.00, N'Pendiente', NULL, NULL),
+(100, 'PER01', 70.00, N'Pendiente', NULL, NULL),
+(100, 'OTR07', 80.00, N'Pendiente', NULL, NULL),
+(101, 'BIO04', 15.00, N'Enviado', 2, DATEADD(SECOND, CAST(941 * @F AS INT), @Hoy)),
+(102, 'URO01', 30.00, N'Pendiente', NULL, NULL),
+(102, 'HOR01', 45.00, N'Pendiente', NULL, NULL),
+(102, 'BIO14', 20.00, N'Pendiente', NULL, NULL),
+(103, 'BIO05', 15.00, N'Enviado', 2, DATEADD(SECOND, CAST(962 * @F AS INT), @Hoy)),
+(103, 'PAR01', 20.00, N'Pendiente', NULL, NULL),
+(103, 'BIO03', 10.00, N'Pendiente', NULL, NULL),
+(103, 'PER01', 70.00, N'Pendiente', NULL, NULL),
+(104, 'BIO05', 15.00, N'Pendiente', NULL, NULL),
+(104, 'BIO18', 30.00, N'Pendiente', NULL, NULL),
+(105, 'PAR01', 20.00, N'Pendiente', NULL, NULL),
+(105, 'HOR08', 50.00, N'Pendiente', NULL, NULL),
+(106, 'BIO04', 15.00, N'Enviado', 2, DATEADD(SECOND, CAST(974 * @F AS INT), @Hoy)),
+(106, 'INM01', 20.00, N'Pendiente', NULL, NULL),
+(106, 'BIO13', 20.00, N'Pendiente', NULL, NULL),
+(107, 'INM01', 20.00, N'Pendiente', NULL, NULL),
+(108, 'PAR01', 20.00, N'Pendiente', NULL, NULL),
+(108, 'URO01', 30.00, N'Pendiente', NULL, NULL),
+(109, 'BIO01', 10.00, N'Enviado', 2, DATEADD(SECOND, CAST(974 * @F AS INT), @Hoy)),
+(109, 'BIO02', 35.00, N'Pendiente', NULL, NULL),
+(109, 'URO01', 30.00, N'Pendiente', NULL, NULL),
+(109, 'BIO03', 10.00, N'Pendiente', NULL, NULL),
+(109, 'PAR03', 12.00, N'Pendiente', NULL, NULL),
+(110, 'HEM01', 25.00, N'Pendiente', NULL, NULL),
+(111, 'HEM01', 25.00, N'Pendiente', NULL, NULL),
+(112, 'INM01', 20.00, N'Pendiente', NULL, NULL),
+(112, 'BIO04', 15.00, N'Pendiente', NULL, NULL),
+(113, 'BIO01', 10.00, N'Pendiente', NULL, NULL),
+(113, 'INM01', 20.00, N'Pendiente', NULL, NULL),
+(113, 'BIO06', 12.00, N'Pendiente', NULL, NULL),
+(114, 'PER01', 70.00, N'Enviado', 2, DATEADD(SECOND, CAST(1033 * @F AS INT), @Hoy)),
+(114, 'BIO04', 15.00, N'Enviado', 2, DATEADD(SECOND, CAST(948 * @F AS INT), @Hoy)),
+(114, 'BIO06', 12.00, N'Enviado', 2, DATEADD(SECOND, CAST(1025 * @F AS INT), @Hoy)),
+(114, 'PAR01', 20.00, N'Enviado', 5, DATEADD(SECOND, CAST(961 * @F AS INT), @Hoy)),
+(114, 'INM05', 35.00, N'Enviado', 3, DATEADD(SECOND, CAST(972 * @F AS INT), @Hoy)),
+(115, 'BIO04', 15.00, N'Pendiente', NULL, NULL),
+(115, 'PAR01', 20.00, N'Pendiente', NULL, NULL),
+(115, 'HEM01', 25.00, N'Pendiente', NULL, NULL),
+(115, 'INM04', 10.00, N'Pendiente', NULL, NULL),
+(116, 'BIO01', 10.00, N'Pendiente', NULL, NULL),
+(116, 'HEM04', 10.00, N'Pendiente', NULL, NULL),
+(117, 'PER01', 70.00, N'Pendiente', NULL, NULL),
+(117, 'BIO01', 10.00, N'Pendiente', NULL, NULL),
+(117, 'URO01', 30.00, N'Pendiente', NULL, NULL)
+) AS x (IdAtencion, Codigo, Tarifa, Estado, IdEquipo, FechaEnvio)
+INNER JOIN Examen e ON e.Codigo = x.Codigo;
+
+SET IDENTITY_INSERT VisitaDomiciliaria ON;
+INSERT INTO VisitaDomiciliaria (IdVisita, IdAtencion, Direccion, Referencia, Telefono, FechaProgramada, Estado, Motivo) VALUES
+(1, 2, N'Jr. Cajamarca 610 - Rioja', N'Frente a la plaza de armas', N'968857550', CAST(DATEADD(DAY, -43, @Hoy) AS DATE), N'Realizada', NULL),
+(2, 7, N'Jr. Bolognesi 1252 - Rioja', N'Al costado de la farmacia', N'939098671', CAST(DATEADD(DAY, -40, @Hoy) AS DATE), N'Realizada', NULL),
+(3, 18, N'Jr. San Martín 1167 - Rioja', N'A media cuadra del mercado', N'967943072', CAST(DATEADD(DAY, -31, @Hoy) AS DATE), N'Realizada', NULL),
+(4, 27, N'Jr. Alfonso Ugarte 1219 - Rioja', N'Portón negro', N'995321016', CAST(DATEADD(DAY, -21, @Hoy) AS DATE), N'Realizada', NULL),
+(5, 29, N'Jr. Ucayali 590 - Rioja', N'Al costado de la farmacia', N'998931731', CAST(DATEADD(DAY, -19, @Hoy) AS DATE), N'Realizada', NULL),
+(6, 33, N'Jr. Ucayali 399 - Rioja', N'Frente a la plaza de armas', N'911883416', CAST(DATEADD(DAY, -16, @Hoy) AS DATE), N'Realizada', NULL),
+(7, 39, N'Jr. Santo Toribio 1374 - Rioja', N'Frente a la plaza de armas', N'941794273', CAST(DATEADD(DAY, -13, @Hoy) AS DATE), N'Programada', NULL),
+(8, 40, N'Jr. Santo Toribio 902 - Rioja', NULL, N'982355938', CAST(DATEADD(DAY, -13, @Hoy) AS DATE), N'Realizada', NULL),
+(9, 44, N'Jr. Grau 413 - Rioja', N'Frente a la plaza de armas', N'974158569', CAST(DATEADD(DAY, -9, @Hoy) AS DATE), N'Realizada', NULL),
+(10, 47, N'Jr. Ucayali 1471 - Rioja', N'A media cuadra del mercado', N'969456411', CAST(DATEADD(DAY, -9, @Hoy) AS DATE), N'Realizada', NULL),
+(11, 62, N'Av. Cahuide 285 - Rioja', N'Frente a la plaza de armas', N'925021155', CAST(DATEADD(DAY, 0, @Hoy) AS DATE), N'Programada', NULL),
+(12, 66, N'Jr. San Martín 759 - Rioja', N'Cerca al colegio Santo Toribio', N'972903586', CAST(DATEADD(DAY, -2, @Hoy) AS DATE), N'Realizada', NULL),
+(13, 67, N'Jr. Huallaga 1322 - Rioja', N'Frente a la plaza de armas', N'998019964', CAST(DATEADD(DAY, 1, @Hoy) AS DATE), N'Programada', NULL),
+(14, 78, N'Jr. Bolognesi 1154 - Rioja', N'A media cuadra del mercado', N'996356336', CAST(DATEADD(DAY, 0, @Hoy) AS DATE), N'Programada', NULL),
+(15, 79, N'Jr. Alfonso Ugarte 1208 - Rioja', N'Al costado de la farmacia', N'963265435', CAST(DATEADD(DAY, 1, @Hoy) AS DATE), N'Programada', NULL),
+(16, 84, N'Jr. Cajamarca 610 - Rioja', N'Portón negro', N'968857550', CAST(DATEADD(DAY, 1, @Hoy) AS DATE), N'Programada', NULL),
+(17, 85, N'Jr. Faustino Maldonado 1472 - Rioja', N'A media cuadra del mercado', N'923617158', CAST(DATEADD(DAY, 3, @Hoy) AS DATE), N'Programada', NULL),
+(18, 91, N'Jr. Bolognesi 965 - Rioja', N'Frente a la plaza de armas', N'936767803', CAST(DATEADD(DAY, 1, @Hoy) AS DATE), N'Programada', NULL),
+(19, 98, N'Psje. Las Flores 1445 - Rioja', N'A media cuadra del mercado', N'999475391', CAST(DATEADD(DAY, 1, @Hoy) AS DATE), N'Programada', NULL),
+(20, 106, N'Jr. Faustino Maldonado 803 - Rioja', N'Al costado de la farmacia', N'979029156', CAST(DATEADD(DAY, 0, @Hoy) AS DATE), N'Realizada', NULL),
+(21, 109, N'Jr. Alfonso Ugarte 1219 - Rioja', N'A media cuadra del mercado', N'995321016', CAST(DATEADD(DAY, 0, @Hoy) AS DATE), N'Realizada', NULL),
+(22, 115, N'Jr. Coronel Portillo 151 - Rioja', NULL, N'927313932', CAST(DATEADD(DAY, 3, @Hoy) AS DATE), N'Programada', NULL);
+SET IDENTITY_INSERT VisitaDomiciliaria OFF;
+
+SET IDENTITY_INSERT Pago ON;
+INSERT INTO Pago (IdPago, IdAtencion, IdMedioPago, Importe, MontoRecibido, Vuelto, NumeroOperacion, Fecha) VALUES
+(1, 1, 3, 95.00, NULL, NULL, N'17801037', DATEADD(MINUTE, -61317, @Hoy)),
+(2, 2, 3, 90.00, NULL, NULL, N'90331926', DATEADD(MINUTE, -61265, @Hoy)),
+(3, 3, 3, 20.00, NULL, NULL, N'12266713', DATEADD(MINUTE, -59777, @Hoy)),
+(4, 4, 4, 100.00, NULL, NULL, N'60914754', DATEADD(MINUTE, -58566, @Hoy)),
+(5, 5, 3, 40.50, NULL, NULL, N'70086593', DATEADD(MINUTE, -58523, @Hoy)),
+(6, 6, 3, 85.50, NULL, NULL, N'63166708', DATEADD(MINUTE, -58457, @Hoy)),
+(7, 7, 1, 94.50, 105.00, 10.50, NULL, DATEADD(MINUTE, -57107, @Hoy)),
+(8, 8, 3, 165.00, NULL, NULL, N'53412993', DATEADD(MINUTE, -55584, @Hoy)),
+(9, 9, 1, 220.00, 240.00, 20.00, NULL, DATEADD(MINUTE, -55577, @Hoy)),
+(10, 10, 4, 15.00, NULL, NULL, N'77651191', DATEADD(MINUTE, -55534, @Hoy)),
+(11, 11, 4, 55.00, NULL, NULL, N'40906116', DATEADD(MINUTE, -54070, @Hoy)),
+(12, 12, 2, 10.00, NULL, NULL, NULL, DATEADD(MINUTE, -49752, @Hoy)),
+(13, 13, 2, 55.25, NULL, NULL, NULL, DATEADD(MINUTE, -48499, @Hoy)),
+(14, 14, 3, 59.50, NULL, NULL, N'97046473', DATEADD(MINUTE, -48362, @Hoy)),
+(15, 15, 3, 45.00, NULL, NULL, N'92484906', DATEADD(MINUTE, -47062, @Hoy)),
+(16, 16, 2, 100.00, NULL, NULL, NULL, DATEADD(MINUTE, -46951, @Hoy)),
+(17, 17, 3, 90.00, NULL, NULL, N'64036766', DATEADD(MINUTE, -45653, @Hoy)),
+(18, 18, 3, 121.50, NULL, NULL, N'36745442', DATEADD(MINUTE, -44155, @Hoy)),
+(19, 19, 2, 20.00, NULL, NULL, NULL, DATEADD(MINUTE, -44015, @Hoy)),
+(20, 20, 3, 45.00, NULL, NULL, N'51080398', DATEADD(MINUTE, -42684, @Hoy)),
+(21, 21, 1, 55.00, 55.00, 0.00, NULL, DATEADD(MINUTE, -42511, @Hoy)),
+(22, 22, 2, 37.00, NULL, NULL, NULL, DATEADD(MINUTE, -38378, @Hoy)),
+(23, 23, 1, 57.00, 57.00, 0.00, NULL, DATEADD(MINUTE, -35329, @Hoy)),
+(24, 24, 3, 73.80, NULL, NULL, N'63404411', DATEADD(MINUTE, -34021, @Hoy)),
+(25, 25, 2, 90.00, NULL, NULL, NULL, DATEADD(MINUTE, -31120, @Hoy)),
+(26, 26, 2, 145.00, NULL, NULL, NULL, DATEADD(MINUTE, -30982, @Hoy)),
+(27, 27, 3, 27.00, NULL, NULL, N'78520855', DATEADD(MINUTE, -29668, @Hoy)),
+(28, 28, 2, 48.45, NULL, NULL, NULL, DATEADD(MINUTE, -29537, @Hoy)),
+(29, 29, 1, 20.00, 30.00, 10.00, NULL, DATEADD(MINUTE, -26756, @Hoy)),
+(30, 31, 1, 25.00, 35.00, 10.00, NULL, DATEADD(MINUTE, -25296, @Hoy)),
+(31, 32, 4, 15.00, NULL, NULL, N'55428102', DATEADD(MINUTE, -25292, @Hoy)),
+(32, 33, 4, 25.00, NULL, NULL, N'21786936', DATEADD(MINUTE, -22569, @Hoy)),
+(33, 34, 3, 65.00, NULL, NULL, N'22839946', DATEADD(MINUTE, -22514, @Hoy)),
+(34, 35, 3, 59.50, NULL, NULL, N'67856284', DATEADD(MINUTE, -21156, @Hoy)),
+(35, 36, 3, 67.00, NULL, NULL, N'54852216', DATEADD(MINUTE, -21051, @Hoy)),
+(36, 37, 1, 78.30, 79.00, 0.70, NULL, DATEADD(MINUTE, -19699, @Hoy)),
+(37, 38, 2, 69.70, NULL, NULL, NULL, DATEADD(MINUTE, -19616, @Hoy)),
+(38, 40, 1, 10.00, 20.00, 10.00, NULL, DATEADD(MINUTE, -18254, @Hoy)),
+(39, 41, 1, 57.00, 67.00, 10.00, NULL, DATEADD(MINUTE, -18225, @Hoy)),
+(40, 42, 1, 52.00, 53.00, 1.00, NULL, DATEADD(MINUTE, -15131, @Hoy)),
+(41, 43, 3, 25.00, NULL, NULL, N'56366921', DATEADD(MINUTE, -13815, @Hoy)),
+(42, 44, 3, 122.00, NULL, NULL, N'52143877', DATEADD(MINUTE, -12446, @Hoy)),
+(43, 45, 1, 40.00, 45.00, 5.00, NULL, DATEADD(MINUTE, -12390, @Hoy)),
+(44, 46, 4, 65.00, NULL, NULL, N'55980742', DATEADD(MINUTE, -12389, @Hoy)),
+(45, 47, 1, 25.00, 35.00, 10.00, NULL, DATEADD(MINUTE, -12256, @Hoy)),
+(46, 48, 1, 63.00, 68.00, 5.00, NULL, DATEADD(MINUTE, -11004, @Hoy)),
+(47, 49, 1, 37.00, 38.00, 1.00, NULL, DATEADD(MINUTE, -10847, @Hoy)),
+(48, 50, 3, 45.00, NULL, NULL, N'75636648', DATEADD(MINUTE, -8081, @Hoy)),
+(49, 51, 2, 95.00, NULL, NULL, NULL, DATEADD(MINUTE, -6748, @Hoy)),
+(50, 52, 3, 123.25, NULL, NULL, N'25441817', DATEADD(MINUTE, -6700, @Hoy)),
+(51, 53, 3, 81.00, NULL, NULL, N'35249842', DATEADD(MINUTE, -6603, @Hoy)),
+(52, 55, 1, 25.00, 30.00, 5.00, NULL, DATEADD(MINUTE, -6527, @Hoy)),
+(53, 56, 3, 77.00, NULL, NULL, N'89416823', DATEADD(MINUTE, -5314, @Hoy)),
+(54, 57, 3, 135.00, NULL, NULL, N'34620464', DATEADD(MINUTE, -5305, @Hoy)),
+(55, 58, 2, 20.00, NULL, NULL, NULL, DATEADD(MINUTE, -5284, @Hoy)),
+(56, 59, 1, 55.00, 60.00, 5.00, NULL, DATEADD(MINUTE, -3861, @Hoy)),
+(57, 60, 1, 27.00, 32.00, 5.00, NULL, DATEADD(MINUTE, -2429, @Hoy)),
+(58, 61, 3, 12.75, NULL, NULL, N'13123030', DATEADD(MINUTE, -2414, @Hoy)),
+(59, 62, 1, 31.50, 32.00, 0.50, NULL, DATEADD(MINUTE, -2400, @Hoy)),
+(60, 63, 1, 54.00, 54.00, 0.00, NULL, DATEADD(MINUTE, -2370, @Hoy)),
+(61, 64, 3, 81.00, NULL, NULL, N'26624026', DATEADD(MINUTE, -2366, @Hoy)),
+(62, 65, 1, 107.95, 113.00, 5.05, NULL, DATEADD(MINUTE, -2355, @Hoy)),
+(63, 66, 1, 103.50, 114.00, 10.50, NULL, DATEADD(MINUTE, -2269, @Hoy)),
+(64, 67, 3, 10.00, NULL, NULL, N'17835114', DATEADD(MINUTE, -1000, @Hoy)),
+(65, 68, 1, 60.00, 61.00, 1.00, NULL, DATEADD(MINUTE, -995, @Hoy)),
+(66, 69, 3, 35.00, NULL, NULL, N'39405532', DATEADD(MINUTE, -994, @Hoy)),
+(67, 70, 2, 75.00, NULL, NULL, NULL, DATEADD(MINUTE, -982, @Hoy)),
+(68, 71, 3, 18.00, NULL, NULL, N'41897246', DATEADD(MINUTE, -981, @Hoy)),
+(69, 72, 1, 42.50, 43.00, 0.50, NULL, DATEADD(MINUTE, -946, @Hoy)),
+(70, 73, 4, 65.00, NULL, NULL, N'29406007', DATEADD(MINUTE, -912, @Hoy)),
+(71, 74, 1, 37.00, 38.00, 1.00, NULL, DATEADD(MINUTE, -901, @Hoy)),
+(72, 75, 4, 80.00, NULL, NULL, N'14957961', DATEADD(MINUTE, -867, @Hoy)),
+(73, 76, 1, 99.00, 109.00, 10.00, NULL, DATEADD(MINUTE, -852, @Hoy)),
+(74, 77, 2, 60.00, NULL, NULL, NULL, DATEADD(MINUTE, -823, @Hoy)),
+(75, 78, 3, 72.00, NULL, NULL, N'31652400', DATEADD(MINUTE, -797, @Hoy)),
+(76, 79, 4, 10.00, NULL, NULL, N'66385240', DATEADD(MINUTE, -733, @Hoy)),
+(77, 81, 4, 25.00, NULL, NULL, N'92492621', DATEADD(SECOND, CAST(440 * @F AS INT), @Hoy)),
+(78, 82, 2, 27.20, NULL, NULL, NULL, DATEADD(SECOND, CAST(443 * @F AS INT), @Hoy)),
+(79, 83, 4, 170.00, NULL, NULL, N'84793718', DATEADD(SECOND, CAST(446 * @F AS INT), @Hoy)),
+(80, 84, 1, 45.00, 55.00, 10.00, NULL, DATEADD(SECOND, CAST(446 * @F AS INT), @Hoy)),
+(81, 85, 1, 166.50, 167.00, 0.50, NULL, DATEADD(SECOND, CAST(450 * @F AS INT), @Hoy)),
+(82, 86, 3, 95.00, NULL, NULL, N'21676719', DATEADD(SECOND, CAST(451 * @F AS INT), @Hoy)),
+(83, 87, 3, 121.50, NULL, NULL, N'53742672', DATEADD(SECOND, CAST(458 * @F AS INT), @Hoy)),
+(84, 89, 4, 38.25, NULL, NULL, N'85952738', DATEADD(SECOND, CAST(497 * @F AS INT), @Hoy)),
+(85, 90, 1, 82.00, 102.00, 20.00, NULL, DATEADD(SECOND, CAST(524 * @F AS INT), @Hoy)),
+(86, 91, 2, 48.00, NULL, NULL, NULL, DATEADD(SECOND, CAST(529 * @F AS INT), @Hoy)),
+(87, 92, 2, 62.00, NULL, NULL, NULL, DATEADD(SECOND, CAST(531 * @F AS INT), @Hoy)),
+(88, 94, 1, 72.00, 92.00, 20.00, NULL, DATEADD(SECOND, CAST(554 * @F AS INT), @Hoy)),
+(89, 96, 1, 20.00, 20.00, 0.00, NULL, DATEADD(SECOND, CAST(556 * @F AS INT), @Hoy)),
+(90, 97, 2, 40.50, NULL, NULL, NULL, DATEADD(SECOND, CAST(562 * @F AS INT), @Hoy)),
+(91, 99, 2, 22.00, NULL, NULL, NULL, DATEADD(SECOND, CAST(594 * @F AS INT), @Hoy)),
+(92, 100, 3, 150.00, NULL, NULL, N'81571532', DATEADD(SECOND, CAST(609 * @F AS INT), @Hoy)),
+(93, 101, 1, 15.00, 16.00, 1.00, NULL, DATEADD(SECOND, CAST(611 * @F AS INT), @Hoy)),
+(94, 102, 3, 95.00, NULL, NULL, N'60436860', DATEADD(SECOND, CAST(623 * @F AS INT), @Hoy)),
+(95, 103, 3, 115.00, NULL, NULL, N'73668281', DATEADD(SECOND, CAST(624 * @F AS INT), @Hoy)),
+(96, 104, 3, 45.00, NULL, NULL, N'13547383', DATEADD(SECOND, CAST(630 * @F AS INT), @Hoy)),
+(97, 106, 3, 55.00, NULL, NULL, N'21458542', DATEADD(SECOND, CAST(660 * @F AS INT), @Hoy)),
+(98, 108, 3, 50.00, NULL, NULL, N'51132488', DATEADD(SECOND, CAST(666 * @F AS INT), @Hoy)),
+(99, 109, 2, 97.00, NULL, NULL, NULL, DATEADD(SECOND, CAST(667 * @F AS INT), @Hoy)),
+(100, 113, 1, 42.00, 42.00, 0.00, NULL, DATEADD(SECOND, CAST(700 * @F AS INT), @Hoy)),
+(101, 114, 1, 152.00, 157.00, 5.00, NULL, DATEADD(SECOND, CAST(703 * @F AS INT), @Hoy)),
+(102, 115, 3, 70.00, NULL, NULL, N'14750720', DATEADD(SECOND, CAST(711 * @F AS INT), @Hoy)),
+(103, 116, 2, 17.00, NULL, NULL, NULL, DATEADD(SECOND, CAST(711 * @F AS INT), @Hoy)),
+(104, 117, 1, 110.00, 115.00, 5.00, NULL, DATEADD(SECOND, CAST(723 * @F AS INT), @Hoy));
+SET IDENTITY_INSERT Pago OFF;
+
+SET IDENTITY_INSERT Comprobante ON;
+INSERT INTO Comprobante (IdComprobante, Numero, IdAtencion, IdPago, Fecha, Subtotal, Descuento, Total, Estado, MotivoAnulacion) VALUES
+(1, N'B001-000001', 1, 1, DATEADD(MINUTE, -61317, @Hoy), 95.00, 0.00, 95.00, N'Emitido', NULL),
+(2, N'B001-000002', 2, 2, DATEADD(MINUTE, -61265, @Hoy), 90.00, 0.00, 90.00, N'Emitido', NULL),
+(3, N'B001-000003', 3, 3, DATEADD(MINUTE, -59777, @Hoy), 20.00, 0.00, 20.00, N'Emitido', NULL),
+(4, N'B001-000004', 4, 4, DATEADD(MINUTE, -58566, @Hoy), 100.00, 0.00, 100.00, N'Emitido', NULL),
+(5, N'B001-000005', 5, 5, DATEADD(MINUTE, -58523, @Hoy), 45.00, 4.50, 40.50, N'Emitido', NULL),
+(6, N'B001-000006', 6, 6, DATEADD(MINUTE, -58457, @Hoy), 95.00, 9.50, 85.50, N'Emitido', NULL),
+(7, N'B001-000007', 7, 7, DATEADD(MINUTE, -57107, @Hoy), 105.00, 10.50, 94.50, N'Emitido', NULL),
+(8, N'B001-000008', 8, 8, DATEADD(MINUTE, -55584, @Hoy), 165.00, 0.00, 165.00, N'Emitido', NULL),
+(9, N'B001-000009', 9, 9, DATEADD(MINUTE, -55577, @Hoy), 220.00, 0.00, 220.00, N'Emitido', NULL),
+(10, N'B001-000010', 10, 10, DATEADD(MINUTE, -55534, @Hoy), 15.00, 0.00, 15.00, N'Emitido', NULL),
+(11, N'B001-000011', 11, 11, DATEADD(MINUTE, -54070, @Hoy), 55.00, 0.00, 55.00, N'Emitido', NULL),
+(12, N'B001-000012', 12, 12, DATEADD(MINUTE, -49752, @Hoy), 10.00, 0.00, 10.00, N'Emitido', NULL),
+(13, N'B001-000013', 13, 13, DATEADD(MINUTE, -48499, @Hoy), 65.00, 9.75, 55.25, N'Emitido', NULL),
+(14, N'B001-000014', 14, 14, DATEADD(MINUTE, -48362, @Hoy), 70.00, 10.50, 59.50, N'Emitido', NULL),
+(15, N'B001-000015', 15, 15, DATEADD(MINUTE, -47062, @Hoy), 45.00, 0.00, 45.00, N'Emitido', NULL),
+(16, N'B001-000016', 16, 16, DATEADD(MINUTE, -46951, @Hoy), 100.00, 0.00, 100.00, N'Emitido', NULL),
+(17, N'B001-000017', 17, 17, DATEADD(MINUTE, -45653, @Hoy), 90.00, 0.00, 90.00, N'Emitido', NULL),
+(18, N'B001-000018', 18, 18, DATEADD(MINUTE, -44155, @Hoy), 135.00, 13.50, 121.50, N'Emitido', NULL),
+(19, N'B001-000019', 19, 19, DATEADD(MINUTE, -44015, @Hoy), 20.00, 0.00, 20.00, N'Emitido', NULL),
+(20, N'B001-000020', 20, 20, DATEADD(MINUTE, -42684, @Hoy), 45.00, 0.00, 45.00, N'Emitido', NULL),
+(21, N'B001-000021', 21, 21, DATEADD(MINUTE, -42511, @Hoy), 55.00, 0.00, 55.00, N'Emitido', NULL),
+(22, N'B001-000022', 22, 22, DATEADD(MINUTE, -38378, @Hoy), 37.00, 0.00, 37.00, N'Emitido', NULL),
+(23, N'B001-000023', 23, 23, DATEADD(MINUTE, -35329, @Hoy), 57.00, 0.00, 57.00, N'Emitido', NULL),
+(24, N'B001-000024', 24, 24, DATEADD(MINUTE, -34021, @Hoy), 82.00, 8.20, 73.80, N'Emitido', NULL),
+(25, N'B001-000025', 25, 25, DATEADD(MINUTE, -31120, @Hoy), 100.00, 10.00, 90.00, N'Emitido', NULL),
+(26, N'B001-000026', 26, 26, DATEADD(MINUTE, -30982, @Hoy), 145.00, 0.00, 145.00, N'Emitido', NULL),
+(27, N'B001-000027', 27, 27, DATEADD(MINUTE, -29668, @Hoy), 30.00, 3.00, 27.00, N'Emitido', NULL),
+(28, N'B001-000028', 28, 28, DATEADD(MINUTE, -29537, @Hoy), 57.00, 8.55, 48.45, N'Emitido', NULL),
+(29, N'B001-000029', 29, 29, DATEADD(MINUTE, -26756, @Hoy), 20.00, 0.00, 20.00, N'Emitido', NULL),
+(30, N'B001-000030', 31, 30, DATEADD(MINUTE, -25296, @Hoy), 25.00, 0.00, 25.00, N'Emitido', NULL),
+(31, N'B001-000031', 32, 31, DATEADD(MINUTE, -25292, @Hoy), 15.00, 0.00, 15.00, N'Emitido', NULL),
+(32, N'B001-000032', 33, 32, DATEADD(MINUTE, -22569, @Hoy), 25.00, 0.00, 25.00, N'Emitido', NULL),
+(33, N'B001-000033', 34, 33, DATEADD(MINUTE, -22514, @Hoy), 65.00, 0.00, 65.00, N'Emitido', NULL),
+(34, N'B001-000034', 35, 34, DATEADD(MINUTE, -21156, @Hoy), 70.00, 10.50, 59.50, N'Emitido', NULL),
+(35, N'B001-000035', 36, 35, DATEADD(MINUTE, -21051, @Hoy), 67.00, 0.00, 67.00, N'Emitido', NULL),
+(36, N'B001-000036', 37, 36, DATEADD(MINUTE, -19699, @Hoy), 87.00, 8.70, 78.30, N'Emitido', NULL),
+(37, N'B001-000037', 38, 37, DATEADD(MINUTE, -19616, @Hoy), 82.00, 12.30, 69.70, N'Emitido', NULL),
+(38, N'B001-000038', 40, 38, DATEADD(MINUTE, -18254, @Hoy), 10.00, 0.00, 10.00, N'Emitido', NULL),
+(39, N'B001-000039', 41, 39, DATEADD(MINUTE, -18225, @Hoy), 57.00, 0.00, 57.00, N'Emitido', NULL),
+(40, N'B001-000040', 42, 40, DATEADD(MINUTE, -15131, @Hoy), 52.00, 0.00, 52.00, N'Emitido', NULL),
+(41, N'B001-000041', 43, 41, DATEADD(MINUTE, -13815, @Hoy), 25.00, 0.00, 25.00, N'Emitido', NULL),
+(42, N'B001-000042', 44, 42, DATEADD(MINUTE, -12446, @Hoy), 122.00, 0.00, 122.00, N'Emitido', NULL),
+(43, N'B001-000043', 45, 43, DATEADD(MINUTE, -12390, @Hoy), 40.00, 0.00, 40.00, N'Emitido', NULL),
+(44, N'B001-000044', 46, 44, DATEADD(MINUTE, -12389, @Hoy), 65.00, 0.00, 65.00, N'Emitido', NULL),
+(45, N'B001-000045', 47, 45, DATEADD(MINUTE, -12256, @Hoy), 25.00, 0.00, 25.00, N'Emitido', NULL),
+(46, N'B001-000046', 48, 46, DATEADD(MINUTE, -11004, @Hoy), 70.00, 7.00, 63.00, N'Emitido', NULL),
+(47, N'B001-000047', 49, 47, DATEADD(MINUTE, -10847, @Hoy), 37.00, 0.00, 37.00, N'Anulado', N'El paciente solicitó la devolución antes de la toma de muestra'),
+(48, N'B001-000048', 50, 48, DATEADD(MINUTE, -8081, @Hoy), 45.00, 0.00, 45.00, N'Emitido', NULL),
+(49, N'B001-000049', 51, 49, DATEADD(MINUTE, -6748, @Hoy), 95.00, 0.00, 95.00, N'Emitido', NULL),
+(50, N'B001-000050', 52, 50, DATEADD(MINUTE, -6700, @Hoy), 145.00, 21.75, 123.25, N'Emitido', NULL),
+(51, N'B001-000051', 53, 51, DATEADD(MINUTE, -6603, @Hoy), 90.00, 9.00, 81.00, N'Emitido', NULL),
+(52, N'B001-000052', 55, 52, DATEADD(MINUTE, -6527, @Hoy), 25.00, 0.00, 25.00, N'Emitido', NULL),
+(53, N'B001-000053', 56, 53, DATEADD(MINUTE, -5314, @Hoy), 77.00, 0.00, 77.00, N'Emitido', NULL),
+(54, N'B001-000054', 57, 54, DATEADD(MINUTE, -5305, @Hoy), 135.00, 0.00, 135.00, N'Emitido', NULL),
+(55, N'B001-000055', 58, 55, DATEADD(MINUTE, -5284, @Hoy), 20.00, 0.00, 20.00, N'Emitido', NULL),
+(56, N'B001-000056', 59, 56, DATEADD(MINUTE, -3861, @Hoy), 55.00, 0.00, 55.00, N'Emitido', NULL),
+(57, N'B001-000057', 60, 57, DATEADD(MINUTE, -2429, @Hoy), 30.00, 3.00, 27.00, N'Emitido', NULL),
+(58, N'B001-000058', 61, 58, DATEADD(MINUTE, -2414, @Hoy), 15.00, 2.25, 12.75, N'Emitido', NULL),
+(59, N'B001-000059', 62, 59, DATEADD(MINUTE, -2400, @Hoy), 35.00, 3.50, 31.50, N'Emitido', NULL),
+(60, N'B001-000060', 63, 60, DATEADD(MINUTE, -2370, @Hoy), 60.00, 6.00, 54.00, N'Emitido', NULL),
+(61, N'B001-000061', 64, 61, DATEADD(MINUTE, -2366, @Hoy), 90.00, 9.00, 81.00, N'Emitido', NULL),
+(62, N'B001-000062', 65, 62, DATEADD(MINUTE, -2355, @Hoy), 127.00, 19.05, 107.95, N'Emitido', NULL),
+(63, N'B001-000063', 66, 63, DATEADD(MINUTE, -2269, @Hoy), 115.00, 11.50, 103.50, N'Emitido', NULL),
+(64, N'B001-000064', 67, 64, DATEADD(MINUTE, -1000, @Hoy), 10.00, 0.00, 10.00, N'Emitido', NULL),
+(65, N'B001-000065', 68, 65, DATEADD(MINUTE, -995, @Hoy), 60.00, 0.00, 60.00, N'Anulado', N'El paciente solicitó la devolución antes de la toma de muestra'),
+(66, N'B001-000066', 69, 66, DATEADD(MINUTE, -994, @Hoy), 35.00, 0.00, 35.00, N'Emitido', NULL),
+(67, N'B001-000067', 70, 67, DATEADD(MINUTE, -982, @Hoy), 75.00, 0.00, 75.00, N'Emitido', NULL),
+(68, N'B001-000068', 71, 68, DATEADD(MINUTE, -981, @Hoy), 20.00, 2.00, 18.00, N'Emitido', NULL),
+(69, N'B001-000069', 72, 69, DATEADD(MINUTE, -946, @Hoy), 50.00, 7.50, 42.50, N'Emitido', NULL),
+(70, N'B001-000070', 73, 70, DATEADD(MINUTE, -912, @Hoy), 65.00, 0.00, 65.00, N'Emitido', NULL),
+(71, N'B001-000071', 74, 71, DATEADD(MINUTE, -901, @Hoy), 37.00, 0.00, 37.00, N'Emitido', NULL),
+(72, N'B001-000072', 75, 72, DATEADD(MINUTE, -867, @Hoy), 80.00, 0.00, 80.00, N'Emitido', NULL),
+(73, N'B001-000073', 76, 73, DATEADD(MINUTE, -852, @Hoy), 110.00, 11.00, 99.00, N'Emitido', NULL),
+(74, N'B001-000074', 77, 74, DATEADD(MINUTE, -823, @Hoy), 60.00, 0.00, 60.00, N'Emitido', NULL),
+(75, N'B001-000075', 78, 75, DATEADD(MINUTE, -797, @Hoy), 72.00, 0.00, 72.00, N'Emitido', NULL),
+(76, N'B001-000076', 79, 76, DATEADD(MINUTE, -733, @Hoy), 10.00, 0.00, 10.00, N'Emitido', NULL),
+(77, N'B001-000077', 81, 77, DATEADD(SECOND, CAST(440 * @F AS INT), @Hoy), 25.00, 0.00, 25.00, N'Emitido', NULL),
+(78, N'B001-000078', 82, 78, DATEADD(SECOND, CAST(443 * @F AS INT), @Hoy), 32.00, 4.80, 27.20, N'Emitido', NULL),
+(79, N'B001-000079', 83, 79, DATEADD(SECOND, CAST(446 * @F AS INT), @Hoy), 170.00, 0.00, 170.00, N'Emitido', NULL),
+(80, N'B001-000080', 84, 80, DATEADD(SECOND, CAST(446 * @F AS INT), @Hoy), 45.00, 0.00, 45.00, N'Emitido', NULL),
+(81, N'B001-000081', 85, 81, DATEADD(SECOND, CAST(450 * @F AS INT), @Hoy), 185.00, 18.50, 166.50, N'Emitido', NULL),
+(82, N'B001-000082', 86, 82, DATEADD(SECOND, CAST(451 * @F AS INT), @Hoy), 95.00, 0.00, 95.00, N'Emitido', NULL),
+(83, N'B001-000083', 87, 83, DATEADD(SECOND, CAST(458 * @F AS INT), @Hoy), 135.00, 13.50, 121.50, N'Emitido', NULL),
+(84, N'B001-000084', 89, 84, DATEADD(SECOND, CAST(497 * @F AS INT), @Hoy), 45.00, 6.75, 38.25, N'Emitido', NULL),
+(85, N'B001-000085', 90, 85, DATEADD(SECOND, CAST(524 * @F AS INT), @Hoy), 82.00, 0.00, 82.00, N'Emitido', NULL),
+(86, N'B001-000086', 91, 86, DATEADD(SECOND, CAST(529 * @F AS INT), @Hoy), 48.00, 0.00, 48.00, N'Emitido', NULL),
+(87, N'B001-000087', 92, 87, DATEADD(SECOND, CAST(531 * @F AS INT), @Hoy), 62.00, 0.00, 62.00, N'Emitido', NULL),
+(88, N'B001-000088', 94, 88, DATEADD(SECOND, CAST(554 * @F AS INT), @Hoy), 80.00, 8.00, 72.00, N'Emitido', NULL),
+(89, N'B001-000089', 96, 89, DATEADD(SECOND, CAST(556 * @F AS INT), @Hoy), 20.00, 0.00, 20.00, N'Emitido', NULL),
+(90, N'B001-000090', 97, 90, DATEADD(SECOND, CAST(562 * @F AS INT), @Hoy), 45.00, 4.50, 40.50, N'Emitido', NULL),
+(91, N'B001-000091', 99, 91, DATEADD(SECOND, CAST(594 * @F AS INT), @Hoy), 22.00, 0.00, 22.00, N'Emitido', NULL),
+(92, N'B001-000092', 100, 92, DATEADD(SECOND, CAST(609 * @F AS INT), @Hoy), 150.00, 0.00, 150.00, N'Emitido', NULL),
+(93, N'B001-000093', 101, 93, DATEADD(SECOND, CAST(611 * @F AS INT), @Hoy), 15.00, 0.00, 15.00, N'Emitido', NULL),
+(94, N'B001-000094', 102, 94, DATEADD(SECOND, CAST(623 * @F AS INT), @Hoy), 95.00, 0.00, 95.00, N'Emitido', NULL),
+(95, N'B001-000095', 103, 95, DATEADD(SECOND, CAST(624 * @F AS INT), @Hoy), 115.00, 0.00, 115.00, N'Emitido', NULL),
+(96, N'B001-000096', 104, 96, DATEADD(SECOND, CAST(630 * @F AS INT), @Hoy), 45.00, 0.00, 45.00, N'Emitido', NULL),
+(97, N'B001-000097', 106, 97, DATEADD(SECOND, CAST(660 * @F AS INT), @Hoy), 55.00, 0.00, 55.00, N'Emitido', NULL),
+(98, N'B001-000098', 108, 98, DATEADD(SECOND, CAST(666 * @F AS INT), @Hoy), 50.00, 0.00, 50.00, N'Emitido', NULL),
+(99, N'B001-000099', 109, 99, DATEADD(SECOND, CAST(667 * @F AS INT), @Hoy), 97.00, 0.00, 97.00, N'Emitido', NULL),
+(100, N'B001-000100', 113, 100, DATEADD(SECOND, CAST(700 * @F AS INT), @Hoy), 42.00, 0.00, 42.00, N'Emitido', NULL),
+(101, N'B001-000101', 114, 101, DATEADD(SECOND, CAST(703 * @F AS INT), @Hoy), 152.00, 0.00, 152.00, N'Emitido', NULL),
+(102, N'B001-000102', 115, 102, DATEADD(SECOND, CAST(711 * @F AS INT), @Hoy), 70.00, 0.00, 70.00, N'Emitido', NULL),
+(103, N'B001-000103', 116, 103, DATEADD(SECOND, CAST(711 * @F AS INT), @Hoy), 20.00, 3.00, 17.00, N'Emitido', NULL),
+(104, N'B001-000104', 117, 104, DATEADD(SECOND, CAST(723 * @F AS INT), @Hoy), 110.00, 0.00, 110.00, N'Emitido', NULL);
+SET IDENTITY_INSERT Comprobante OFF;
+
+SET IDENTITY_INSERT Muestra ON;
+INSERT INTO Muestra (IdMuestra, Codigo, IdAtencion, FechaGeneracion, HoraExtraccion, FechaRecepcion, EstadoConservacion, MinutosCentrifugacion, Estado) VALUES
+(1, N'M-000001', 1, DATEADD(MINUTE, -61307, @Hoy), DATEADD(MINUTE, -61299, @Hoy), DATEADD(MINUTE, -61247, @Hoy), N'Adecuado', 10, N'Recibida'),
+(2, N'M-000002', 2, DATEADD(MINUTE, -61255, @Hoy), DATEADD(MINUTE, -61247, @Hoy), DATEADD(MINUTE, -61195, @Hoy), N'Adecuado', 10, N'Recibida'),
+(3, N'M-000003', 3, DATEADD(MINUTE, -59767, @Hoy), DATEADD(MINUTE, -59759, @Hoy), DATEADD(MINUTE, -59707, @Hoy), N'Adecuado', NULL, N'Recibida'),
+(4, N'M-000004', 4, DATEADD(MINUTE, -58556, @Hoy), DATEADD(MINUTE, -58548, @Hoy), DATEADD(MINUTE, -58496, @Hoy), N'Adecuado', 10, N'Recibida'),
+(5, N'M-000005', 5, DATEADD(MINUTE, -58513, @Hoy), DATEADD(MINUTE, -58505, @Hoy), DATEADD(MINUTE, -58453, @Hoy), N'Adecuado', 10, N'Recibida'),
+(6, N'M-000006', 6, DATEADD(MINUTE, -58447, @Hoy), DATEADD(MINUTE, -58439, @Hoy), DATEADD(MINUTE, -58387, @Hoy), N'Adecuado', 10, N'Recibida'),
+(7, N'M-000007', 7, DATEADD(MINUTE, -57097, @Hoy), DATEADD(MINUTE, -57089, @Hoy), DATEADD(MINUTE, -57037, @Hoy), N'Adecuado', 10, N'Recibida'),
+(8, N'M-000008', 8, DATEADD(MINUTE, -55574, @Hoy), DATEADD(MINUTE, -55566, @Hoy), DATEADD(MINUTE, -55514, @Hoy), N'Adecuado', 10, N'Recibida'),
+(9, N'M-000009', 9, DATEADD(MINUTE, -55567, @Hoy), DATEADD(MINUTE, -55559, @Hoy), DATEADD(MINUTE, -55507, @Hoy), N'Adecuado', 10, N'Recibida'),
+(10, N'M-000010', 10, DATEADD(MINUTE, -55524, @Hoy), DATEADD(MINUTE, -55516, @Hoy), DATEADD(MINUTE, -55464, @Hoy), N'Adecuado', 10, N'Recibida'),
+(11, N'M-000011', 11, DATEADD(MINUTE, -54060, @Hoy), DATEADD(MINUTE, -54052, @Hoy), DATEADD(MINUTE, -54000, @Hoy), N'Adecuado', NULL, N'Recibida'),
+(12, N'M-000012', 12, DATEADD(MINUTE, -49742, @Hoy), DATEADD(MINUTE, -49734, @Hoy), DATEADD(MINUTE, -49682, @Hoy), N'Adecuado', 10, N'Recibida'),
+(13, N'M-000013', 13, DATEADD(MINUTE, -48489, @Hoy), DATEADD(MINUTE, -48481, @Hoy), DATEADD(MINUTE, -48429, @Hoy), N'Adecuado', 10, N'Recibida'),
+(14, N'M-000014', 14, DATEADD(MINUTE, -48352, @Hoy), DATEADD(MINUTE, -48344, @Hoy), DATEADD(MINUTE, -48292, @Hoy), N'Adecuado', 10, N'Recibida'),
+(15, N'M-000015', 15, DATEADD(MINUTE, -47052, @Hoy), DATEADD(MINUTE, -47044, @Hoy), DATEADD(MINUTE, -46992, @Hoy), N'Adecuado', 10, N'Recibida'),
+(16, N'M-000016', 16, DATEADD(MINUTE, -46941, @Hoy), DATEADD(MINUTE, -46933, @Hoy), DATEADD(MINUTE, -46881, @Hoy), N'Adecuado', 10, N'Recibida'),
+(17, N'M-000017', 17, DATEADD(MINUTE, -45643, @Hoy), DATEADD(MINUTE, -45635, @Hoy), DATEADD(MINUTE, -45583, @Hoy), N'Adecuado', 10, N'Recibida'),
+(18, N'M-000018', 18, DATEADD(MINUTE, -44145, @Hoy), DATEADD(MINUTE, -44137, @Hoy), DATEADD(MINUTE, -44085, @Hoy), N'Adecuado', 10, N'Recibida'),
+(19, N'M-000019', 19, DATEADD(MINUTE, -44005, @Hoy), DATEADD(MINUTE, -43997, @Hoy), DATEADD(MINUTE, -43945, @Hoy), N'Adecuado', NULL, N'Recibida'),
+(20, N'M-000020', 20, DATEADD(MINUTE, -42674, @Hoy), DATEADD(MINUTE, -42666, @Hoy), DATEADD(MINUTE, -42614, @Hoy), N'Adecuado', 10, N'Recibida'),
+(21, N'M-000021', 21, DATEADD(MINUTE, -42501, @Hoy), DATEADD(MINUTE, -42493, @Hoy), DATEADD(MINUTE, -42441, @Hoy), N'Adecuado', 10, N'Recibida'),
+(22, N'M-000022', 22, DATEADD(MINUTE, -38368, @Hoy), DATEADD(MINUTE, -38358, @Hoy), NULL, NULL, NULL, N'Rechazada'),
+(23, N'M-000023', 22, DATEADD(MINUTE, -38293, @Hoy), DATEADD(MINUTE, -38285, @Hoy), DATEADD(MINUTE, -38233, @Hoy), N'Adecuado', 10, N'Recibida'),
+(24, N'M-000024', 23, DATEADD(MINUTE, -35319, @Hoy), DATEADD(MINUTE, -35311, @Hoy), DATEADD(MINUTE, -35259, @Hoy), N'Adecuado', 10, N'Recibida'),
+(25, N'M-000025', 24, DATEADD(MINUTE, -34011, @Hoy), DATEADD(MINUTE, -34003, @Hoy), DATEADD(MINUTE, -33951, @Hoy), N'Adecuado', 10, N'Recibida'),
+(26, N'M-000026', 25, DATEADD(MINUTE, -31110, @Hoy), DATEADD(MINUTE, -31102, @Hoy), DATEADD(MINUTE, -31050, @Hoy), N'Adecuado', 10, N'Recibida'),
+(27, N'M-000027', 26, DATEADD(MINUTE, -30972, @Hoy), DATEADD(MINUTE, -30964, @Hoy), DATEADD(MINUTE, -30912, @Hoy), N'Adecuado', 10, N'Recibida'),
+(28, N'M-000028', 27, DATEADD(MINUTE, -29658, @Hoy), DATEADD(MINUTE, -29648, @Hoy), NULL, NULL, NULL, N'Rechazada'),
+(29, N'M-000029', 27, DATEADD(MINUTE, -29583, @Hoy), DATEADD(MINUTE, -29575, @Hoy), DATEADD(MINUTE, -29523, @Hoy), N'Adecuado', 10, N'Recibida'),
+(30, N'M-000030', 28, DATEADD(MINUTE, -29527, @Hoy), DATEADD(MINUTE, -29519, @Hoy), DATEADD(MINUTE, -29467, @Hoy), N'Adecuado', 10, N'Recibida'),
+(31, N'M-000031', 29, DATEADD(MINUTE, -26746, @Hoy), DATEADD(MINUTE, -26738, @Hoy), DATEADD(MINUTE, -26686, @Hoy), N'Adecuado', NULL, N'Recibida'),
+(32, N'M-000032', 31, DATEADD(MINUTE, -25286, @Hoy), DATEADD(MINUTE, -25278, @Hoy), DATEADD(MINUTE, -25226, @Hoy), N'Adecuado', 10, N'Recibida'),
+(33, N'M-000033', 32, DATEADD(MINUTE, -25282, @Hoy), DATEADD(MINUTE, -25274, @Hoy), DATEADD(MINUTE, -25222, @Hoy), N'Adecuado', 10, N'Recibida'),
+(34, N'M-000034', 33, DATEADD(MINUTE, -22559, @Hoy), DATEADD(MINUTE, -22551, @Hoy), DATEADD(MINUTE, -22499, @Hoy), N'Adecuado', 10, N'Recibida'),
+(35, N'M-000035', 34, DATEADD(MINUTE, -22504, @Hoy), DATEADD(MINUTE, -22496, @Hoy), DATEADD(MINUTE, -22444, @Hoy), N'Adecuado', 10, N'Recibida'),
+(36, N'M-000036', 35, DATEADD(MINUTE, -21146, @Hoy), DATEADD(MINUTE, -21138, @Hoy), DATEADD(MINUTE, -21086, @Hoy), N'Adecuado', 10, N'Recibida'),
+(37, N'M-000037', 36, DATEADD(MINUTE, -21041, @Hoy), DATEADD(MINUTE, -21033, @Hoy), DATEADD(MINUTE, -20981, @Hoy), N'Adecuado', 10, N'Recibida'),
+(38, N'M-000038', 37, DATEADD(MINUTE, -19689, @Hoy), DATEADD(MINUTE, -19681, @Hoy), DATEADD(MINUTE, -19629, @Hoy), N'Adecuado', 10, N'Recibida'),
+(39, N'M-000039', 38, DATEADD(MINUTE, -19606, @Hoy), DATEADD(MINUTE, -19598, @Hoy), DATEADD(MINUTE, -19546, @Hoy), N'Adecuado', 10, N'Recibida'),
+(40, N'M-000040', 40, DATEADD(MINUTE, -18244, @Hoy), DATEADD(MINUTE, -18236, @Hoy), DATEADD(MINUTE, -18184, @Hoy), N'Adecuado', 10, N'Recibida'),
+(41, N'M-000041', 41, DATEADD(MINUTE, -18215, @Hoy), DATEADD(MINUTE, -18207, @Hoy), DATEADD(MINUTE, -18155, @Hoy), N'Adecuado', 10, N'Recibida'),
+(42, N'M-000042', 42, DATEADD(MINUTE, -15121, @Hoy), DATEADD(MINUTE, -15113, @Hoy), DATEADD(MINUTE, -15061, @Hoy), N'Adecuado', 10, N'Recibida'),
+(43, N'M-000043', 43, DATEADD(MINUTE, -13805, @Hoy), DATEADD(MINUTE, -13797, @Hoy), DATEADD(MINUTE, -13745, @Hoy), N'Adecuado', NULL, N'Recibida'),
+(44, N'M-000044', 44, DATEADD(MINUTE, -12436, @Hoy), DATEADD(MINUTE, -12428, @Hoy), DATEADD(MINUTE, -12376, @Hoy), N'Adecuado', 10, N'Recibida'),
+(45, N'M-000045', 45, DATEADD(MINUTE, -12380, @Hoy), DATEADD(MINUTE, -12372, @Hoy), DATEADD(MINUTE, -12320, @Hoy), N'Adecuado', 10, N'Recibida'),
+(46, N'M-000046', 46, DATEADD(MINUTE, -12379, @Hoy), DATEADD(MINUTE, -12371, @Hoy), DATEADD(MINUTE, -12319, @Hoy), N'Adecuado', 10, N'Recibida'),
+(47, N'M-000047', 47, DATEADD(MINUTE, -12246, @Hoy), DATEADD(MINUTE, -12238, @Hoy), DATEADD(MINUTE, -12186, @Hoy), N'Adecuado', 10, N'Recibida'),
+(48, N'M-000048', 48, DATEADD(MINUTE, -10994, @Hoy), DATEADD(MINUTE, -10986, @Hoy), DATEADD(MINUTE, -10934, @Hoy), N'Adecuado', 10, N'Recibida'),
+(49, N'M-000049', 50, DATEADD(MINUTE, -8071, @Hoy), DATEADD(MINUTE, -8063, @Hoy), DATEADD(MINUTE, -8011, @Hoy), N'Adecuado', 10, N'Recibida'),
+(50, N'M-000050', 51, DATEADD(MINUTE, -6738, @Hoy), DATEADD(MINUTE, -6730, @Hoy), DATEADD(MINUTE, -6678, @Hoy), N'Adecuado', 10, N'Recibida'),
+(51, N'M-000051', 52, DATEADD(MINUTE, -6690, @Hoy), DATEADD(MINUTE, -6682, @Hoy), DATEADD(MINUTE, -6630, @Hoy), N'Adecuado', 10, N'Recibida'),
+(52, N'M-000052', 53, DATEADD(MINUTE, -6593, @Hoy), DATEADD(MINUTE, -6585, @Hoy), DATEADD(MINUTE, -6533, @Hoy), N'Adecuado', 10, N'Recibida'),
+(53, N'M-000053', 55, DATEADD(MINUTE, -6517, @Hoy), DATEADD(MINUTE, -6509, @Hoy), DATEADD(MINUTE, -6457, @Hoy), N'Adecuado', 10, N'Recibida'),
+(54, N'M-000054', 56, DATEADD(MINUTE, -5304, @Hoy), DATEADD(MINUTE, -5296, @Hoy), DATEADD(MINUTE, -5244, @Hoy), N'Adecuado', 10, N'Recibida'),
+(55, N'M-000055', 57, DATEADD(MINUTE, -5295, @Hoy), DATEADD(MINUTE, -5287, @Hoy), DATEADD(MINUTE, -5235, @Hoy), N'Adecuado', 10, N'Recibida'),
+(56, N'M-000056', 58, DATEADD(MINUTE, -5274, @Hoy), DATEADD(MINUTE, -5266, @Hoy), DATEADD(MINUTE, -5214, @Hoy), N'Adecuado', NULL, N'Recibida'),
+(57, N'M-000057', 59, DATEADD(MINUTE, -3851, @Hoy), DATEADD(MINUTE, -3843, @Hoy), DATEADD(MINUTE, -3791, @Hoy), N'Adecuado', 10, N'Recibida'),
+(58, N'M-000058', 60, DATEADD(MINUTE, -2419, @Hoy), DATEADD(MINUTE, -2409, @Hoy), NULL, NULL, NULL, N'Rechazada'),
+(59, N'M-000059', 61, DATEADD(MINUTE, -2404, @Hoy), DATEADD(MINUTE, -2396, @Hoy), DATEADD(MINUTE, -2344, @Hoy), N'Adecuado', 10, N'Recibida'),
+(60, N'M-000060', 63, DATEADD(MINUTE, -2360, @Hoy), DATEADD(MINUTE, -2352, @Hoy), DATEADD(MINUTE, -2300, @Hoy), N'Adecuado', 10, N'Recibida'),
+(61, N'M-000061', 64, DATEADD(MINUTE, -2356, @Hoy), DATEADD(MINUTE, -2348, @Hoy), DATEADD(MINUTE, -2296, @Hoy), N'Adecuado', 10, N'Recibida'),
+(62, N'M-000062', 65, DATEADD(MINUTE, -2345, @Hoy), DATEADD(MINUTE, -2337, @Hoy), DATEADD(MINUTE, -2285, @Hoy), N'Adecuado', 10, N'Recibida'),
+(63, N'M-000063', 60, DATEADD(MINUTE, -2344, @Hoy), DATEADD(MINUTE, -2336, @Hoy), DATEADD(MINUTE, -2284, @Hoy), N'Adecuado', NULL, N'Recibida'),
+(64, N'M-000064', 66, DATEADD(MINUTE, -2259, @Hoy), DATEADD(MINUTE, -2251, @Hoy), DATEADD(MINUTE, -2199, @Hoy), N'Adecuado', 10, N'Recibida'),
+(65, N'M-000065', 69, DATEADD(MINUTE, -984, @Hoy), DATEADD(MINUTE, -976, @Hoy), DATEADD(MINUTE, -924, @Hoy), N'Adecuado', 10, N'Recibida'),
+(66, N'M-000066', 70, DATEADD(MINUTE, -972, @Hoy), DATEADD(MINUTE, -964, @Hoy), DATEADD(MINUTE, -912, @Hoy), N'Adecuado', 10, N'Recibida'),
+(67, N'M-000067', 71, DATEADD(MINUTE, -971, @Hoy), DATEADD(MINUTE, -963, @Hoy), DATEADD(MINUTE, -911, @Hoy), N'Adecuado', 10, N'Recibida'),
+(68, N'M-000068', 72, DATEADD(MINUTE, -936, @Hoy), DATEADD(MINUTE, -928, @Hoy), DATEADD(MINUTE, -876, @Hoy), N'Adecuado', 10, N'Recibida'),
+(69, N'M-000069', 73, DATEADD(MINUTE, -902, @Hoy), DATEADD(MINUTE, -894, @Hoy), DATEADD(MINUTE, -842, @Hoy), N'Adecuado', 10, N'Recibida'),
+(70, N'M-000070', 74, DATEADD(MINUTE, -891, @Hoy), DATEADD(MINUTE, -883, @Hoy), DATEADD(MINUTE, -831, @Hoy), N'Adecuado', 10, N'Recibida'),
+(71, N'M-000071', 75, DATEADD(MINUTE, -857, @Hoy), DATEADD(MINUTE, -849, @Hoy), DATEADD(MINUTE, -797, @Hoy), N'Adecuado', 10, N'Recibida'),
+(72, N'M-000072', 76, DATEADD(MINUTE, -842, @Hoy), DATEADD(MINUTE, -834, @Hoy), DATEADD(MINUTE, -782, @Hoy), N'Adecuado', 10, N'Recibida'),
+(73, N'M-000073', 77, DATEADD(MINUTE, -813, @Hoy), DATEADD(MINUTE, -805, @Hoy), DATEADD(MINUTE, -753, @Hoy), N'Adecuado', 10, N'Recibida'),
+(74, N'M-000074', 81, DATEADD(SECOND, CAST(450 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(458 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(510 * @F AS INT), @Hoy), N'Adecuado', NULL, N'Recibida'),
+(75, N'M-000075', 83, DATEADD(SECOND, CAST(456 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(464 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(516 * @F AS INT), @Hoy), N'Adecuado', 10, N'Recibida'),
+(76, N'M-000076', 86, DATEADD(SECOND, CAST(461 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(469 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(521 * @F AS INT), @Hoy), N'Adecuado', 10, N'Recibida'),
+(77, N'M-000077', 87, DATEADD(SECOND, CAST(468 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(476 * @F AS INT), @Hoy), NULL, NULL, NULL, N'Tomada'),
+(78, N'M-000078', 89, DATEADD(SECOND, CAST(507 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(515 * @F AS INT), @Hoy), NULL, NULL, NULL, N'Tomada'),
+(79, N'M-000079', 94, DATEADD(SECOND, CAST(564 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(572 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(624 * @F AS INT), @Hoy), N'Adecuado', 10, N'Recibida'),
+(80, N'M-000080', 97, DATEADD(SECOND, CAST(572 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(580 * @F AS INT), @Hoy), NULL, NULL, NULL, N'Tomada'),
+(81, N'M-000081', 99, DATEADD(SECOND, CAST(604 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(612 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(664 * @F AS INT), @Hoy), N'Adecuado', 10, N'Recibida'),
+(82, N'M-000082', 100, DATEADD(SECOND, CAST(619 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(627 * @F AS INT), @Hoy), NULL, NULL, NULL, N'Tomada'),
+(83, N'M-000083', 101, DATEADD(SECOND, CAST(621 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(629 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(681 * @F AS INT), @Hoy), N'Adecuado', 10, N'Recibida'),
+(84, N'M-000084', 102, DATEADD(SECOND, CAST(633 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL, NULL, NULL, N'Tomada'),
+(85, N'M-000085', 103, DATEADD(SECOND, CAST(634 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(642 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(694 * @F AS INT), @Hoy), N'Adecuado', 10, N'Recibida'),
+(86, N'M-000086', 106, DATEADD(SECOND, CAST(670 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(678 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(730 * @F AS INT), @Hoy), N'Adecuado', 10, N'Recibida'),
+(87, N'M-000087', 109, DATEADD(SECOND, CAST(677 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(685 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(737 * @F AS INT), @Hoy), N'Adecuado', 10, N'Recibida'),
+(88, N'M-000088', 114, DATEADD(SECOND, CAST(713 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(721 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(773 * @F AS INT), @Hoy), N'Adecuado', 10, N'Recibida'),
+(89, N'M-000089', 117, DATEADD(SECOND, CAST(733 * @F AS INT), @Hoy), DATEADD(SECOND, CAST(741 * @F AS INT), @Hoy), NULL, NULL, NULL, N'Tomada');
+SET IDENTITY_INSERT Muestra OFF;
+
+SET IDENTITY_INSERT RechazoMuestra ON;
+INSERT INTO RechazoMuestra (IdRechazo, IdMuestra, Etapa, Motivo, Observacion, Fecha) VALUES
+(1, 22, N'Laboratorio', N'Hemólisis', N'Suero rojizo al centrifugar', DATEADD(MINUTE, -38323, @Hoy)),
+(2, 28, N'Laboratorio', N'Hemólisis', N'Suero rojizo al centrifugar', DATEADD(MINUTE, -29613, @Hoy)),
+(3, 51, N'Toma', N'Volumen insuficiente', NULL, DATEADD(MINUTE, -6686, @Hoy)),
+(4, 57, N'Toma', N'Volumen insuficiente', NULL, DATEADD(MINUTE, -3847, @Hoy)),
+(5, 58, N'Laboratorio', N'Hemólisis', N'Suero rojizo al centrifugar', DATEADD(MINUTE, -2374, @Hoy)),
+(6, 64, N'Toma', N'Volumen insuficiente', NULL, DATEADD(MINUTE, -2255, @Hoy)),
+(7, 68, N'Toma', N'Volumen insuficiente', NULL, DATEADD(MINUTE, -932, @Hoy)),
+(8, 81, N'Toma', N'Volumen insuficiente', NULL, DATEADD(SECOND, CAST(608 * @F AS INT), @Hoy));
+SET IDENTITY_INSERT RechazoMuestra OFF;
+
+INSERT INTO Resultado (IdAtencion, IdParametro, Valor, FueraDeRango, Estado, FechaRegistro, FechaAprobacion)
+SELECT x.IdAtencion, p.IdParametro, x.Valor, x.Fuera, x.Estado, x.FechaRegistro, x.FechaAprobacion FROM (VALUES
+(1, 'BIO02', N'Glucosa basal', N'65', 1, N'Aprobado', DATEADD(MINUTE, -61122, @Hoy), DATEADD(MINUTE, -59882, @Hoy)),
+(1, 'BIO02', N'Glucosa a la 1 hora', N'148', 0, N'Aprobado', DATEADD(MINUTE, -61122, @Hoy), DATEADD(MINUTE, -59882, @Hoy)),
+(1, 'BIO02', N'Glucosa a las 2 horas', N'185', 1, N'Aprobado', DATEADD(MINUTE, -61122, @Hoy), DATEADD(MINUTE, -59882, @Hoy)),
+(1, 'MTU01', N'AFP', N'3.9', 0, N'Aprobado', DATEADD(MINUTE, -61122, @Hoy), DATEADD(MINUTE, -59882, @Hoy)),
+(2, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -61070, @Hoy), DATEADD(MINUTE, -59830, @Hoy)),
+(2, 'HOR13', N'DHEA-S', N'324', 0, N'Aprobado', DATEADD(MINUTE, -61070, @Hoy), DATEADD(MINUTE, -59830, @Hoy)),
+(3, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -59582, @Hoy), DATEADD(MINUTE, -58342, @Hoy)),
+(4, 'BIO04', N'Colesterol HDL', N'56', 0, N'Aprobado', DATEADD(MINUTE, -58371, @Hoy), DATEADD(MINUTE, -57131, @Hoy)),
+(4, 'BIO01', N'Glucosa post prandial', N'167', 1, N'Aprobado', DATEADD(MINUTE, -58371, @Hoy), DATEADD(MINUTE, -57131, @Hoy)),
+(4, 'HOR01', N'LH', N'6.8', 0, N'Aprobado', DATEADD(MINUTE, -58371, @Hoy), DATEADD(MINUTE, -57131, @Hoy)),
+(4, 'URO01', N'Microalbúmina', N'13.9', 0, N'Aprobado', DATEADD(MINUTE, -58371, @Hoy), DATEADD(MINUTE, -57131, @Hoy)),
+(5, 'HEM01', N'Hemoglobina', N'19.4', 1, N'Aprobado', DATEADD(MINUTE, -58328, @Hoy), DATEADD(MINUTE, -57088, @Hoy)),
+(5, 'HEM01', N'Hematocrito', N'49', 0, N'Aprobado', DATEADD(MINUTE, -58328, @Hoy), DATEADD(MINUTE, -57088, @Hoy)),
+(5, 'HEM01', N'Leucocitos', N'7.4', 0, N'Aprobado', DATEADD(MINUTE, -58328, @Hoy), DATEADD(MINUTE, -57088, @Hoy)),
+(5, 'HEM01', N'Plaquetas', N'415', 0, N'Aprobado', DATEADD(MINUTE, -58328, @Hoy), DATEADD(MINUTE, -57088, @Hoy)),
+(5, 'INM01', N'Tífico O', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -58328, @Hoy), DATEADD(MINUTE, -57088, @Hoy)),
+(5, 'INM01', N'Tífico H', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -58328, @Hoy), DATEADD(MINUTE, -57088, @Hoy)),
+(5, 'INM01', N'Paratífico A', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -58328, @Hoy), DATEADD(MINUTE, -57088, @Hoy)),
+(5, 'INM01', N'Paratífico B', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -58328, @Hoy), DATEADD(MINUTE, -57088, @Hoy)),
+(5, 'INM01', N'Brucella', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -58328, @Hoy), DATEADD(MINUTE, -57088, @Hoy)),
+(6, 'BIO01', N'Glucosa post prandial', N'121', 0, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(6, 'PER01', N'TGO (AST)', N'11.0', 0, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(6, 'PER01', N'TGP (ALT)', N'36.3', 0, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(6, 'PER01', N'Bilirrubina total', N'0.02', 1, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(6, 'PER01', N'Bilirrubina directa', N'0.13', 0, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(6, 'PER01', N'Bilirrubina indirecta', N'0.83', 0, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(6, 'PER01', N'Fosfatasa alcalina', N'94', 0, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(6, 'PER01', N'Proteínas totales', N'7.2', 0, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(6, 'PER01', N'Albúmina', N'3.7', 0, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(6, 'PER01', N'Globulina', N'2.55', 0, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(6, 'PER01', N'GGT', N'34', 0, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(6, 'INM02', N'B-HCG', N'Negativo', 0, N'Aprobado', DATEADD(MINUTE, -58262, @Hoy), DATEADD(MINUTE, -57022, @Hoy)),
+(7, 'BIO04', N'Colesterol HDL', N'104', 0, N'Aprobado', DATEADD(MINUTE, -56912, @Hoy), DATEADD(MINUTE, -55672, @Hoy)),
+(7, 'HOR01', N'LH', N'6.6', 0, N'Aprobado', DATEADD(MINUTE, -56912, @Hoy), DATEADD(MINUTE, -55672, @Hoy)),
+(7, 'BIO01', N'Glucosa post prandial', N'111', 0, N'Aprobado', DATEADD(MINUTE, -56912, @Hoy), DATEADD(MINUTE, -55672, @Hoy)),
+(7, 'BIO21', N'Creatinina sérica', N'0.96', 0, N'Aprobado', DATEADD(MINUTE, -56912, @Hoy), DATEADD(MINUTE, -55672, @Hoy)),
+(7, 'BIO21', N'Creatinina urinaria', N'19.2', 0, N'Aprobado', DATEADD(MINUTE, -56912, @Hoy), DATEADD(MINUTE, -55672, @Hoy)),
+(7, 'BIO21', N'Volumen urinario de 24 h', N'1432', 0, N'Aprobado', DATEADD(MINUTE, -56912, @Hoy), DATEADD(MINUTE, -55672, @Hoy)),
+(7, 'BIO21', N'Depuración de creatinina', N'118', 0, N'Aprobado', DATEADD(MINUTE, -56912, @Hoy), DATEADD(MINUTE, -55672, @Hoy)),
+(8, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -55389, @Hoy), DATEADD(MINUTE, -54149, @Hoy)),
+(8, 'HEM01', N'Hemoglobina', N'18.3', 1, N'Aprobado', DATEADD(MINUTE, -55389, @Hoy), DATEADD(MINUTE, -54149, @Hoy)),
+(8, 'HEM01', N'Hematocrito', N'46', 0, N'Aprobado', DATEADD(MINUTE, -55389, @Hoy), DATEADD(MINUTE, -54149, @Hoy)),
+(8, 'HEM01', N'Leucocitos', N'3.8', 1, N'Aprobado', DATEADD(MINUTE, -55389, @Hoy), DATEADD(MINUTE, -54149, @Hoy)),
+(8, 'HEM01', N'Plaquetas', N'228', 0, N'Aprobado', DATEADD(MINUTE, -55389, @Hoy), DATEADD(MINUTE, -54149, @Hoy)),
+(8, 'OTR12', N'p-ANCA', N'Negativo', 0, N'Aprobado', DATEADD(MINUTE, -55389, @Hoy), DATEADD(MINUTE, -54149, @Hoy)),
+(8, 'OTR12', N'c-ANCA', N'Negativo', 0, N'Aprobado', DATEADD(MINUTE, -55389, @Hoy), DATEADD(MINUTE, -54149, @Hoy)),
+(9, 'BIO05', N'Colesterol LDL', N'114', 0, N'Aprobado', DATEADD(MINUTE, -55382, @Hoy), DATEADD(MINUTE, -54142, @Hoy)),
+(9, 'BIO04', N'Colesterol HDL', N'56', 0, N'Aprobado', DATEADD(MINUTE, -55382, @Hoy), DATEADD(MINUTE, -54142, @Hoy)),
+(9, 'HOR01', N'LH', N'4.4', 0, N'Aprobado', DATEADD(MINUTE, -55382, @Hoy), DATEADD(MINUTE, -54142, @Hoy)),
+(9, 'HEM01', N'Hemoglobina', N'16.9', 0, N'Aprobado', DATEADD(MINUTE, -55382, @Hoy), DATEADD(MINUTE, -54142, @Hoy)),
+(9, 'HEM01', N'Hematocrito', N'49', 0, N'Aprobado', DATEADD(MINUTE, -55382, @Hoy), DATEADD(MINUTE, -54142, @Hoy)),
+(9, 'HEM01', N'Leucocitos', N'8.5', 0, N'Aprobado', DATEADD(MINUTE, -55382, @Hoy), DATEADD(MINUTE, -54142, @Hoy)),
+(9, 'HEM01', N'Plaquetas', N'192', 0, N'Aprobado', DATEADD(MINUTE, -55382, @Hoy), DATEADD(MINUTE, -54142, @Hoy)),
+(9, 'OTR12', N'p-ANCA', N'Negativo', 0, N'Aprobado', DATEADD(MINUTE, -55382, @Hoy), DATEADD(MINUTE, -54142, @Hoy)),
+(9, 'OTR12', N'c-ANCA', N'Negativo', 0, N'Aprobado', DATEADD(MINUTE, -55382, @Hoy), DATEADD(MINUTE, -54142, @Hoy)),
+(10, 'BIO04', N'Colesterol HDL', N'102', 0, N'Aprobado', DATEADD(MINUTE, -55339, @Hoy), DATEADD(MINUTE, -54099, @Hoy)),
+(11, 'HEM01', N'Hemoglobina', N'13.8', 0, N'Aprobado', DATEADD(MINUTE, -53875, @Hoy), DATEADD(MINUTE, -52635, @Hoy)),
+(11, 'HEM01', N'Hematocrito', N'45.0', 0, N'Aprobado', DATEADD(MINUTE, -53875, @Hoy), DATEADD(MINUTE, -52635, @Hoy)),
+(11, 'HEM01', N'Leucocitos', N'6.8', 0, N'Aprobado', DATEADD(MINUTE, -53875, @Hoy), DATEADD(MINUTE, -52635, @Hoy)),
+(11, 'HEM01', N'Plaquetas', N'214', 0, N'Aprobado', DATEADD(MINUTE, -53875, @Hoy), DATEADD(MINUTE, -52635, @Hoy)),
+(11, 'OTR16', N'Marihuana (THC)', N'Negativo', 0, N'Aprobado', DATEADD(MINUTE, -53875, @Hoy), DATEADD(MINUTE, -52635, @Hoy)),
+(12, 'BIO01', N'Glucosa post prandial', N'81', 0, N'Aprobado', DATEADD(MINUTE, -49557, @Hoy), DATEADD(MINUTE, -48317, @Hoy)),
+(13, 'URO01', N'Microalbúmina', N'24.6', 0, N'Aprobado', DATEADD(MINUTE, -48304, @Hoy), DATEADD(MINUTE, -47064, @Hoy)),
+(13, 'BIO02', N'Glucosa basal', N'78', 0, N'Aprobado', DATEADD(MINUTE, -48304, @Hoy), DATEADD(MINUTE, -47064, @Hoy)),
+(13, 'BIO02', N'Glucosa a la 1 hora', N'197', 1, N'Aprobado', DATEADD(MINUTE, -48304, @Hoy), DATEADD(MINUTE, -47064, @Hoy)),
+(13, 'BIO02', N'Glucosa a las 2 horas', N'114', 0, N'Aprobado', DATEADD(MINUTE, -48304, @Hoy), DATEADD(MINUTE, -47064, @Hoy)),
+(14, 'PER01', N'TGO (AST)', N'26.6', 0, N'Aprobado', DATEADD(MINUTE, -48167, @Hoy), DATEADD(MINUTE, -46927, @Hoy)),
+(14, 'PER01', N'TGP (ALT)', N'15.7', 0, N'Aprobado', DATEADD(MINUTE, -48167, @Hoy), DATEADD(MINUTE, -46927, @Hoy)),
+(14, 'PER01', N'Bilirrubina total', N'1.06', 0, N'Aprobado', DATEADD(MINUTE, -48167, @Hoy), DATEADD(MINUTE, -46927, @Hoy)),
+(14, 'PER01', N'Bilirrubina directa', N'0.38', 1, N'Aprobado', DATEADD(MINUTE, -48167, @Hoy), DATEADD(MINUTE, -46927, @Hoy)),
+(14, 'PER01', N'Bilirrubina indirecta', N'0.52', 0, N'Aprobado', DATEADD(MINUTE, -48167, @Hoy), DATEADD(MINUTE, -46927, @Hoy)),
+(14, 'PER01', N'Fosfatasa alcalina', N'63', 0, N'Aprobado', DATEADD(MINUTE, -48167, @Hoy), DATEADD(MINUTE, -46927, @Hoy)),
+(14, 'PER01', N'Proteínas totales', N'7.4', 0, N'Aprobado', DATEADD(MINUTE, -48167, @Hoy), DATEADD(MINUTE, -46927, @Hoy)),
+(14, 'PER01', N'Albúmina', N'4.6', 0, N'Aprobado', DATEADD(MINUTE, -48167, @Hoy), DATEADD(MINUTE, -46927, @Hoy)),
+(14, 'PER01', N'Globulina', N'4.09', 1, N'Aprobado', DATEADD(MINUTE, -48167, @Hoy), DATEADD(MINUTE, -46927, @Hoy)),
+(14, 'PER01', N'GGT', N'25', 0, N'Aprobado', DATEADD(MINUTE, -48167, @Hoy), DATEADD(MINUTE, -46927, @Hoy)),
+(15, 'BIO02', N'Glucosa basal', N'96', 0, N'Aprobado', DATEADD(MINUTE, -46867, @Hoy), DATEADD(MINUTE, -45627, @Hoy)),
+(15, 'BIO02', N'Glucosa a la 1 hora', N'125', 0, N'Aprobado', DATEADD(MINUTE, -46867, @Hoy), DATEADD(MINUTE, -45627, @Hoy)),
+(15, 'BIO02', N'Glucosa a las 2 horas', N'80', 0, N'Aprobado', DATEADD(MINUTE, -46867, @Hoy), DATEADD(MINUTE, -45627, @Hoy)),
+(15, 'BIO01', N'Glucosa post prandial', N'83', 0, N'Aprobado', DATEADD(MINUTE, -46867, @Hoy), DATEADD(MINUTE, -45627, @Hoy)),
+(16, 'PER01', N'TGO (AST)', N'12.6', 0, N'Aprobado', DATEADD(MINUTE, -46756, @Hoy), DATEADD(MINUTE, -45516, @Hoy)),
+(16, 'PER01', N'TGP (ALT)', N'28.7', 0, N'Aprobado', DATEADD(MINUTE, -46756, @Hoy), DATEADD(MINUTE, -45516, @Hoy)),
+(16, 'PER01', N'Bilirrubina total', N'0.36', 0, N'Aprobado', DATEADD(MINUTE, -46756, @Hoy), DATEADD(MINUTE, -45516, @Hoy)),
+(16, 'PER01', N'Bilirrubina directa', N'0.28', 0, N'Aprobado', DATEADD(MINUTE, -46756, @Hoy), DATEADD(MINUTE, -45516, @Hoy)),
+(16, 'PER01', N'Bilirrubina indirecta', N'0.20', 0, N'Aprobado', DATEADD(MINUTE, -46756, @Hoy), DATEADD(MINUTE, -45516, @Hoy)),
+(16, 'PER01', N'Fosfatasa alcalina', N'68', 0, N'Aprobado', DATEADD(MINUTE, -46756, @Hoy), DATEADD(MINUTE, -45516, @Hoy)),
+(16, 'PER01', N'Proteínas totales', N'7.6', 0, N'Aprobado', DATEADD(MINUTE, -46756, @Hoy), DATEADD(MINUTE, -45516, @Hoy)),
+(16, 'PER01', N'Albúmina', N'4.4', 0, N'Aprobado', DATEADD(MINUTE, -46756, @Hoy), DATEADD(MINUTE, -45516, @Hoy)),
+(16, 'PER01', N'Globulina', N'2.96', 0, N'Aprobado', DATEADD(MINUTE, -46756, @Hoy), DATEADD(MINUTE, -45516, @Hoy)),
+(16, 'PER01', N'GGT', N'33', 0, N'Aprobado', DATEADD(MINUTE, -46756, @Hoy), DATEADD(MINUTE, -45516, @Hoy)),
+(16, 'URO01', N'Microalbúmina', N'22.5', 0, N'Aprobado', DATEADD(MINUTE, -46756, @Hoy), DATEADD(MINUTE, -45516, @Hoy)),
+(17, 'INM01', N'Tífico O', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'INM01', N'Tífico H', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'INM01', N'Paratífico A', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'INM01', N'Paratífico B', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'INM01', N'Brucella', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'PER01', N'TGO (AST)', N'8.8', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'PER01', N'TGP (ALT)', N'36.4', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'PER01', N'Bilirrubina total', N'0.72', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'PER01', N'Bilirrubina directa', N'0.23', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'PER01', N'Bilirrubina indirecta', N'0.68', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'PER01', N'Fosfatasa alcalina', N'99', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'PER01', N'Proteínas totales', N'6.7', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'PER01', N'Albúmina', N'4.3', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'PER01', N'Globulina', N'2.23', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(17, 'PER01', N'GGT', N'24', 0, N'Aprobado', DATEADD(MINUTE, -45458, @Hoy), DATEADD(MINUTE, -44218, @Hoy)),
+(18, 'BIO02', N'Glucosa basal', N'76', 0, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'BIO02', N'Glucosa a la 1 hora', N'201', 1, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'BIO02', N'Glucosa a las 2 horas', N'180', 1, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'PER01', N'TGO (AST)', N'9.4', 0, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'PER01', N'TGP (ALT)', N'22.3', 0, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'PER01', N'Bilirrubina total', N'0.71', 0, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'PER01', N'Bilirrubina directa', N'0.17', 0, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'PER01', N'Bilirrubina indirecta', N'0.53', 0, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'PER01', N'Fosfatasa alcalina', N'171', 1, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'PER01', N'Proteínas totales', N'7.9', 0, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'PER01', N'Albúmina', N'4.5', 0, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'PER01', N'Globulina', N'3.35', 0, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'PER01', N'GGT', N'32', 0, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(18, 'URO01', N'Microalbúmina', N'25.8', 0, N'Aprobado', DATEADD(MINUTE, -43960, @Hoy), DATEADD(MINUTE, -42720, @Hoy)),
+(19, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -43820, @Hoy), DATEADD(MINUTE, -42580, @Hoy)),
+(20, 'HEM01', N'Hemoglobina', N'14.3', 0, N'Aprobado', DATEADD(MINUTE, -42489, @Hoy), DATEADD(MINUTE, -41249, @Hoy)),
+(20, 'HEM01', N'Hematocrito', N'39', 1, N'Aprobado', DATEADD(MINUTE, -42489, @Hoy), DATEADD(MINUTE, -41249, @Hoy)),
+(20, 'HEM01', N'Leucocitos', N'2.4', 1, N'Aprobado', DATEADD(MINUTE, -42489, @Hoy), DATEADD(MINUTE, -41249, @Hoy)),
+(20, 'HEM01', N'Plaquetas', N'398', 0, N'Aprobado', DATEADD(MINUTE, -42489, @Hoy), DATEADD(MINUTE, -41249, @Hoy)),
+(20, 'BIO14', N'Proteínas totales', N'6.9', 0, N'Aprobado', DATEADD(MINUTE, -42489, @Hoy), DATEADD(MINUTE, -41249, @Hoy)),
+(20, 'BIO14', N'Albúmina', N'4.0', 0, N'Aprobado', DATEADD(MINUTE, -42489, @Hoy), DATEADD(MINUTE, -41249, @Hoy)),
+(20, 'BIO14', N'Globulina', N'3.10', 0, N'Aprobado', DATEADD(MINUTE, -42489, @Hoy), DATEADD(MINUTE, -41249, @Hoy)),
+(20, 'BIO14', N'Relación A/G', N'1.91', 0, N'Aprobado', DATEADD(MINUTE, -42489, @Hoy), DATEADD(MINUTE, -41249, @Hoy)),
+(21, 'BIO01', N'Glucosa post prandial', N'97', 0, N'Aprobado', DATEADD(MINUTE, -42316, @Hoy), DATEADD(MINUTE, -41076, @Hoy)),
+(21, 'BIO04', N'Colesterol HDL', N'65', 0, N'Aprobado', DATEADD(MINUTE, -42316, @Hoy), DATEADD(MINUTE, -41076, @Hoy)),
+(21, 'BIO03', N'Colesterol total', N'177', 0, N'Aprobado', DATEADD(MINUTE, -42316, @Hoy), DATEADD(MINUTE, -41076, @Hoy)),
+(21, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -42316, @Hoy), DATEADD(MINUTE, -41076, @Hoy)),
+(22, 'BIO06', N'Triglicéridos', N'88', 0, N'Aprobado', DATEADD(MINUTE, -38183, @Hoy), DATEADD(MINUTE, -36943, @Hoy)),
+(22, 'BIO01', N'Glucosa post prandial', N'103', 0, N'Aprobado', DATEADD(MINUTE, -38183, @Hoy), DATEADD(MINUTE, -36943, @Hoy)),
+(22, 'BIO12', N'GGT', N'81', 1, N'Aprobado', DATEADD(MINUTE, -38183, @Hoy), DATEADD(MINUTE, -36943, @Hoy)),
+(23, 'BIO06', N'Triglicéridos', N'88', 0, N'Aprobado', DATEADD(MINUTE, -35134, @Hoy), DATEADD(MINUTE, -33894, @Hoy)),
+(23, 'BIO01', N'Glucosa post prandial', N'116', 0, N'Aprobado', DATEADD(MINUTE, -35134, @Hoy), DATEADD(MINUTE, -33894, @Hoy)),
+(23, 'INM01', N'Tífico O', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -35134, @Hoy), DATEADD(MINUTE, -33894, @Hoy)),
+(23, 'INM01', N'Tífico H', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -35134, @Hoy), DATEADD(MINUTE, -33894, @Hoy)),
+(23, 'INM01', N'Paratífico A', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -35134, @Hoy), DATEADD(MINUTE, -33894, @Hoy)),
+(23, 'INM01', N'Paratífico B', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -35134, @Hoy), DATEADD(MINUTE, -33894, @Hoy)),
+(23, 'INM01', N'Brucella', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -35134, @Hoy), DATEADD(MINUTE, -33894, @Hoy)),
+(23, 'INM11', N'Sífilis', N'No reactivo', 0, N'Aprobado', DATEADD(MINUTE, -35134, @Hoy), DATEADD(MINUTE, -33894, @Hoy)),
+(24, 'BIO04', N'Colesterol HDL', N'58', 0, N'Aprobado', DATEADD(MINUTE, -33826, @Hoy), DATEADD(MINUTE, -32586, @Hoy)),
+(24, 'BIO06', N'Triglicéridos', N'182', 1, N'Aprobado', DATEADD(MINUTE, -33826, @Hoy), DATEADD(MINUTE, -32586, @Hoy)),
+(24, 'BIO02', N'Glucosa basal', N'61', 1, N'Aprobado', DATEADD(MINUTE, -33826, @Hoy), DATEADD(MINUTE, -32586, @Hoy)),
+(24, 'BIO02', N'Glucosa a la 1 hora', N'98', 0, N'Aprobado', DATEADD(MINUTE, -33826, @Hoy), DATEADD(MINUTE, -32586, @Hoy)),
+(24, 'BIO02', N'Glucosa a las 2 horas', N'120', 0, N'Aprobado', DATEADD(MINUTE, -33826, @Hoy), DATEADD(MINUTE, -32586, @Hoy)),
+(24, 'INM01', N'Tífico O', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -33826, @Hoy), DATEADD(MINUTE, -32586, @Hoy)),
+(24, 'INM01', N'Tífico H', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -33826, @Hoy), DATEADD(MINUTE, -32586, @Hoy)),
+(24, 'INM01', N'Paratífico A', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -33826, @Hoy), DATEADD(MINUTE, -32586, @Hoy)),
+(24, 'INM01', N'Paratífico B', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -33826, @Hoy), DATEADD(MINUTE, -32586, @Hoy)),
+(24, 'INM01', N'Brucella', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -33826, @Hoy), DATEADD(MINUTE, -32586, @Hoy)),
+(25, 'HEM01', N'Hemoglobina', N'15.6', 0, N'Aprobado', DATEADD(MINUTE, -30925, @Hoy), DATEADD(MINUTE, -29685, @Hoy)),
+(25, 'HEM01', N'Hematocrito', N'47', 0, N'Aprobado', DATEADD(MINUTE, -30925, @Hoy), DATEADD(MINUTE, -29685, @Hoy)),
+(25, 'HEM01', N'Leucocitos', N'5.2', 0, N'Aprobado', DATEADD(MINUTE, -30925, @Hoy), DATEADD(MINUTE, -29685, @Hoy)),
+(25, 'HEM01', N'Plaquetas', N'383', 0, N'Aprobado', DATEADD(MINUTE, -30925, @Hoy), DATEADD(MINUTE, -29685, @Hoy)),
+(25, 'HOR01', N'LH', N'6.7', 0, N'Aprobado', DATEADD(MINUTE, -30925, @Hoy), DATEADD(MINUTE, -29685, @Hoy)),
+(25, 'BIO18', N'Lipasa', N'22', 0, N'Aprobado', DATEADD(MINUTE, -30925, @Hoy), DATEADD(MINUTE, -29685, @Hoy)),
+(26, 'URO01', N'Microalbúmina', N'19.5', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(26, 'HOR01', N'LH', N'7.6', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(26, 'PER01', N'TGO (AST)', N'33.7', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(26, 'PER01', N'TGP (ALT)', N'35.6', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(26, 'PER01', N'Bilirrubina total', N'0.59', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(26, 'PER01', N'Bilirrubina directa', N'0.23', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(26, 'PER01', N'Bilirrubina indirecta', N'0.62', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(26, 'PER01', N'Fosfatasa alcalina', N'87', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(26, 'PER01', N'Proteínas totales', N'7.7', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(26, 'PER01', N'Albúmina', N'4.2', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(26, 'PER01', N'Globulina', N'2.98', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(26, 'PER01', N'GGT', N'14', 0, N'Aprobado', DATEADD(MINUTE, -30787, @Hoy), DATEADD(MINUTE, -29547, @Hoy)),
+(27, 'INM01', N'Tífico O', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -29473, @Hoy), DATEADD(MINUTE, -28233, @Hoy)),
+(27, 'INM01', N'Tífico H', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -29473, @Hoy), DATEADD(MINUTE, -28233, @Hoy)),
+(27, 'INM01', N'Paratífico A', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -29473, @Hoy), DATEADD(MINUTE, -28233, @Hoy)),
+(27, 'INM01', N'Paratífico B', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -29473, @Hoy), DATEADD(MINUTE, -28233, @Hoy)),
+(27, 'INM01', N'Brucella', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -29473, @Hoy), DATEADD(MINUTE, -28233, @Hoy)),
+(27, 'INM04', N'Grupo sanguíneo', N'O', 0, N'Aprobado', DATEADD(MINUTE, -29473, @Hoy), DATEADD(MINUTE, -28233, @Hoy)),
+(27, 'INM04', N'Factor Rh', N'Negativo', 0, N'Aprobado', DATEADD(MINUTE, -29473, @Hoy), DATEADD(MINUTE, -28233, @Hoy)),
+(28, 'BIO06', N'Triglicéridos', N'95', 0, N'Aprobado', DATEADD(MINUTE, -29342, @Hoy), DATEADD(MINUTE, -28102, @Hoy)),
+(28, 'BIO05', N'Colesterol LDL', N'141', 1, N'Aprobado', DATEADD(MINUTE, -29342, @Hoy), DATEADD(MINUTE, -28102, @Hoy)),
+(28, 'URO01', N'Microalbúmina', N'13.7', 0, N'Aprobado', DATEADD(MINUTE, -29342, @Hoy), DATEADD(MINUTE, -28102, @Hoy)),
+(29, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -26561, @Hoy), DATEADD(MINUTE, -25321, @Hoy)),
+(31, 'BIO01', N'Glucosa post prandial', N'62', 0, N'Aprobado', DATEADD(MINUTE, -25101, @Hoy), DATEADD(MINUTE, -23861, @Hoy)),
+(31, 'BIO04', N'Colesterol HDL', N'103', 0, N'Aprobado', DATEADD(MINUTE, -25101, @Hoy), DATEADD(MINUTE, -23861, @Hoy)),
+(32, 'BIO05', N'Colesterol LDL', N'96', 0, N'Aprobado', DATEADD(MINUTE, -25097, @Hoy), DATEADD(MINUTE, -23857, @Hoy)),
+(33, 'BIO04', N'Colesterol HDL', N'76', 0, N'Aprobado', DATEADD(MINUTE, -22374, @Hoy), DATEADD(MINUTE, -21134, @Hoy)),
+(33, 'BIO01', N'Glucosa post prandial', N'93', 0, N'Aprobado', DATEADD(MINUTE, -22374, @Hoy), DATEADD(MINUTE, -21134, @Hoy)),
+(34, 'BIO02', N'Glucosa basal', N'74', 0, N'Aprobado', DATEADD(MINUTE, -22319, @Hoy), DATEADD(MINUTE, -21079, @Hoy)),
+(34, 'BIO02', N'Glucosa a la 1 hora', N'106', 0, N'Aprobado', DATEADD(MINUTE, -22319, @Hoy), DATEADD(MINUTE, -21079, @Hoy)),
+(34, 'BIO02', N'Glucosa a las 2 horas', N'184', 1, N'Aprobado', DATEADD(MINUTE, -22319, @Hoy), DATEADD(MINUTE, -21079, @Hoy)),
+(34, 'URO01', N'Microalbúmina', N'16.2', 0, N'Aprobado', DATEADD(MINUTE, -22319, @Hoy), DATEADD(MINUTE, -21079, @Hoy)),
+(35, 'BIO05', N'Colesterol LDL', N'82', 0, N'Aprobado', DATEADD(MINUTE, -20961, @Hoy), DATEADD(MINUTE, -19721, @Hoy)),
+(35, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -20961, @Hoy), DATEADD(MINUTE, -19721, @Hoy)),
+(35, 'BIO02', N'Glucosa basal', N'74', 0, N'Aprobado', DATEADD(MINUTE, -20961, @Hoy), DATEADD(MINUTE, -19721, @Hoy)),
+(35, 'BIO02', N'Glucosa a la 1 hora', N'156', 0, N'Aprobado', DATEADD(MINUTE, -20961, @Hoy), DATEADD(MINUTE, -19721, @Hoy)),
+(35, 'BIO02', N'Glucosa a las 2 horas', N'76', 0, N'Aprobado', DATEADD(MINUTE, -20961, @Hoy), DATEADD(MINUTE, -19721, @Hoy)),
+(36, 'BIO03', N'Colesterol total', N'242', 1, N'Aprobado', DATEADD(MINUTE, -20856, @Hoy), DATEADD(MINUTE, -19616, @Hoy)),
+(36, 'URO01', N'Microalbúmina', N'14.8', 0, N'Aprobado', DATEADD(MINUTE, -20856, @Hoy), DATEADD(MINUTE, -19616, @Hoy)),
+(36, 'BIO06', N'Triglicéridos', N'79', 0, N'Aprobado', DATEADD(MINUTE, -20856, @Hoy), DATEADD(MINUTE, -19616, @Hoy)),
+(36, 'BIO05', N'Colesterol LDL', N'65', 0, N'Aprobado', DATEADD(MINUTE, -20856, @Hoy), DATEADD(MINUTE, -19616, @Hoy)),
+(37, 'BIO06', N'Triglicéridos', N'64', 0, N'Aprobado', DATEADD(MINUTE, -19504, @Hoy), DATEADD(MINUTE, -18264, @Hoy)),
+(37, 'BIO04', N'Colesterol HDL', N'99', 0, N'Aprobado', DATEADD(MINUTE, -19504, @Hoy), DATEADD(MINUTE, -18264, @Hoy)),
+(37, 'HEM01', N'Hemoglobina', N'12.4', 0, N'Aprobado', DATEADD(MINUTE, -19504, @Hoy), DATEADD(MINUTE, -18264, @Hoy)),
+(37, 'HEM01', N'Hematocrito', N'42.1', 0, N'Aprobado', DATEADD(MINUTE, -19504, @Hoy), DATEADD(MINUTE, -18264, @Hoy)),
+(37, 'HEM01', N'Leucocitos', N'7.1', 0, N'Aprobado', DATEADD(MINUTE, -19504, @Hoy), DATEADD(MINUTE, -18264, @Hoy)),
+(37, 'HEM01', N'Plaquetas', N'280', 0, N'Aprobado', DATEADD(MINUTE, -19504, @Hoy), DATEADD(MINUTE, -18264, @Hoy)),
+(37, 'BIO02', N'Glucosa basal', N'74', 0, N'Aprobado', DATEADD(MINUTE, -19504, @Hoy), DATEADD(MINUTE, -18264, @Hoy)),
+(37, 'BIO02', N'Glucosa a la 1 hora', N'143', 0, N'Aprobado', DATEADD(MINUTE, -19504, @Hoy), DATEADD(MINUTE, -18264, @Hoy)),
+(37, 'BIO02', N'Glucosa a las 2 horas', N'126', 0, N'Aprobado', DATEADD(MINUTE, -19504, @Hoy), DATEADD(MINUTE, -18264, @Hoy)),
+(38, 'BIO02', N'Glucosa basal', N'85', 0, N'Aprobado', DATEADD(MINUTE, -19421, @Hoy), DATEADD(MINUTE, -18181, @Hoy)),
+(38, 'BIO02', N'Glucosa a la 1 hora', N'102', 0, N'Aprobado', DATEADD(MINUTE, -19421, @Hoy), DATEADD(MINUTE, -18181, @Hoy)),
+(38, 'BIO02', N'Glucosa a las 2 horas', N'128', 0, N'Aprobado', DATEADD(MINUTE, -19421, @Hoy), DATEADD(MINUTE, -18181, @Hoy)),
+(38, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -19421, @Hoy), DATEADD(MINUTE, -18181, @Hoy)),
+(38, 'BIO06', N'Triglicéridos', N'181', 1, N'Aprobado', DATEADD(MINUTE, -19421, @Hoy), DATEADD(MINUTE, -18181, @Hoy)),
+(38, 'BIO04', N'Colesterol HDL', N'96', 0, N'Aprobado', DATEADD(MINUTE, -19421, @Hoy), DATEADD(MINUTE, -18181, @Hoy)),
+(40, 'BIO03', N'Colesterol total', N'122', 0, N'Aprobado', DATEADD(MINUTE, -18059, @Hoy), DATEADD(MINUTE, -16819, @Hoy)),
+(41, 'HOR01', N'LH', N'10.7', 0, N'Aprobado', DATEADD(MINUTE, -18030, @Hoy), DATEADD(MINUTE, -16790, @Hoy)),
+(41, 'BIO06', N'Triglicéridos', N'134', 0, N'Aprobado', DATEADD(MINUTE, -18030, @Hoy), DATEADD(MINUTE, -16790, @Hoy)),
+(42, 'BIO06', N'Triglicéridos', N'59', 0, N'Aprobado', DATEADD(MINUTE, -14936, @Hoy), DATEADD(MINUTE, -13696, @Hoy)),
+(42, 'MCA04', N'CK-MB', N'21.8', 0, N'Aprobado', DATEADD(MINUTE, -14936, @Hoy), DATEADD(MINUTE, -13696, @Hoy)),
+(43, 'HEM01', N'Hemoglobina', N'15.8', 0, N'Aprobado', DATEADD(MINUTE, -13620, @Hoy), DATEADD(MINUTE, -12380, @Hoy)),
+(43, 'HEM01', N'Hematocrito', N'52', 0, N'Aprobado', DATEADD(MINUTE, -13620, @Hoy), DATEADD(MINUTE, -12380, @Hoy)),
+(43, 'HEM01', N'Leucocitos', N'6.7', 0, N'Aprobado', DATEADD(MINUTE, -13620, @Hoy), DATEADD(MINUTE, -12380, @Hoy)),
+(43, 'HEM01', N'Plaquetas', N'264', 0, N'Aprobado', DATEADD(MINUTE, -13620, @Hoy), DATEADD(MINUTE, -12380, @Hoy)),
+(44, 'BIO06', N'Triglicéridos', N'59', 0, N'Aprobado', DATEADD(MINUTE, -12251, @Hoy), DATEADD(MINUTE, -11011, @Hoy)),
+(44, 'BIO02', N'Glucosa basal', N'86', 0, N'Aprobado', DATEADD(MINUTE, -12251, @Hoy), DATEADD(MINUTE, -11011, @Hoy)),
+(44, 'BIO02', N'Glucosa a la 1 hora', N'165', 0, N'Aprobado', DATEADD(MINUTE, -12251, @Hoy), DATEADD(MINUTE, -11011, @Hoy)),
+(44, 'BIO02', N'Glucosa a las 2 horas', N'109', 0, N'Aprobado', DATEADD(MINUTE, -12251, @Hoy), DATEADD(MINUTE, -11011, @Hoy)),
+(44, 'URO01', N'Microalbúmina', N'11.8', 0, N'Aprobado', DATEADD(MINUTE, -12251, @Hoy), DATEADD(MINUTE, -11011, @Hoy)),
+(44, 'HOR01', N'LH', N'12.4', 0, N'Aprobado', DATEADD(MINUTE, -12251, @Hoy), DATEADD(MINUTE, -11011, @Hoy)),
+(45, 'BIO05', N'Colesterol LDL', N'95', 0, N'Aprobado', DATEADD(MINUTE, -12195, @Hoy), DATEADD(MINUTE, -10955, @Hoy)),
+(45, 'HEM01', N'Hemoglobina', N'16.7', 0, N'Aprobado', DATEADD(MINUTE, -12195, @Hoy), DATEADD(MINUTE, -10955, @Hoy)),
+(45, 'HEM01', N'Hematocrito', N'45', 0, N'Aprobado', DATEADD(MINUTE, -12195, @Hoy), DATEADD(MINUTE, -10955, @Hoy)),
+(45, 'HEM01', N'Leucocitos', N'8.1', 0, N'Aprobado', DATEADD(MINUTE, -12195, @Hoy), DATEADD(MINUTE, -10955, @Hoy)),
+(45, 'HEM01', N'Plaquetas', N'311', 0, N'Aprobado', DATEADD(MINUTE, -12195, @Hoy), DATEADD(MINUTE, -10955, @Hoy)),
+(46, 'INM01', N'Tífico O', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -12194, @Hoy), DATEADD(MINUTE, -10954, @Hoy)),
+(46, 'INM01', N'Tífico H', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -12194, @Hoy), DATEADD(MINUTE, -10954, @Hoy)),
+(46, 'INM01', N'Paratífico A', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -12194, @Hoy), DATEADD(MINUTE, -10954, @Hoy)),
+(46, 'INM01', N'Paratífico B', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -12194, @Hoy), DATEADD(MINUTE, -10954, @Hoy)),
+(46, 'INM01', N'Brucella', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -12194, @Hoy), DATEADD(MINUTE, -10954, @Hoy)),
+(46, 'HOR01', N'LH', N'3.9', 0, N'Aprobado', DATEADD(MINUTE, -12194, @Hoy), DATEADD(MINUTE, -10954, @Hoy)),
+(47, 'BIO01', N'Glucosa post prandial', N'78', 0, N'Aprobado', DATEADD(MINUTE, -12061, @Hoy), DATEADD(MINUTE, -10821, @Hoy)),
+(47, 'BIO12', N'GGT', N'51', 0, N'Aprobado', DATEADD(MINUTE, -12061, @Hoy), DATEADD(MINUTE, -10821, @Hoy)),
+(48, 'PER01', N'TGO (AST)', N'18.8', 0, N'Aprobado', DATEADD(MINUTE, -10809, @Hoy), DATEADD(MINUTE, -9569, @Hoy)),
+(48, 'PER01', N'TGP (ALT)', N'47.2', 1, N'Aprobado', DATEADD(MINUTE, -10809, @Hoy), DATEADD(MINUTE, -9569, @Hoy)),
+(48, 'PER01', N'Bilirrubina total', N'0.69', 0, N'Aprobado', DATEADD(MINUTE, -10809, @Hoy), DATEADD(MINUTE, -9569, @Hoy)),
+(48, 'PER01', N'Bilirrubina directa', N'0.25', 0, N'Aprobado', DATEADD(MINUTE, -10809, @Hoy), DATEADD(MINUTE, -9569, @Hoy)),
+(48, 'PER01', N'Bilirrubina indirecta', N'0.86', 0, N'Aprobado', DATEADD(MINUTE, -10809, @Hoy), DATEADD(MINUTE, -9569, @Hoy)),
+(48, 'PER01', N'Fosfatasa alcalina', N'85', 0, N'Aprobado', DATEADD(MINUTE, -10809, @Hoy), DATEADD(MINUTE, -9569, @Hoy)),
+(48, 'PER01', N'Proteínas totales', N'6.7', 0, N'Aprobado', DATEADD(MINUTE, -10809, @Hoy), DATEADD(MINUTE, -9569, @Hoy)),
+(48, 'PER01', N'Albúmina', N'3.7', 0, N'Aprobado', DATEADD(MINUTE, -10809, @Hoy), DATEADD(MINUTE, -9569, @Hoy)),
+(48, 'PER01', N'Globulina', N'3.77', 1, N'Aprobado', DATEADD(MINUTE, -10809, @Hoy), DATEADD(MINUTE, -9569, @Hoy)),
+(48, 'PER01', N'GGT', N'0', 1, N'Aprobado', DATEADD(MINUTE, -10809, @Hoy), DATEADD(MINUTE, -9569, @Hoy)),
+(50, 'BIO03', N'Colesterol total', N'151', 0, N'Aprobado', DATEADD(MINUTE, -7886, @Hoy), DATEADD(MINUTE, -6646, @Hoy)),
+(50, 'BIO02', N'Glucosa basal', N'93', 0, N'Aprobado', DATEADD(MINUTE, -7886, @Hoy), DATEADD(MINUTE, -6646, @Hoy)),
+(50, 'BIO02', N'Glucosa a la 1 hora', N'160', 0, N'Aprobado', DATEADD(MINUTE, -7886, @Hoy), DATEADD(MINUTE, -6646, @Hoy)),
+(50, 'BIO02', N'Glucosa a las 2 horas', N'93', 0, N'Aprobado', DATEADD(MINUTE, -7886, @Hoy), DATEADD(MINUTE, -6646, @Hoy)),
+(51, 'BIO04', N'Colesterol HDL', N'79', 0, N'Aprobado', DATEADD(MINUTE, -6553, @Hoy), DATEADD(MINUTE, -5313, @Hoy)),
+(51, 'OTR05', N'Vitamina B12', N'1015', 1, N'Aprobado', DATEADD(MINUTE, -6553, @Hoy), DATEADD(MINUTE, -5313, @Hoy)),
+(52, 'PER01', N'TGO (AST)', N'17.9', 0, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(52, 'PER01', N'TGP (ALT)', N'30.9', 0, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(52, 'PER01', N'Bilirrubina total', N'0.42', 0, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(52, 'PER01', N'Bilirrubina directa', N'0.32', 1, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(52, 'PER01', N'Bilirrubina indirecta', N'0.76', 0, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(52, 'PER01', N'Fosfatasa alcalina', N'154', 1, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(52, 'PER01', N'Proteínas totales', N'6.0', 1, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(52, 'PER01', N'Albúmina', N'4.0', 0, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(52, 'PER01', N'Globulina', N'3.98', 1, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(52, 'PER01', N'GGT', N'0', 1, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(52, 'BIO05', N'Colesterol LDL', N'110', 0, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(52, 'MTU01', N'AFP', N'3.4', 0, N'Aprobado', DATEADD(MINUTE, -6505, @Hoy), DATEADD(MINUTE, -5265, @Hoy)),
+(53, 'HOR01', N'LH', N'3.1', 0, N'Aprobado', DATEADD(MINUTE, -6408, @Hoy), DATEADD(MINUTE, -5168, @Hoy)),
+(53, 'BIO01', N'Glucosa post prandial', N'65', 0, N'Aprobado', DATEADD(MINUTE, -6408, @Hoy), DATEADD(MINUTE, -5168, @Hoy)),
+(53, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -6408, @Hoy), DATEADD(MINUTE, -5168, @Hoy)),
+(53, 'BIO04', N'Colesterol HDL', N'104', 0, N'Aprobado', DATEADD(MINUTE, -6408, @Hoy), DATEADD(MINUTE, -5168, @Hoy)),
+(55, 'BIO01', N'Glucosa post prandial', N'53', 0, N'Aprobado', DATEADD(MINUTE, -6332, @Hoy), DATEADD(MINUTE, -5092, @Hoy)),
+(55, 'INM07', N'Factor reumatoide', N'Negativo', 0, N'Aprobado', DATEADD(MINUTE, -6332, @Hoy), DATEADD(MINUTE, -5092, @Hoy)),
+(56, 'URO01', N'Microalbúmina', N'25.3', 0, N'Aprobado', DATEADD(MINUTE, -5119, @Hoy), DATEADD(MINUTE, -3879, @Hoy)),
+(56, 'BIO01', N'Glucosa post prandial', N'56', 0, N'Aprobado', DATEADD(MINUTE, -5119, @Hoy), DATEADD(MINUTE, -3879, @Hoy)),
+(56, 'HEM01', N'Hemoglobina', N'13.6', 0, N'Aprobado', DATEADD(MINUTE, -5119, @Hoy), DATEADD(MINUTE, -3879, @Hoy)),
+(56, 'HEM01', N'Hematocrito', N'44.0', 0, N'Aprobado', DATEADD(MINUTE, -5119, @Hoy), DATEADD(MINUTE, -3879, @Hoy)),
+(56, 'HEM01', N'Leucocitos', N'11.9', 1, N'Aprobado', DATEADD(MINUTE, -5119, @Hoy), DATEADD(MINUTE, -3879, @Hoy)),
+(56, 'HEM01', N'Plaquetas', N'346', 0, N'Aprobado', DATEADD(MINUTE, -5119, @Hoy), DATEADD(MINUTE, -3879, @Hoy)),
+(56, 'BIO06', N'Triglicéridos', N'83', 0, N'Aprobado', DATEADD(MINUTE, -5119, @Hoy), DATEADD(MINUTE, -3879, @Hoy)),
+(57, 'HEM01', N'Hemoglobina', N'14.1', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'HEM01', N'Hematocrito', N'43', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'HEM01', N'Leucocitos', N'5.8', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'HEM01', N'Plaquetas', N'275', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'PER01', N'TGO (AST)', N'18.3', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'PER01', N'TGP (ALT)', N'35.6', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'PER01', N'Bilirrubina total', N'0.81', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'PER01', N'Bilirrubina directa', N'0.19', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'PER01', N'Bilirrubina indirecta', N'0.33', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'PER01', N'Fosfatasa alcalina', N'93', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'PER01', N'Proteínas totales', N'8.0', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'PER01', N'Albúmina', N'5.0', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'PER01', N'Globulina', N'3.34', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'PER01', N'GGT', N'40', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'INM01', N'Tífico O', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'INM01', N'Tífico H', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'INM01', N'Paratífico A', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'INM01', N'Paratífico B', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'INM01', N'Brucella', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(57, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -5110, @Hoy), DATEADD(MINUTE, -3870, @Hoy)),
+(58, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -5089, @Hoy), DATEADD(MINUTE, -3849, @Hoy)),
+(59, 'INM01', N'Tífico O', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -3666, @Hoy), DATEADD(MINUTE, -2426, @Hoy)),
+(59, 'INM01', N'Tífico H', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -3666, @Hoy), DATEADD(MINUTE, -2426, @Hoy)),
+(59, 'INM01', N'Paratífico A', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -3666, @Hoy), DATEADD(MINUTE, -2426, @Hoy)),
+(59, 'INM01', N'Paratífico B', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -3666, @Hoy), DATEADD(MINUTE, -2426, @Hoy)),
+(59, 'INM01', N'Brucella', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -3666, @Hoy), DATEADD(MINUTE, -2426, @Hoy)),
+(59, 'BIO04', N'Colesterol HDL', N'57', 0, N'Aprobado', DATEADD(MINUTE, -3666, @Hoy), DATEADD(MINUTE, -2426, @Hoy)),
+(59, 'PAR01', N'Parásitos', N'No se observan', 0, N'Aprobado', DATEADD(MINUTE, -3666, @Hoy), DATEADD(MINUTE, -2426, @Hoy)),
+(60, 'URO01', N'Microalbúmina', N'17.2', 0, N'Aprobado', DATEADD(MINUTE, -2234, @Hoy), DATEADD(MINUTE, -994, @Hoy)),
+(61, 'BIO04', N'Colesterol HDL', N'58', 0, N'Enviado', DATEADD(MINUTE, -2219, @Hoy), NULL),
+(63, 'BIO05', N'Colesterol LDL', N'73', 0, N'Enviado', DATEADD(MINUTE, -2175, @Hoy), NULL),
+(63, 'BIO01', N'Glucosa post prandial', N'99', 0, N'Enviado', DATEADD(MINUTE, -2175, @Hoy), NULL),
+(63, 'OTR13', N'Helicobacter pylori (anticuerpos)', N'Negativo', 0, N'Enviado', DATEADD(MINUTE, -2175, @Hoy), NULL),
+(64, 'INM01', N'Tífico O', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -2171, @Hoy), DATEADD(MINUTE, -931, @Hoy)),
+(64, 'INM01', N'Tífico H', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -2171, @Hoy), DATEADD(MINUTE, -931, @Hoy)),
+(64, 'INM01', N'Paratífico A', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -2171, @Hoy), DATEADD(MINUTE, -931, @Hoy)),
+(64, 'INM01', N'Paratífico B', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -2171, @Hoy), DATEADD(MINUTE, -931, @Hoy)),
+(64, 'INM01', N'Brucella', N'Negativo (menor a 1/80)', 0, N'Aprobado', DATEADD(MINUTE, -2171, @Hoy), DATEADD(MINUTE, -931, @Hoy)),
+(64, 'HOR01', N'LH', N'6.3', 0, N'Aprobado', DATEADD(MINUTE, -2171, @Hoy), DATEADD(MINUTE, -931, @Hoy)),
+(64, 'BIO04', N'Colesterol HDL', N'32', 1, N'Aprobado', DATEADD(MINUTE, -2171, @Hoy), DATEADD(MINUTE, -931, @Hoy)),
+(64, 'BIO03', N'Colesterol total', N'84', 0, N'Aprobado', DATEADD(MINUTE, -2171, @Hoy), DATEADD(MINUTE, -931, @Hoy)),
+(65, 'HOR01', N'LH', N'13.0', 0, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(65, 'PER01', N'TGO (AST)', N'48.1', 1, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(65, 'PER01', N'TGP (ALT)', N'9.6', 0, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(65, 'PER01', N'Bilirrubina total', N'0.61', 0, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(65, 'PER01', N'Bilirrubina directa', N'0.15', 0, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(65, 'PER01', N'Bilirrubina indirecta', N'0.62', 0, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(65, 'PER01', N'Fosfatasa alcalina', N'76', 0, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(65, 'PER01', N'Proteínas totales', N'7.6', 0, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(65, 'PER01', N'Albúmina', N'4.6', 0, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(65, 'PER01', N'Globulina', N'2.85', 0, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(65, 'PER01', N'GGT', N'33', 0, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(65, 'PAR05', N'Sangre oculta', N'Negativo', 0, N'Enviado', DATEADD(MINUTE, -2160, @Hoy), NULL),
+(66, 'HOR01', N'LH', N'19.4', 0, N'Enviado', DATEADD(MINUTE, -2074, @Hoy), NULL),
+(66, 'HOR11', N'Testosterona libre', N'0.00', 1, N'Enviado', DATEADD(MINUTE, -2074, @Hoy), NULL),
+(69, 'BIO02', N'Glucosa basal', N'96', 0, N'Enviado', DATEADD(MINUTE, -799, @Hoy), NULL),
+(69, 'BIO02', N'Glucosa a la 1 hora', N'71', 0, N'Enviado', DATEADD(MINUTE, -799, @Hoy), NULL),
+(69, 'BIO02', N'Glucosa a las 2 horas', N'67', 0, N'Enviado', DATEADD(MINUTE, -799, @Hoy), NULL),
+(70, 'BIO02', N'Glucosa basal', N'83', 0, N'Aprobado', DATEADD(MINUTE, -787, @Hoy), DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy)),
+(70, 'BIO02', N'Glucosa a la 1 hora', N'141', 0, N'Aprobado', DATEADD(MINUTE, -787, @Hoy), DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy)),
+(70, 'BIO02', N'Glucosa a las 2 horas', N'188', 1, N'Aprobado', DATEADD(MINUTE, -787, @Hoy), DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy)),
+(70, 'BIO05', N'Colesterol LDL', N'145', 1, N'Aprobado', DATEADD(MINUTE, -787, @Hoy), DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy)),
+(70, 'BIO04', N'Colesterol HDL', N'83', 0, N'Aprobado', DATEADD(MINUTE, -787, @Hoy), DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy)),
+(70, 'BIO01', N'Glucosa post prandial', N'187', 1, N'Aprobado', DATEADD(MINUTE, -787, @Hoy), DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy)),
+(71, 'BIO01', N'Glucosa post prandial', N'64', 0, N'Aprobado', DATEADD(MINUTE, -786, @Hoy), DATEADD(SECOND, CAST(454 * @F AS INT), @Hoy)),
+(71, 'BIO03', N'Colesterol total', N'181', 0, N'Aprobado', DATEADD(MINUTE, -786, @Hoy), DATEADD(SECOND, CAST(454 * @F AS INT), @Hoy)),
+(72, 'BIO03', N'Colesterol total', N'250', 1, N'Enviado', DATEADD(MINUTE, -751, @Hoy), NULL),
+(73, 'INM01', N'Tífico O', N'Negativo (menor a 1/80)', 0, N'Enviado', DATEADD(MINUTE, -717, @Hoy), NULL),
+(73, 'INM01', N'Tífico H', N'Negativo (menor a 1/80)', 0, N'Enviado', DATEADD(MINUTE, -717, @Hoy), NULL),
+(73, 'INM01', N'Paratífico A', N'Negativo (menor a 1/80)', 0, N'Enviado', DATEADD(MINUTE, -717, @Hoy), NULL),
+(73, 'INM01', N'Paratífico B', N'Negativo (menor a 1/80)', 0, N'Enviado', DATEADD(MINUTE, -717, @Hoy), NULL),
+(73, 'INM01', N'Brucella', N'Negativo (menor a 1/80)', 0, N'Enviado', DATEADD(MINUTE, -717, @Hoy), NULL),
+(73, 'HOR01', N'LH', N'8.5', 0, N'Registrado', DATEADD(MINUTE, -717, @Hoy), NULL),
+(74, 'BIO06', N'Triglicéridos', N'101', 0, N'Aprobado', DATEADD(MINUTE, -706, @Hoy), DATEADD(SECOND, CAST(534 * @F AS INT), @Hoy)),
+(74, 'HEM01', N'Hemoglobina', N'13.3', 0, N'Aprobado', DATEADD(MINUTE, -706, @Hoy), DATEADD(SECOND, CAST(534 * @F AS INT), @Hoy)),
+(74, 'HEM01', N'Hematocrito', N'50.2', 1, N'Aprobado', DATEADD(MINUTE, -706, @Hoy), DATEADD(SECOND, CAST(534 * @F AS INT), @Hoy)),
+(74, 'HEM01', N'Leucocitos', N'5.4', 0, N'Aprobado', DATEADD(MINUTE, -706, @Hoy), DATEADD(SECOND, CAST(534 * @F AS INT), @Hoy)),
+(74, 'HEM01', N'Plaquetas', N'365', 0, N'Aprobado', DATEADD(MINUTE, -706, @Hoy), DATEADD(SECOND, CAST(534 * @F AS INT), @Hoy)),
+(75, 'BIO03', N'Colesterol total', N'129', 0, N'Enviado', DATEADD(MINUTE, -672, @Hoy), NULL),
+(76, 'PER01', N'TGO (AST)', N'10.6', 0, N'Enviado', DATEADD(MINUTE, -657, @Hoy), NULL),
+(76, 'PER01', N'TGP (ALT)', N'48.3', 1, N'Enviado', DATEADD(MINUTE, -657, @Hoy), NULL),
+(76, 'PER01', N'Bilirrubina total', N'1.50', 1, N'Enviado', DATEADD(MINUTE, -657, @Hoy), NULL),
+(76, 'PER01', N'Bilirrubina directa', N'0.22', 0, N'Enviado', DATEADD(MINUTE, -657, @Hoy), NULL),
+(76, 'PER01', N'Bilirrubina indirecta', N'0.87', 0, N'Enviado', DATEADD(MINUTE, -657, @Hoy), NULL),
+(76, 'PER01', N'Fosfatasa alcalina', N'102', 0, N'Enviado', DATEADD(MINUTE, -657, @Hoy), NULL),
+(76, 'PER01', N'Proteínas totales', N'7.1', 0, N'Enviado', DATEADD(MINUTE, -657, @Hoy), NULL),
+(76, 'PER01', N'Albúmina', N'4.1', 0, N'Enviado', DATEADD(MINUTE, -657, @Hoy), NULL),
+(76, 'PER01', N'Globulina', N'3.32', 0, N'Enviado', DATEADD(MINUTE, -657, @Hoy), NULL),
+(76, 'PER01', N'GGT', N'44', 0, N'Enviado', DATEADD(MINUTE, -657, @Hoy), NULL),
+(77, 'BIO04', N'Colesterol HDL', N'115', 0, N'Enviado', DATEADD(MINUTE, -628, @Hoy), NULL),
+(77, 'HOR01', N'LH', N'4.9', 0, N'Enviado', DATEADD(MINUTE, -628, @Hoy), NULL),
+(81, 'HEM01', N'Hemoglobina', N'14.9', 0, N'Registrado', DATEADD(SECOND, CAST(635 * @F AS INT), @Hoy), NULL),
+(81, 'HEM01', N'Hematocrito', N'45', 0, N'Registrado', DATEADD(SECOND, CAST(635 * @F AS INT), @Hoy), NULL),
+(81, 'HEM01', N'Leucocitos', N'8.5', 0, N'Registrado', DATEADD(SECOND, CAST(635 * @F AS INT), @Hoy), NULL),
+(81, 'HEM01', N'Plaquetas', N'412', 0, N'Registrado', DATEADD(SECOND, CAST(635 * @F AS INT), @Hoy), NULL),
+(83, 'PER01', N'TGO (AST)', N'31.2', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'PER01', N'TGP (ALT)', N'25.1', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'PER01', N'Bilirrubina total', N'1.03', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'PER01', N'Bilirrubina directa', N'0.23', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'PER01', N'Bilirrubina indirecta', N'0.86', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'PER01', N'Fosfatasa alcalina', N'103', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'PER01', N'Proteínas totales', N'7.0', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'PER01', N'Albúmina', N'4.4', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'PER01', N'Globulina', N'3.11', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'PER01', N'GGT', N'30', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'BIO05', N'Colesterol LDL', N'100', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'HOR01', N'LH', N'2.7', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'BIO04', N'Colesterol HDL', N'50', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(83, 'MCA06', N'Proteína C reactiva', N'4.5', 0, N'Enviado', DATEADD(SECOND, CAST(641 * @F AS INT), @Hoy), NULL),
+(86, 'BIO04', N'Colesterol HDL', N'133', 0, N'Enviado', DATEADD(SECOND, CAST(646 * @F AS INT), @Hoy), NULL),
+(86, 'OTR09', N'Paratohormona (PTH)', N'31', 0, N'Enviado', DATEADD(SECOND, CAST(646 * @F AS INT), @Hoy), NULL),
+(94, 'BIO04', N'Colesterol HDL', N'95', 0, N'Enviado', DATEADD(SECOND, CAST(749 * @F AS INT), @Hoy), NULL),
+(94, 'HOR01', N'LH', N'10.9', 0, N'Registrado', DATEADD(SECOND, CAST(749 * @F AS INT), @Hoy), NULL),
+(99, 'BIO06', N'Triglicéridos', N'84', 0, N'Enviado', DATEADD(SECOND, CAST(789 * @F AS INT), @Hoy), NULL),
+(99, 'BIO07', N'Urea', N'24.8', 0, N'Registrado', DATEADD(SECOND, CAST(789 * @F AS INT), @Hoy), NULL),
+(101, 'BIO04', N'Colesterol HDL', N'59', 0, N'Enviado', DATEADD(SECOND, CAST(806 * @F AS INT), @Hoy), NULL),
+(103, 'BIO05', N'Colesterol LDL', N'114', 0, N'Enviado', DATEADD(SECOND, CAST(819 * @F AS INT), @Hoy), NULL),
+(103, 'PAR01', N'Parásitos', N'No se observan', 0, N'Registrado', DATEADD(SECOND, CAST(819 * @F AS INT), @Hoy), NULL),
+(106, 'BIO04', N'Colesterol HDL', N'60', 0, N'Enviado', DATEADD(SECOND, CAST(855 * @F AS INT), @Hoy), NULL),
+(109, 'BIO01', N'Glucosa post prandial', N'93', 0, N'Enviado', DATEADD(SECOND, CAST(862 * @F AS INT), @Hoy), NULL),
+(109, 'BIO03', N'Colesterol total', N'87', 0, N'Registrado', DATEADD(SECOND, CAST(862 * @F AS INT), @Hoy), NULL),
+(114, 'PER01', N'TGO (AST)', N'15.3', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'PER01', N'TGP (ALT)', N'36.0', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'PER01', N'Bilirrubina total', N'0.33', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'PER01', N'Bilirrubina directa', N'0.26', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'PER01', N'Bilirrubina indirecta', N'1.17', 1, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'PER01', N'Fosfatasa alcalina', N'93', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'PER01', N'Proteínas totales', N'7.9', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'PER01', N'Albúmina', N'4.9', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'PER01', N'Globulina', N'2.72', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'PER01', N'GGT', N'24', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'BIO04', N'Colesterol HDL', N'88', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'BIO06', N'Triglicéridos', N'138', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'PAR01', N'Parásitos', N'No se observan', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL),
+(114, 'INM05', N'Anti-HAV IgM', N'No reactivo', 0, N'Enviado', DATEADD(SECOND, CAST(898 * @F AS INT), @Hoy), NULL)
+) AS x (IdAtencion, Codigo, Parametro, Valor, Fuera, Estado, FechaRegistro, FechaAprobacion)
+INNER JOIN Examen e ON e.Codigo = x.Codigo
+INNER JOIN Parametro p ON p.IdExamen = e.IdExamen AND p.Nombre = x.Parametro;
+
+SET IDENTITY_INSERT Reporte ON;
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (1, 1, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000001{NL}=============================================================================={NL}Paciente : Torres Ruiz, Lucía{NL}DNI      : 15101456     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 65 *            mg/dL       70 - 100{NL}  Glucosa a la 1 hora           148             mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         185 *           mg/dL       ≤ 140{NL}{NL}{NL}==== MARCADORES TUMORALES ===={NL}AFP (alfa feto proteína){NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  AFP                           3.9             ng/mL       ≤ 7{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -61322, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -59882, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1963-07-20' AS DATE), DATEADD(MINUTE, -59882, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1963-07-20' AS DATE), DATEADD(MINUTE, -59882, @Hoy)), CAST('1963-07-20' AS DATE)) > CAST(DATEADD(MINUTE, -59882, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -59882, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (2, 2, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000002{NL}=============================================================================={NL}Paciente : Shupingahua Pérez, Diego Víctor{NL}DNI      : 66219399     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== HORMONAS ===={NL}DHEA-S{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  DHEA-S                        324             µg/dL       80 - 560{NL}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -61270, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -59830, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2018-03-07' AS DATE), DATEADD(MINUTE, -59830, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2018-03-07' AS DATE), DATEADD(MINUTE, -59830, @Hoy)), CAST('2018-03-07' AS DATE)) > CAST(DATEADD(MINUTE, -59830, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -59830, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (3, 3, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000003{NL}=============================================================================={NL}Paciente : Díaz Tapia, Yolanda{NL}DNI      : 41049233     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -59782, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -58342, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2021-06-11' AS DATE), DATEADD(MINUTE, -58342, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2021-06-11' AS DATE), DATEADD(MINUTE, -58342, @Hoy)), CAST('2021-06-11' AS DATE)) > CAST(DATEADD(MINUTE, -58342, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -58342, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (4, 4, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000004{NL}=============================================================================={NL}Paciente : Tapia Arévalo, José{NL}DNI      : 78187209     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                56              mg/dL       ≥ 40{NL}{NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         167 *           mg/dL       ≤ 140{NL}{NL}{NL}==== HORMONAS ===={NL}LH{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  LH                            6.8             mUI/mL      1.7 - 8.6{NL}{NL}{NL}==== UROANÁLISIS ===={NL}Microalbuminuria{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Microalbúmina                 13.9            mg/L        ≤ 30{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -58571, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -57131, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1945-02-18' AS DATE), DATEADD(MINUTE, -57131, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1945-02-18' AS DATE), DATEADD(MINUTE, -57131, @Hoy)), CAST('1945-02-18' AS DATE)) > CAST(DATEADD(MINUTE, -57131, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -57131, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (5, 5, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000005{NL}=============================================================================={NL}Paciente : Vargas Rodríguez, Luis{NL}DNI      : 13433596     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   19.4 *          g/dL        13.5 - 17.5{NL}  Hematocrito                   49              %           41 - 53{NL}  Leucocitos                    7.4             x10³/µL     4.5 - 11{NL}  Plaquetas                     415             x10³/µL     150 - 450{NL}{NL}{NL}==== INMUNOLOGÍA ===={NL}Aglutinaciones{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Tífico O                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Tífico H                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico A                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico B                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Brucella                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -58528, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -57088, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1976-02-04' AS DATE), DATEADD(MINUTE, -57088, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1976-02-04' AS DATE), DATEADD(MINUTE, -57088, @Hoy)), CAST('1976-02-04' AS DATE)) > CAST(DATEADD(MINUTE, -57088, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -57088, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (6, 6, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000006{NL}=============================================================================={NL}Paciente : Cruz Ramírez, Raúl{NL}DNI      : 63573955     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         121             mg/dL       ≤ 140{NL}{NL}{NL}==== INMUNOLOGÍA ===={NL}B-HCG cualitativa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  B-HCG                         Negativo                    Negativo{NL}{NL}{NL}==== PERFILES ===={NL}Perfil hepático{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  TGO (AST)                     11.0            U/L         5 - 40{NL}  TGP (ALT)                     36.3            U/L         5 - 41{NL}  Bilirrubina total             0.02 *          mg/dL       0.2 - 1.2{NL}  Bilirrubina directa           0.13            mg/dL       ≤ 0.3{NL}  Bilirrubina indirecta         0.83            mg/dL       0.1 - 1{NL}  Fosfatasa alcalina            94              U/L         40 - 129{NL}  Proteínas totales             7.2             g/dL        6.4 - 8.3{NL}  Albúmina                      3.7             g/dL        3.5 - 5.2{NL}  Globulina                     2.55            g/dL        2 - 3.5{NL}  GGT                           34              U/L         8 - 61{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -58462, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -57022, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2018-10-26' AS DATE), DATEADD(MINUTE, -57022, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2018-10-26' AS DATE), DATEADD(MINUTE, -57022, @Hoy)), CAST('2018-10-26' AS DATE)) > CAST(DATEADD(MINUTE, -57022, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -57022, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (7, 7, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000007{NL}=============================================================================={NL}Paciente : Vargas Upiachihua, Noemí{NL}DNI      : 32328494     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                104             mg/dL       ≥ 50{NL}{NL}Depuración de creatinina{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Creatinina sérica             0.96            mg/dL       0.5 - 1.1{NL}  Creatinina urinaria           19.2            mg/dL       {NL}  Volumen urinario de 24 h      1432            mL          800 - 2000{NL}  Depuración de creatinina      118             mL/min      90 - 130{NL}{NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         111             mg/dL       ≤ 140{NL}{NL}{NL}==== HORMONAS ===={NL}LH{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  LH                            6.6             mUI/mL      Mujer: Varía según fase del ciclo{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -57112, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -55672, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1974-04-20' AS DATE), DATEADD(MINUTE, -55672, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1974-04-20' AS DATE), DATEADD(MINUTE, -55672, @Hoy)), CAST('1974-04-20' AS DATE)) > CAST(DATEADD(MINUTE, -55672, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -55672, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (8, 8, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000008{NL}=============================================================================={NL}Paciente : Vásquez Panduro, Pedro{NL}DNI      : 14774607     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   18.3 *          g/dL        13.5 - 17.5{NL}  Hematocrito                   46              %           41 - 53{NL}  Leucocitos                    3.8 *           x10³/µL     4.5 - 11{NL}  Plaquetas                     228             x10³/µL     150 - 450{NL}{NL}{NL}==== OTROS ANÁLISIS ===={NL}ANCA{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  p-ANCA                        Negativo                    Negativo{NL}  c-ANCA                        Negativo                    Negativo{NL}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -55589, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -54149, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1989-12-22' AS DATE), DATEADD(MINUTE, -54149, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1989-12-22' AS DATE), DATEADD(MINUTE, -54149, @Hoy)), CAST('1989-12-22' AS DATE)) > CAST(DATEADD(MINUTE, -54149, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -54149, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (9, 9, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000009{NL}=============================================================================={NL}Paciente : Cruz Ramírez, Raúl{NL}DNI      : 63573955     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                56              mg/dL       ≥ 40{NL}{NL}Colesterol LDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol LDL                114             mg/dL       ≤ 130{NL}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   16.9            g/dL        13.5 - 17.5{NL}  Hematocrito                   49              %           41 - 53{NL}  Leucocitos                    8.5             x10³/µL     4.5 - 11{NL}  Plaquetas                     192             x10³/µL     150 - 450{NL}{NL}{NL}==== HORMONAS ===={NL}LH{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  LH                            4.4             mUI/mL      1.7 - 8.6{NL}{NL}{NL}==== OTROS ANÁLISIS ===={NL}ANCA{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  p-ANCA                        Negativo                    Negativo{NL}  c-ANCA                        Negativo                    Negativo{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -55582, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -54142, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2018-10-26' AS DATE), DATEADD(MINUTE, -54142, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2018-10-26' AS DATE), DATEADD(MINUTE, -54142, @Hoy)), CAST('2018-10-26' AS DATE)) > CAST(DATEADD(MINUTE, -54142, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -54142, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (10, 10, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000010{NL}=============================================================================={NL}Paciente : Upiachihua Díaz, Luis{NL}DNI      : 67634371     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                102             mg/dL       ≥ 40{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -55539, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -54099, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1979-09-18' AS DATE), DATEADD(MINUTE, -54099, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1979-09-18' AS DATE), DATEADD(MINUTE, -54099, @Hoy)), CAST('1979-09-18' AS DATE)) > CAST(DATEADD(MINUTE, -54099, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -54099, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (11, 11, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000011{NL}=============================================================================={NL}Paciente : Sánchez Arévalo, Milagros Teresa{NL}DNI      : 13176036     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   13.8            g/dL        12 - 16{NL}  Hematocrito                   45.0            %           36 - 46{NL}  Leucocitos                    6.8             x10³/µL     4.5 - 11{NL}  Plaquetas                     214             x10³/µL     150 - 450{NL}{NL}{NL}==== OTROS ANÁLISIS ===={NL}Descarte de marihuana en orina{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Marihuana (THC)               Negativo                    Negativo{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -54075, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -52635, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1996-08-20' AS DATE), DATEADD(MINUTE, -52635, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1996-08-20' AS DATE), DATEADD(MINUTE, -52635, @Hoy)), CAST('1996-08-20' AS DATE)) > CAST(DATEADD(MINUTE, -52635, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -52635, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (12, 12, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000012{NL}=============================================================================={NL}Paciente : Rojas Arévalo, Karina{NL}DNI      : 45920556     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         81              mg/dL       ≤ 140{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -49757, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -48317, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1992-05-15' AS DATE), DATEADD(MINUTE, -48317, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1992-05-15' AS DATE), DATEADD(MINUTE, -48317, @Hoy)), CAST('1992-05-15' AS DATE)) > CAST(DATEADD(MINUTE, -48317, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -48317, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (13, 13, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000013{NL}=============================================================================={NL}Paciente : Díaz Rodríguez, Andrés Diego{NL}DNI      : 39141699     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 78              mg/dL       70 - 100{NL}  Glucosa a la 1 hora           197 *           mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         114             mg/dL       ≤ 140{NL}{NL}{NL}==== UROANÁLISIS ===={NL}Microalbuminuria{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Microalbúmina                 24.6            mg/L        ≤ 30{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -48504, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -47064, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1945-08-23' AS DATE), DATEADD(MINUTE, -47064, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1945-08-23' AS DATE), DATEADD(MINUTE, -47064, @Hoy)), CAST('1945-08-23' AS DATE)) > CAST(DATEADD(MINUTE, -47064, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -47064, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (14, 14, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000014{NL}=============================================================================={NL}Paciente : Guerrero Ruiz, Yolanda{NL}DNI      : 17143479     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== PERFILES ===={NL}Perfil hepático{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  TGO (AST)                     26.6            U/L         5 - 40{NL}  TGP (ALT)                     15.7            U/L         5 - 41{NL}  Bilirrubina total             1.06            mg/dL       0.2 - 1.2{NL}  Bilirrubina directa           0.38 *          mg/dL       ≤ 0.3{NL}  Bilirrubina indirecta         0.52            mg/dL       0.1 - 1{NL}  Fosfatasa alcalina            63              U/L         40 - 129{NL}  Proteínas totales             7.4             g/dL        6.4 - 8.3{NL}  Albúmina                      4.6             g/dL        3.5 - 5.2{NL}  Globulina                     4.09 *          g/dL        2 - 3.5{NL}  GGT                           25              U/L         8 - 61{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -48367, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -46927, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1973-04-15' AS DATE), DATEADD(MINUTE, -46927, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1973-04-15' AS DATE), DATEADD(MINUTE, -46927, @Hoy)), CAST('1973-04-15' AS DATE)) > CAST(DATEADD(MINUTE, -46927, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -46927, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (15, 15, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000015{NL}=============================================================================={NL}Paciente : Ruiz Díaz, Jorge Raúl{NL}DNI      : 19815488     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         83              mg/dL       ≤ 140{NL}{NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 96              mg/dL       70 - 100{NL}  Glucosa a la 1 hora           125             mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         80              mg/dL       ≤ 140{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -47067, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -45627, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1987-09-07' AS DATE), DATEADD(MINUTE, -45627, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1987-09-07' AS DATE), DATEADD(MINUTE, -45627, @Hoy)), CAST('1987-09-07' AS DATE)) > CAST(DATEADD(MINUTE, -45627, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -45627, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (16, 16, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000016{NL}=============================================================================={NL}Paciente : Tuesta Fasabi, María Yolanda{NL}DNI      : 22346567     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== PERFILES ===={NL}Perfil hepático{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  TGO (AST)                     12.6            U/L         5 - 40{NL}  TGP (ALT)                     28.7            U/L         5 - 41{NL}  Bilirrubina total             0.36            mg/dL       0.2 - 1.2{NL}  Bilirrubina directa           0.28            mg/dL       ≤ 0.3{NL}  Bilirrubina indirecta         0.20            mg/dL       0.1 - 1{NL}  Fosfatasa alcalina            68              U/L         40 - 129{NL}  Proteínas totales             7.6             g/dL        6.4 - 8.3{NL}  Albúmina                      4.4             g/dL        3.5 - 5.2{NL}  Globulina                     2.96            g/dL        2 - 3.5{NL}  GGT                           33              U/L         8 - 61{NL}{NL}{NL}==== UROANÁLISIS ===={NL}Microalbuminuria{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Microalbúmina                 22.5            mg/L        ≤ 30{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -46956, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -45516, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1980-02-09' AS DATE), DATEADD(MINUTE, -45516, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1980-02-09' AS DATE), DATEADD(MINUTE, -45516, @Hoy)), CAST('1980-02-09' AS DATE)) > CAST(DATEADD(MINUTE, -45516, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -45516, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (17, 17, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000017{NL}=============================================================================={NL}Paciente : Chávez Salazar, María{NL}DNI      : 48536141     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== INMUNOLOGÍA ===={NL}Aglutinaciones{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Tífico O                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Tífico H                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico A                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico B                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Brucella                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}{NL}{NL}==== PERFILES ===={NL}Perfil hepático{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  TGO (AST)                     8.8             U/L         5 - 40{NL}  TGP (ALT)                     36.4            U/L         5 - 41{NL}  Bilirrubina total             0.72            mg/dL       0.2 - 1.2{NL}  Bilirrubina directa           0.23            mg/dL       ≤ 0.3{NL}  Bilirrubina indirecta         0.68            mg/dL       0.1 - 1{NL}  Fosfatasa alcalina            99              U/L         40 - 129{NL}  Proteínas totales             6.7             g/dL        6.4 - 8.3{NL}  Albúmina                      4.3             g/dL        3.5 - 5.2{NL}  Globulina                     2.23            g/dL        2 - 3.5{NL}  GGT                           24              U/L         8 - 61{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -45658, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -44218, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1955-07-29' AS DATE), DATEADD(MINUTE, -44218, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1955-07-29' AS DATE), DATEADD(MINUTE, -44218, @Hoy)), CAST('1955-07-29' AS DATE)) > CAST(DATEADD(MINUTE, -44218, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -44218, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (18, 18, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000018{NL}=============================================================================={NL}Paciente : Upiachihua Saavedra, Wilmer{NL}DNI      : 28829146     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 76              mg/dL       70 - 100{NL}  Glucosa a la 1 hora           201 *           mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         180 *           mg/dL       ≤ 140{NL}{NL}{NL}==== PERFILES ===={NL}Perfil hepático{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  TGO (AST)                     9.4             U/L         5 - 40{NL}  TGP (ALT)                     22.3            U/L         5 - 41{NL}  Bilirrubina total             0.71            mg/dL       0.2 - 1.2{NL}  Bilirrubina directa           0.17            mg/dL       ≤ 0.3{NL}  Bilirrubina indirecta         0.53            mg/dL       0.1 - 1{NL}  Fosfatasa alcalina            171 *           U/L         40 - 129{NL}  Proteínas totales             7.9             g/dL        6.4 - 8.3{NL}  Albúmina                      4.5             g/dL        3.5 - 5.2{NL}  Globulina                     3.35            g/dL        2 - 3.5{NL}  GGT                           32              U/L         8 - 61{NL}{NL}{NL}==== UROANÁLISIS ===={NL}Microalbuminuria{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Microalbúmina                 25.8            mg/L        ≤ 30{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -44160, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -42720, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1995-06-13' AS DATE), DATEADD(MINUTE, -42720, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1995-06-13' AS DATE), DATEADD(MINUTE, -42720, @Hoy)), CAST('1995-06-13' AS DATE)) > CAST(DATEADD(MINUTE, -42720, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -42720, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (19, 19, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000019{NL}=============================================================================={NL}Paciente : Rojas Vargas, César Julio{NL}DNI      : 65740367     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -44020, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -42580, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1987-06-04' AS DATE), DATEADD(MINUTE, -42580, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1987-06-04' AS DATE), DATEADD(MINUTE, -42580, @Hoy)), CAST('1987-06-04' AS DATE)) > CAST(DATEADD(MINUTE, -42580, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -42580, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (20, 20, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000020{NL}=============================================================================={NL}Paciente : Ruiz Chávez, Miguel{NL}DNI      : 65555028     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Proteína total y fraccionada{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Proteínas totales             6.9             g/dL        6.4 - 8.3{NL}  Albúmina                      4.0             g/dL        3.5 - 5.2{NL}  Globulina                     3.10            g/dL        2 - 3.5{NL}  Relación A/G                  1.91            índice      1 - 2.2{NL}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   14.3            g/dL        13.5 - 17.5{NL}  Hematocrito                   39 *            %           41 - 53{NL}  Leucocitos                    2.4 *           x10³/µL     4.5 - 11{NL}  Plaquetas                     398             x10³/µL     150 - 450{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -42689, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -41249, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1964-05-10' AS DATE), DATEADD(MINUTE, -41249, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1964-05-10' AS DATE), DATEADD(MINUTE, -41249, @Hoy)), CAST('1964-05-10' AS DATE)) > CAST(DATEADD(MINUTE, -41249, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -41249, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (21, 21, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000021{NL}=============================================================================={NL}Paciente : Shupingahua Lozano, Alberto{NL}DNI      : 63948553     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol total              177             mg/dL       ≤ 200{NL}{NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                65              mg/dL       ≥ 40{NL}{NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         97              mg/dL       ≤ 140{NL}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -42516, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -41076, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1983-01-12' AS DATE), DATEADD(MINUTE, -41076, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1983-01-12' AS DATE), DATEADD(MINUTE, -41076, @Hoy)), CAST('1983-01-12' AS DATE)) > CAST(DATEADD(MINUTE, -41076, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -41076, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (22, 22, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000022{NL}=============================================================================={NL}Paciente : Upiachihua Del Águila, María{NL}DNI      : 15034008     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}GGT{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  GGT                           81 *            U/L         8 - 61{NL}{NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         103             mg/dL       ≤ 140{NL}{NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 88              mg/dL       ≤ 150{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -38383, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -36943, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1964-07-18' AS DATE), DATEADD(MINUTE, -36943, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1964-07-18' AS DATE), DATEADD(MINUTE, -36943, @Hoy)), CAST('1964-07-18' AS DATE)) > CAST(DATEADD(MINUTE, -36943, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -36943, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (23, 23, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000023{NL}=============================================================================={NL}Paciente : Rojas Díaz, Pilar{NL}DNI      : 13798947     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         116             mg/dL       ≤ 140{NL}{NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 88              mg/dL       ≤ 150{NL}{NL}{NL}==== INMUNOLOGÍA ===={NL}Aglutinaciones{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Tífico O                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Tífico H                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico A                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico B                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Brucella                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}{NL}Sífilis (prueba rápida){NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Sífilis                       No reactivo                 No reactivo{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -35334, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -33894, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1997-07-31' AS DATE), DATEADD(MINUTE, -33894, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1997-07-31' AS DATE), DATEADD(MINUTE, -33894, @Hoy)), CAST('1997-07-31' AS DATE)) > CAST(DATEADD(MINUTE, -33894, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -33894, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (24, 24, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000024{NL}=============================================================================={NL}Paciente : Díaz Salazar, Ricardo{NL}DNI      : 49830184     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                58              mg/dL       ≥ 40{NL}{NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 61 *            mg/dL       70 - 100{NL}  Glucosa a la 1 hora           98              mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         120             mg/dL       ≤ 140{NL}{NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 182 *           mg/dL       ≤ 150{NL}{NL}{NL}==== INMUNOLOGÍA ===={NL}Aglutinaciones{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Tífico O                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Tífico H                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico A                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico B                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Brucella                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -34026, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -32586, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2018-07-18' AS DATE), DATEADD(MINUTE, -32586, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2018-07-18' AS DATE), DATEADD(MINUTE, -32586, @Hoy)), CAST('2018-07-18' AS DATE)) > CAST(DATEADD(MINUTE, -32586, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -32586, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (25, 25, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000025{NL}=============================================================================={NL}Paciente : Saavedra Tapia, Jorge Víctor{NL}DNI      : 32921388     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Lipasa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Lipasa                        22              U/L         13 - 60{NL}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   15.6            g/dL        13.5 - 17.5{NL}  Hematocrito                   47              %           41 - 53{NL}  Leucocitos                    5.2             x10³/µL     4.5 - 11{NL}  Plaquetas                     383             x10³/µL     150 - 450{NL}{NL}{NL}==== HORMONAS ===={NL}LH{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  LH                            6.7             mUI/mL      1.7 - 8.6{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -31125, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -29685, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1958-08-03' AS DATE), DATEADD(MINUTE, -29685, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1958-08-03' AS DATE), DATEADD(MINUTE, -29685, @Hoy)), CAST('1958-08-03' AS DATE)) > CAST(DATEADD(MINUTE, -29685, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -29685, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (26, 26, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000026{NL}=============================================================================={NL}Paciente : Castillo Rodríguez, Lucía{NL}DNI      : 59505484     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== HORMONAS ===={NL}LH{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  LH                            7.6             mUI/mL      Mujer: Varía según fase del ciclo{NL}{NL}{NL}==== PERFILES ===={NL}Perfil hepático{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  TGO (AST)                     33.7            U/L         5 - 40{NL}  TGP (ALT)                     35.6            U/L         5 - 41{NL}  Bilirrubina total             0.59            mg/dL       0.2 - 1.2{NL}  Bilirrubina directa           0.23            mg/dL       ≤ 0.3{NL}  Bilirrubina indirecta         0.62            mg/dL       0.1 - 1{NL}  Fosfatasa alcalina            87              U/L         40 - 129{NL}  Proteínas totales             7.7             g/dL        6.4 - 8.3{NL}  Albúmina                      4.2             g/dL        3.5 - 5.2{NL}  Globulina                     2.98            g/dL        2 - 3.5{NL}  GGT                           14              U/L         8 - 61{NL}{NL}{NL}==== UROANÁLISIS ===={NL}Microalbuminuria{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Microalbúmina                 19.5            mg/L        ≤ 30{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -30987, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -29547, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1989-04-08' AS DATE), DATEADD(MINUTE, -29547, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1989-04-08' AS DATE), DATEADD(MINUTE, -29547, @Hoy)), CAST('1989-04-08' AS DATE)) > CAST(DATEADD(MINUTE, -29547, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -29547, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (27, 27, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000027{NL}=============================================================================={NL}Paciente : Flores Lozano, Pedro Martín{NL}DNI      : 44808258     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== INMUNOLOGÍA ===={NL}Aglutinaciones{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Tífico O                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Tífico H                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico A                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico B                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Brucella                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}{NL}Grupo sanguíneo y factor Rh{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Grupo sanguíneo               O                           {NL}  Factor Rh                     Negativo                    {NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -29673, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -28233, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2015-06-27' AS DATE), DATEADD(MINUTE, -28233, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2015-06-27' AS DATE), DATEADD(MINUTE, -28233, @Hoy)), CAST('2015-06-27' AS DATE)) > CAST(DATEADD(MINUTE, -28233, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -28233, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (28, 28, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000028{NL}=============================================================================={NL}Paciente : Salazar Cruz, Manuel Elmer{NL}DNI      : 54529634     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol LDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol LDL                141 *           mg/dL       ≤ 130{NL}{NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 95              mg/dL       ≤ 150{NL}{NL}{NL}==== UROANÁLISIS ===={NL}Microalbuminuria{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Microalbúmina                 13.7            mg/L        ≤ 30{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -29542, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -28102, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2009-01-04' AS DATE), DATEADD(MINUTE, -28102, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2009-01-04' AS DATE), DATEADD(MINUTE, -28102, @Hoy)), CAST('2009-01-04' AS DATE)) > CAST(DATEADD(MINUTE, -28102, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -28102, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (29, 29, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000029{NL}=============================================================================={NL}Paciente : Rojas Vargas, César Julio{NL}DNI      : 65740367     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -26761, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -25321, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1987-06-04' AS DATE), DATEADD(MINUTE, -25321, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1987-06-04' AS DATE), DATEADD(MINUTE, -25321, @Hoy)), CAST('1987-06-04' AS DATE)) > CAST(DATEADD(MINUTE, -25321, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -25321, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (30, 31, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000031{NL}=============================================================================={NL}Paciente : Ruiz Rojas, Rosa Isabel{NL}DNI      : 45911099     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                103             mg/dL       ≥ 50{NL}{NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         62              mg/dL       ≤ 140{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -25301, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -23861, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1973-05-29' AS DATE), DATEADD(MINUTE, -23861, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1973-05-29' AS DATE), DATEADD(MINUTE, -23861, @Hoy)), CAST('1973-05-29' AS DATE)) > CAST(DATEADD(MINUTE, -23861, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -23861, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (31, 32, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000032{NL}=============================================================================={NL}Paciente : Saavedra Arévalo, Wilmer Pedro{NL}DNI      : 26030999     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol LDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol LDL                96              mg/dL       ≤ 130{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -25297, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -23857, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1960-04-18' AS DATE), DATEADD(MINUTE, -23857, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1960-04-18' AS DATE), DATEADD(MINUTE, -23857, @Hoy)), CAST('1960-04-18' AS DATE)) > CAST(DATEADD(MINUTE, -23857, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -23857, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (32, 33, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000033{NL}=============================================================================={NL}Paciente : Tuesta Díaz, Elmer Fernando{NL}DNI      : 36116972     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                76              mg/dL       ≥ 40{NL}{NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         93              mg/dL       ≤ 140{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -22574, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -21134, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1954-10-26' AS DATE), DATEADD(MINUTE, -21134, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1954-10-26' AS DATE), DATEADD(MINUTE, -21134, @Hoy)), CAST('1954-10-26' AS DATE)) > CAST(DATEADD(MINUTE, -21134, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -21134, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (33, 34, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000034{NL}=============================================================================={NL}Paciente : Vargas Vargas, Víctor{NL}DNI      : 64988991     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 74              mg/dL       70 - 100{NL}  Glucosa a la 1 hora           106             mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         184 *           mg/dL       ≤ 140{NL}{NL}{NL}==== UROANÁLISIS ===={NL}Microalbuminuria{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Microalbúmina                 16.2            mg/L        ≤ 30{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -22519, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -21079, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1947-04-11' AS DATE), DATEADD(MINUTE, -21079, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1947-04-11' AS DATE), DATEADD(MINUTE, -21079, @Hoy)), CAST('1947-04-11' AS DATE)) > CAST(DATEADD(MINUTE, -21079, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -21079, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (34, 35, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000035{NL}=============================================================================={NL}Paciente : Fernández Pérez, Diana{NL}DNI      : 76195414     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol LDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol LDL                82              mg/dL       ≤ 130{NL}{NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 74              mg/dL       70 - 100{NL}  Glucosa a la 1 hora           156             mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         76              mg/dL       ≤ 140{NL}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -21161, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -19721, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1985-09-21' AS DATE), DATEADD(MINUTE, -19721, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1985-09-21' AS DATE), DATEADD(MINUTE, -19721, @Hoy)), CAST('1985-09-21' AS DATE)) > CAST(DATEADD(MINUTE, -19721, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -19721, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (35, 36, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000036{NL}=============================================================================={NL}Paciente : Torres Ruiz, Óscar Iván{NL}DNI      : 51879451     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol total              242 *           mg/dL       ≤ 200{NL}{NL}Colesterol LDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol LDL                65              mg/dL       ≤ 130{NL}{NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 79              mg/dL       ≤ 150{NL}{NL}{NL}==== UROANÁLISIS ===={NL}Microalbuminuria{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Microalbúmina                 14.8            mg/L        ≤ 30{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -21056, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -19616, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1998-01-30' AS DATE), DATEADD(MINUTE, -19616, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1998-01-30' AS DATE), DATEADD(MINUTE, -19616, @Hoy)), CAST('1998-01-30' AS DATE)) > CAST(DATEADD(MINUTE, -19616, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -19616, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (36, 37, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000037{NL}=============================================================================={NL}Paciente : Ramírez Ríos, Yolanda Ruth{NL}DNI      : 52225137     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                99              mg/dL       ≥ 50{NL}{NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 74              mg/dL       70 - 100{NL}  Glucosa a la 1 hora           143             mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         126             mg/dL       ≤ 140{NL}{NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 64              mg/dL       ≤ 150{NL}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   12.4            g/dL        12 - 16{NL}  Hematocrito                   42.1            %           36 - 46{NL}  Leucocitos                    7.1             x10³/µL     4.5 - 11{NL}  Plaquetas                     280             x10³/µL     150 - 450{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -19704, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -18264, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2007-05-28' AS DATE), DATEADD(MINUTE, -18264, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2007-05-28' AS DATE), DATEADD(MINUTE, -18264, @Hoy)), CAST('2007-05-28' AS DATE)) > CAST(DATEADD(MINUTE, -18264, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -18264, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (37, 38, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000038{NL}=============================================================================={NL}Paciente : Lozano Pinedo, Sofía{NL}DNI      : 74805280     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                96              mg/dL       ≥ 50{NL}{NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 85              mg/dL       70 - 100{NL}  Glucosa a la 1 hora           102             mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         128             mg/dL       ≤ 140{NL}{NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 181 *           mg/dL       ≤ 150{NL}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -19621, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -18181, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1974-05-05' AS DATE), DATEADD(MINUTE, -18181, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1974-05-05' AS DATE), DATEADD(MINUTE, -18181, @Hoy)), CAST('1974-05-05' AS DATE)) > CAST(DATEADD(MINUTE, -18181, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -18181, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (38, 40, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000040{NL}=============================================================================={NL}Paciente : Ruiz Rojas, Esther{NL}DNI      : 53722847     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol total              122             mg/dL       ≤ 200{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -18259, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -16819, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1989-04-01' AS DATE), DATEADD(MINUTE, -16819, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1989-04-01' AS DATE), DATEADD(MINUTE, -16819, @Hoy)), CAST('1989-04-01' AS DATE)) > CAST(DATEADD(MINUTE, -16819, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -16819, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (39, 41, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000041{NL}=============================================================================={NL}Paciente : Sánchez Pérez, Karina Mercedes{NL}DNI      : 44206273     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 134             mg/dL       ≤ 150{NL}{NL}{NL}==== HORMONAS ===={NL}LH{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  LH                            10.7            mUI/mL      Mujer: Varía según fase del ciclo{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -18230, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -16790, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1960-09-11' AS DATE), DATEADD(MINUTE, -16790, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1960-09-11' AS DATE), DATEADD(MINUTE, -16790, @Hoy)), CAST('1960-09-11' AS DATE)) > CAST(DATEADD(MINUTE, -16790, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -16790, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (40, 42, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000042{NL}=============================================================================={NL}Paciente : Saavedra Lozano, Óscar Elmer{NL}DNI      : 51901923     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 59              mg/dL       ≤ 150{NL}{NL}{NL}==== MARCADORES CARDÍACOS ===={NL}CK-MB{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  CK-MB                         21.8            U/L         ≤ 24{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -15136, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -13696, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2005-01-09' AS DATE), DATEADD(MINUTE, -13696, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2005-01-09' AS DATE), DATEADD(MINUTE, -13696, @Hoy)), CAST('2005-01-09' AS DATE)) > CAST(DATEADD(MINUTE, -13696, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -13696, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (41, 43, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000043{NL}=============================================================================={NL}Paciente : Tello Castillo, Pedro Ricardo{NL}DNI      : 39298954     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   15.8            g/dL        13.5 - 17.5{NL}  Hematocrito                   52              %           41 - 53{NL}  Leucocitos                    6.7             x10³/µL     4.5 - 11{NL}  Plaquetas                     264             x10³/µL     150 - 450{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -13820, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -12380, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1969-09-10' AS DATE), DATEADD(MINUTE, -12380, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1969-09-10' AS DATE), DATEADD(MINUTE, -12380, @Hoy)), CAST('1969-09-10' AS DATE)) > CAST(DATEADD(MINUTE, -12380, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -12380, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (42, 44, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000044{NL}=============================================================================={NL}Paciente : Pinedo Saavedra, Karina{NL}DNI      : 74240714     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 86              mg/dL       70 - 100{NL}  Glucosa a la 1 hora           165             mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         109             mg/dL       ≤ 140{NL}{NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 59              mg/dL       ≤ 150{NL}{NL}{NL}==== HORMONAS ===={NL}LH{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  LH                            12.4            mUI/mL      Mujer: Varía según fase del ciclo{NL}{NL}{NL}==== UROANÁLISIS ===={NL}Microalbuminuria{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Microalbúmina                 11.8            mg/L        ≤ 30{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -12451, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -11011, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1973-05-14' AS DATE), DATEADD(MINUTE, -11011, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1973-05-14' AS DATE), DATEADD(MINUTE, -11011, @Hoy)), CAST('1973-05-14' AS DATE)) > CAST(DATEADD(MINUTE, -11011, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -11011, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (43, 45, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000045{NL}=============================================================================={NL}Paciente : Mendoza Díaz, Manuel Segundo{NL}DNI      : 18110255     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol LDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol LDL                95              mg/dL       ≤ 130{NL}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   16.7            g/dL        13.5 - 17.5{NL}  Hematocrito                   45              %           41 - 53{NL}  Leucocitos                    8.1             x10³/µL     4.5 - 11{NL}  Plaquetas                     311             x10³/µL     150 - 450{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -12395, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -10955, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1953-10-12' AS DATE), DATEADD(MINUTE, -10955, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1953-10-12' AS DATE), DATEADD(MINUTE, -10955, @Hoy)), CAST('1953-10-12' AS DATE)) > CAST(DATEADD(MINUTE, -10955, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -10955, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (44, 46, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000046{NL}=============================================================================={NL}Paciente : Sánchez Díaz, Iván José{NL}DNI      : 41571416     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== HORMONAS ===={NL}LH{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  LH                            3.9             mUI/mL      1.7 - 8.6{NL}{NL}{NL}==== INMUNOLOGÍA ===={NL}Aglutinaciones{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Tífico O                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Tífico H                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico A                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico B                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Brucella                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -12394, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -10954, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2019-10-28' AS DATE), DATEADD(MINUTE, -10954, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2019-10-28' AS DATE), DATEADD(MINUTE, -10954, @Hoy)), CAST('2019-10-28' AS DATE)) > CAST(DATEADD(MINUTE, -10954, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -10954, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (45, 47, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000047{NL}=============================================================================={NL}Paciente : Saavedra Lozano, Ana{NL}DNI      : 43689519     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}GGT{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  GGT                           51              U/L         8 - 61{NL}{NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         78              mg/dL       ≤ 140{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -12261, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -10821, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1971-08-30' AS DATE), DATEADD(MINUTE, -10821, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1971-08-30' AS DATE), DATEADD(MINUTE, -10821, @Hoy)), CAST('1971-08-30' AS DATE)) > CAST(DATEADD(MINUTE, -10821, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -10821, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (46, 48, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000048{NL}=============================================================================={NL}Paciente : Lozano Fernández, Víctor{NL}DNI      : 56111589     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== PERFILES ===={NL}Perfil hepático{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  TGO (AST)                     18.8            U/L         5 - 40{NL}  TGP (ALT)                     47.2 *          U/L         5 - 41{NL}  Bilirrubina total             0.69            mg/dL       0.2 - 1.2{NL}  Bilirrubina directa           0.25            mg/dL       ≤ 0.3{NL}  Bilirrubina indirecta         0.86            mg/dL       0.1 - 1{NL}  Fosfatasa alcalina            85              U/L         40 - 129{NL}  Proteínas totales             6.7             g/dL        6.4 - 8.3{NL}  Albúmina                      3.7             g/dL        3.5 - 5.2{NL}  Globulina                     3.77 *          g/dL        2 - 3.5{NL}  GGT                           0 *             U/L         8 - 61{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -11009, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -9569, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1990-09-18' AS DATE), DATEADD(MINUTE, -9569, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1990-09-18' AS DATE), DATEADD(MINUTE, -9569, @Hoy)), CAST('1990-09-18' AS DATE)) > CAST(DATEADD(MINUTE, -9569, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -9569, @Hoy), N'Entregado');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (47, 50, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000050{NL}=============================================================================={NL}Paciente : Panduro Guerrero, Iván{NL}DNI      : 10340220     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol total              151             mg/dL       ≤ 200{NL}{NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 93              mg/dL       70 - 100{NL}  Glucosa a la 1 hora           160             mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         93              mg/dL       ≤ 140{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -8086, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -6646, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1966-10-12' AS DATE), DATEADD(MINUTE, -6646, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1966-10-12' AS DATE), DATEADD(MINUTE, -6646, @Hoy)), CAST('1966-10-12' AS DATE)) > CAST(DATEADD(MINUTE, -6646, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -6646, @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (48, 51, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000051{NL}=============================================================================={NL}Paciente : Mendoza Díaz, Manuel Segundo{NL}DNI      : 18110255     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                79              mg/dL       ≥ 40{NL}{NL}{NL}==== OTROS ANÁLISIS ===={NL}Vitamina B12{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Vitamina B12                  1015 *          pg/mL       200 - 900{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -6753, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -5313, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1953-10-12' AS DATE), DATEADD(MINUTE, -5313, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1953-10-12' AS DATE), DATEADD(MINUTE, -5313, @Hoy)), CAST('1953-10-12' AS DATE)) > CAST(DATEADD(MINUTE, -5313, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -5313, @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (49, 52, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000052{NL}=============================================================================={NL}Paciente : Vargas Ruiz, Hugo{NL}DNI      : 28514997     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol LDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol LDL                110             mg/dL       ≤ 130{NL}{NL}{NL}==== MARCADORES TUMORALES ===={NL}AFP (alfa feto proteína){NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  AFP                           3.4             ng/mL       ≤ 7{NL}{NL}{NL}==== PERFILES ===={NL}Perfil hepático{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  TGO (AST)                     17.9            U/L         5 - 40{NL}  TGP (ALT)                     30.9            U/L         5 - 41{NL}  Bilirrubina total             0.42            mg/dL       0.2 - 1.2{NL}  Bilirrubina directa           0.32 *          mg/dL       ≤ 0.3{NL}  Bilirrubina indirecta         0.76            mg/dL       0.1 - 1{NL}  Fosfatasa alcalina            154 *           U/L         40 - 129{NL}  Proteínas totales             6.0 *           g/dL        6.4 - 8.3{NL}  Albúmina                      4.0             g/dL        3.5 - 5.2{NL}  Globulina                     3.98 *          g/dL        2 - 3.5{NL}  GGT                           0 *             U/L         8 - 61{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -6705, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -5265, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2012-03-29' AS DATE), DATEADD(MINUTE, -5265, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2012-03-29' AS DATE), DATEADD(MINUTE, -5265, @Hoy)), CAST('2012-03-29' AS DATE)) > CAST(DATEADD(MINUTE, -5265, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -5265, @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (50, 53, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000053{NL}=============================================================================={NL}Paciente : Sánchez Panduro, Rosa{NL}DNI      : 35303973     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                104             mg/dL       ≥ 50{NL}{NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         65              mg/dL       ≤ 140{NL}{NL}{NL}==== HORMONAS ===={NL}LH{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  LH                            3.1             mUI/mL      Mujer: Varía según fase del ciclo{NL}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -6608, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -5168, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1978-06-23' AS DATE), DATEADD(MINUTE, -5168, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1978-06-23' AS DATE), DATEADD(MINUTE, -5168, @Hoy)), CAST('1978-06-23' AS DATE)) > CAST(DATEADD(MINUTE, -5168, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -5168, @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (51, 55, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000055{NL}=============================================================================={NL}Paciente : Ruiz Arévalo, Ricardo{NL}DNI      : 14512393     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         53              mg/dL       ≤ 140{NL}{NL}{NL}==== INMUNOLOGÍA ===={NL}Factor reumatoide cualitativo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Factor reumatoide             Negativo                    Negativo{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -6532, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -5092, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1947-04-18' AS DATE), DATEADD(MINUTE, -5092, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1947-04-18' AS DATE), DATEADD(MINUTE, -5092, @Hoy)), CAST('1947-04-18' AS DATE)) > CAST(DATEADD(MINUTE, -5092, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -5092, @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (52, 56, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000056{NL}=============================================================================={NL}Paciente : Paredes Rojas, Noemí Patricia{NL}DNI      : 54830558     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         56              mg/dL       ≤ 140{NL}{NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 83              mg/dL       ≤ 150{NL}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   13.6            g/dL        12 - 16{NL}  Hematocrito                   44.0            %           36 - 46{NL}  Leucocitos                    11.9 *          x10³/µL     4.5 - 11{NL}  Plaquetas                     346             x10³/µL     150 - 450{NL}{NL}{NL}==== UROANÁLISIS ===={NL}Microalbuminuria{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Microalbúmina                 25.3            mg/L        ≤ 30{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -5319, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -3879, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1969-12-10' AS DATE), DATEADD(MINUTE, -3879, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1969-12-10' AS DATE), DATEADD(MINUTE, -3879, @Hoy)), CAST('1969-12-10' AS DATE)) > CAST(DATEADD(MINUTE, -3879, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -3879, @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (53, 57, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000057{NL}=============================================================================={NL}Paciente : Shupingahua Ramírez, Óscar{NL}DNI      : 55686986     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   14.1            g/dL        13.5 - 17.5{NL}  Hematocrito                   43              %           41 - 53{NL}  Leucocitos                    5.8             x10³/µL     4.5 - 11{NL}  Plaquetas                     275             x10³/µL     150 - 450{NL}{NL}{NL}==== INMUNOLOGÍA ===={NL}Aglutinaciones{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Tífico O                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Tífico H                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico A                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico B                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Brucella                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}{NL}==== PERFILES ===={NL}Perfil hepático{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  TGO (AST)                     18.3            U/L         5 - 40{NL}  TGP (ALT)                     35.6            U/L         5 - 41{NL}  Bilirrubina total             0.81            mg/dL       0.2 - 1.2{NL}  Bilirrubina directa           0.19            mg/dL       ≤ 0.3{NL}  Bilirrubina indirecta         0.33            mg/dL       0.1 - 1{NL}  Fosfatasa alcalina            93              U/L         40 - 129{NL}  Proteínas totales             8.0             g/dL        6.4 - 8.3{NL}  Albúmina                      5.0             g/dL        3.5 - 5.2{NL}  Globulina                     3.34            g/dL        2 - 3.5{NL}  GGT                           40              U/L         8 - 61{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -5310, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -3870, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2013-11-02' AS DATE), DATEADD(MINUTE, -3870, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2013-11-02' AS DATE), DATEADD(MINUTE, -3870, @Hoy)), CAST('2013-11-02' AS DATE)) > CAST(DATEADD(MINUTE, -3870, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -3870, @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (54, 58, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000058{NL}=============================================================================={NL}Paciente : Ruiz Tapia, Miguel Edwin{NL}DNI      : 59975934     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -5289, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -3849, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2007-08-30' AS DATE), DATEADD(MINUTE, -3849, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2007-08-30' AS DATE), DATEADD(MINUTE, -3849, @Hoy)), CAST('2007-08-30' AS DATE)) > CAST(DATEADD(MINUTE, -3849, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -3849, @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (55, 59, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000059{NL}=============================================================================={NL}Paciente : Cruz Vásquez, Fernando Luis{NL}DNI      : 46056809     Sexo: Masculino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                57              mg/dL       ≥ 40{NL}{NL}{NL}==== INMUNOLOGÍA ===={NL}Aglutinaciones{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Tífico O                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Tífico H                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico A                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico B                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Brucella                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}{NL}{NL}==== PARASITOLOGÍA ===={NL}Parasitológico seriado{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Parásitos                     No se observan              No se observan{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -3866, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -2426, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1992-07-31' AS DATE), DATEADD(MINUTE, -2426, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1992-07-31' AS DATE), DATEADD(MINUTE, -2426, @Hoy)), CAST('1992-07-31' AS DATE)) > CAST(DATEADD(MINUTE, -2426, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -2426, @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (56, 60, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000060{NL}=============================================================================={NL}Paciente : Vargas Pérez, Ruth{NL}DNI      : 71209284     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== UROANÁLISIS ===={NL}Microalbuminuria{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Microalbúmina                 17.2            mg/L        ≤ 30{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -2434, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -994, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1967-05-28' AS DATE), DATEADD(MINUTE, -994, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1967-05-28' AS DATE), DATEADD(MINUTE, -994, @Hoy)), CAST('1967-05-28' AS DATE)) > CAST(DATEADD(MINUTE, -994, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -994, @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (57, 64, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000064{NL}=============================================================================={NL}Paciente : Salazar Tapia, Flor Silvia{NL}DNI      : 49553980     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol total              84              mg/dL       ≤ 200{NL}{NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                32 *            mg/dL       ≥ 50{NL}{NL}{NL}==== HORMONAS ===={NL}LH{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  LH                            6.3             mUI/mL      Mujer: Varía según fase del ciclo{NL}{NL}{NL}==== INMUNOLOGÍA ===={NL}Aglutinaciones{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Tífico O                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Tífico H                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico A                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Paratífico B                  Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}  Brucella                      Negativo (menor a 1/80)            Negativo (menor a 1/80){NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -2371, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(MINUTE, -931, @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1971-05-23' AS DATE), DATEADD(MINUTE, -931, @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1971-05-23' AS DATE), DATEADD(MINUTE, -931, @Hoy)), CAST('1971-05-23' AS DATE)) > CAST(DATEADD(MINUTE, -931, @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(MINUTE, -931, @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (58, 70, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000070{NL}=============================================================================={NL}Paciente : Saavedra Upiachihua, Rosa Silvia{NL}DNI      : 75701930     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol HDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol HDL                83              mg/dL       ≥ 50{NL}{NL}Colesterol LDL{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol LDL                145 *           mg/dL       ≤ 130{NL}{NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         187 *           mg/dL       ≤ 140{NL}{NL}Tolerancia a la glucosa{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa basal                 83              mg/dL       70 - 100{NL}  Glucosa a la 1 hora           141             mg/dL       ≤ 180{NL}  Glucosa a las 2 horas         188 *           mg/dL       ≤ 140{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -987, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('1989-08-04' AS DATE), DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('1989-08-04' AS DATE), DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy)), CAST('1989-08-04' AS DATE)) > CAST(DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(SECOND, CAST(453 * @F AS INT), @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (59, 71, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000071{NL}=============================================================================={NL}Paciente : Mendoza Shupingahua, Milagros Yolanda{NL}DNI      : 24082320     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Colesterol{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Colesterol total              181             mg/dL       ≤ 200{NL}{NL}Glucosa post prandial{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Glucosa post prandial         64              mg/dL       ≤ 140{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -986, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(SECOND, CAST(454 * @F AS INT), @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2014-03-18' AS DATE), DATEADD(SECOND, CAST(454 * @F AS INT), @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2014-03-18' AS DATE), DATEADD(SECOND, CAST(454 * @F AS INT), @Hoy)), CAST('2014-03-18' AS DATE)) > CAST(DATEADD(SECOND, CAST(454 * @F AS INT), @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(SECOND, CAST(454 * @F AS INT), @Hoy), N'Listo para entrega');
+INSERT INTO Reporte (IdReporte, IdAtencion, Contenido, FechaGeneracion, Estado) VALUES (60, 74, REPLACE(REPLACE(REPLACE(REPLACE(CAST(N'LABORATORIO CLÍNICO CEIBIO S.A.C.{NL}Jr. Santo Toribio N° 1339 - Rioja, San Martín   Teléf. 042 340592{NL}REPORTE DE RESULTADOS - Atención AT-000074{NL}=============================================================================={NL}Paciente : Shupingahua Paredes, Karina{NL}DNI      : 70789987     Sexo: Femenino     Edad: {ED} años{NL}Atención : {FA}     Emisión: {FE}{NL}{NL}==== BIOQUÍMICA ===={NL}Triglicéridos{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Triglicéridos                 101             mg/dL       ≤ 150{NL}{NL}{NL}==== HEMATOLOGÍA ===={NL}Hemograma completo{NL}  Parámetro                     Resultado       Unidad      Referencia{NL}  Hemoglobina                   13.3            g/dL        12 - 16{NL}  Hematocrito                   50.2 *          %           36 - 46{NL}  Leucocitos                    5.4             x10³/µL     4.5 - 11{NL}  Plaquetas                     365             x10³/µL     150 - 450{NL}{NL}(*) Valor fuera del rango de referencia.{NL}Resultados revisados y aprobados por el Responsable del Laboratorio.{NL}Consulte estos resultados con su médico tratante.{NL}' AS NVARCHAR(MAX)), N'{NL}', NCHAR(13) + NCHAR(10)), N'{FA}', FORMAT(DATEADD(MINUTE, -906, @Hoy), 'dd/MM/yyyy')), N'{FE}', FORMAT(DATEADD(SECOND, CAST(534 * @F AS INT), @Hoy), 'dd/MM/yyyy HH:mm')), N'{ED}', CAST(DATEDIFF(YEAR, CAST('2005-06-17' AS DATE), DATEADD(SECOND, CAST(534 * @F AS INT), @Hoy)) - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, CAST('2005-06-17' AS DATE), DATEADD(SECOND, CAST(534 * @F AS INT), @Hoy)), CAST('2005-06-17' AS DATE)) > CAST(DATEADD(SECOND, CAST(534 * @F AS INT), @Hoy) AS DATE) THEN 1 ELSE 0 END AS NVARCHAR(3))), DATEADD(SECOND, CAST(534 * @F AS INT), @Hoy), N'Listo para entrega');
+SET IDENTITY_INSERT Reporte OFF;
+
+SET IDENTITY_INSERT Entrega ON;
+INSERT INTO Entrega (IdEntrega, IdReporte, NombreRecibe, DniRecibe, Relacion, Fecha) VALUES
+(1, 1, N'Pedro Torres Torres', N'25085658', N'Representante', DATEADD(MINUTE, -58442, @Hoy)),
+(2, 2, N'Diego Víctor Shupingahua Pérez', N'66219399', N'Paciente', DATEADD(MINUTE, -58390, @Hoy)),
+(3, 3, N'Isabel Díaz Upiachihua', N'45049910', N'Representante', DATEADD(MINUTE, -56902, @Hoy)),
+(4, 4, N'José Tapia Arévalo', N'78187209', N'Paciente', DATEADD(MINUTE, -55691, @Hoy)),
+(5, 5, N'Óscar Vargas Flores', N'38188002', N'Representante', DATEADD(MINUTE, -55648, @Hoy)),
+(6, 6, N'Sofía Cruz Ruiz', N'64250519', N'Familiar', DATEADD(MINUTE, -55582, @Hoy)),
+(7, 7, N'Noemí Vargas Upiachihua', N'32328494', N'Paciente', DATEADD(MINUTE, -54232, @Hoy)),
+(8, 8, N'Pedro Vásquez Panduro', N'14774607', N'Paciente', DATEADD(MINUTE, -52709, @Hoy)),
+(9, 9, N'Raúl Cruz Ramírez', N'63573955', N'Paciente', DATEADD(MINUTE, -52702, @Hoy)),
+(10, 10, N'Luis Upiachihua Díaz', N'67634371', N'Paciente', DATEADD(MINUTE, -52659, @Hoy)),
+(11, 11, N'Milagros Teresa Sánchez Arévalo', N'13176036', N'Paciente', DATEADD(MINUTE, -51195, @Hoy)),
+(12, 12, N'Valeria Rojas Arévalo', N'28485245', N'Representante', DATEADD(MINUTE, -46877, @Hoy)),
+(13, 13, N'Andrés Diego Díaz Rodríguez', N'39141699', N'Paciente', DATEADD(MINUTE, -45624, @Hoy)),
+(14, 14, N'Carlos Guerrero Ramírez', N'40940413', N'Representante', DATEADD(MINUTE, -45487, @Hoy)),
+(15, 15, N'Jorge Raúl Ruiz Díaz', N'19815488', N'Paciente', DATEADD(MINUTE, -44187, @Hoy)),
+(16, 16, N'Lucía Tuesta Ruiz', N'60839839', N'Representante', DATEADD(MINUTE, -44076, @Hoy)),
+(17, 17, N'María Chávez Salazar', N'48536141', N'Paciente', DATEADD(MINUTE, -42778, @Hoy)),
+(18, 18, N'Wilmer Upiachihua Saavedra', N'28829146', N'Paciente', DATEADD(MINUTE, -41280, @Hoy)),
+(19, 19, N'Diana Rojas Ruiz', N'79038687', N'Representante', DATEADD(MINUTE, -41140, @Hoy)),
+(20, 20, N'Iván Ruiz Del Águila', N'47414497', N'Representante', DATEADD(MINUTE, -39809, @Hoy)),
+(21, 21, N'Alberto Shupingahua Lozano', N'63948553', N'Paciente', DATEADD(MINUTE, -39636, @Hoy)),
+(22, 22, N'María Upiachihua Del Águila', N'15034008', N'Paciente', DATEADD(MINUTE, -35503, @Hoy)),
+(23, 23, N'Pilar Rojas Díaz', N'13798947', N'Paciente', DATEADD(MINUTE, -32454, @Hoy)),
+(24, 24, N'César Díaz Upiachihua', N'40991035', N'Representante', DATEADD(MINUTE, -31146, @Hoy)),
+(25, 25, N'Patricia Saavedra Chávez', N'69214821', N'Representante', DATEADD(MINUTE, -28245, @Hoy)),
+(26, 26, N'Lucía Castillo Rodríguez', N'59505484', N'Paciente', DATEADD(MINUTE, -28107, @Hoy)),
+(27, 27, N'Juana Flores Chávez', N'55848252', N'Familiar', DATEADD(MINUTE, -26793, @Hoy)),
+(28, 28, N'Karina Salazar Rojas', N'66511705', N'Familiar', DATEADD(MINUTE, -26662, @Hoy)),
+(29, 29, N'César Julio Rojas Vargas', N'65740367', N'Paciente', DATEADD(MINUTE, -23881, @Hoy)),
+(30, 30, N'Rosa Isabel Ruiz Rojas', N'45911099', N'Paciente', DATEADD(MINUTE, -22421, @Hoy)),
+(31, 31, N'Wilmer Pedro Saavedra Arévalo', N'26030999', N'Paciente', DATEADD(MINUTE, -22417, @Hoy)),
+(32, 32, N'Elmer Fernando Tuesta Díaz', N'36116972', N'Paciente', DATEADD(MINUTE, -19694, @Hoy)),
+(33, 33, N'Víctor Vargas Vargas', N'64988991', N'Paciente', DATEADD(MINUTE, -19639, @Hoy)),
+(34, 34, N'Luis Fernández Pinedo', N'15805108', N'Representante', DATEADD(MINUTE, -18281, @Hoy)),
+(35, 35, N'Julio Torres Huamán', N'11851082', N'Familiar', DATEADD(MINUTE, -18176, @Hoy)),
+(36, 36, N'Yolanda Ruth Ramírez Ríos', N'52225137', N'Paciente', DATEADD(MINUTE, -16824, @Hoy)),
+(37, 37, N'Sofía Lozano Pinedo', N'74805280', N'Paciente', DATEADD(MINUTE, -16741, @Hoy)),
+(38, 38, N'Hugo Ruiz Lozano', N'19736110', N'Familiar', DATEADD(MINUTE, -15379, @Hoy)),
+(39, 39, N'Segundo Sánchez Tapia', N'73187160', N'Representante', DATEADD(MINUTE, -15350, @Hoy)),
+(40, 40, N'Silvia Saavedra Rodríguez', N'76709826', N'Representante', DATEADD(MINUTE, -12256, @Hoy)),
+(41, 41, N'Pedro Ricardo Tello Castillo', N'39298954', N'Paciente', DATEADD(MINUTE, -10940, @Hoy)),
+(42, 42, N'Pedro Pinedo Díaz', N'63291069', N'Representante', DATEADD(MINUTE, -9571, @Hoy)),
+(43, 43, N'Manuel Segundo Mendoza Díaz', N'18110255', N'Paciente', DATEADD(MINUTE, -9515, @Hoy)),
+(44, 44, N'Iván José Sánchez Díaz', N'41571416', N'Paciente', DATEADD(MINUTE, -9514, @Hoy)),
+(45, 45, N'Teresa Saavedra Ramírez', N'12134991', N'Familiar', DATEADD(MINUTE, -9381, @Hoy)),
+(46, 46, N'Noemí Lozano Salazar', N'77017580', N'Familiar', DATEADD(MINUTE, -8129, @Hoy));
+SET IDENTITY_INSERT Entrega OFF;
+
+UPDATE Correlativo SET Ultimo = (SELECT COUNT(*) FROM Comprobante) WHERE Tipo = 'COMPROBANTE';
+UPDATE Correlativo SET Ultimo = (SELECT COUNT(*) FROM Muestra) WHERE Tipo = 'MUESTRA';
+
+IF (SELECT COUNT(*) FROM Paciente) <> 100 OR (SELECT COUNT(*) FROM Atencion) <> 117
+    THROW 50900, N'No se cargaron todos los pacientes o atenciones. No se guardó nada.', 1;
+IF (SELECT COUNT(*) FROM AtencionExamen) <> 289
+    THROW 50901, N'Algunos exámenes de las atenciones no existen en el catálogo. No se guardó nada: ejecute 01, 02 y 03 completos y luego este script.', 1;
+IF (SELECT COUNT(*) FROM Resultado) <> 420
+    THROW 50902, N'Algunos parámetros de resultados no existen en el catálogo. No se guardó nada: ejecute 01, 02 y 03 completos y luego este script.', 1;
+IF EXISTS (SELECT 1 FROM Atencion a WHERE NOT EXISTS (SELECT 1 FROM AtencionExamen ae WHERE ae.IdAtencion = a.IdAtencion))
+    THROW 50903, N'Algunas atenciones quedaron sin exámenes. No se guardó nada.', 1;
+IF EXISTS (SELECT 1 FROM Atencion a INNER JOIN AtencionExamen ae ON ae.IdAtencion = a.IdAtencion
+           WHERE a.Estado IN (N'Pendiente de validación', N'Resultado listo', N'Entregada')
+             AND EXISTS (SELECT 1 FROM Parametro p WHERE p.IdExamen = ae.IdExamen AND p.Habilitado = 1
+                         AND NOT EXISTS (SELECT 1 FROM Resultado r WHERE r.IdAtencion = a.IdAtencion AND r.IdParametro = p.IdParametro AND r.Valor IS NOT NULL)))
+    THROW 50904, N'Algunas atenciones validadas quedaron con resultados incompletos. No se guardó nada.', 1;
+IF EXISTS (SELECT 1 FROM AtencionExamen ae WHERE ae.IdEquipo IS NOT NULL
+           AND NOT EXISTS (SELECT 1 FROM ExamenEquipo ee WHERE ee.IdExamen = ae.IdExamen AND ee.IdEquipo = ae.IdEquipo))
+    THROW 50905, N'Algunos exámenes usan un equipo que no les corresponde. Ejecute 01, 02 y 03 completos y luego este script. No se guardó nada.', 1;
+
+COMMIT;
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK;
+
+    SET IDENTITY_INSERT Paciente OFF;
+    SET IDENTITY_INSERT Atencion OFF;
+    SET IDENTITY_INSERT VisitaDomiciliaria OFF;
+    SET IDENTITY_INSERT Pago OFF;
+    SET IDENTITY_INSERT Comprobante OFF;
+    SET IDENTITY_INSERT Muestra OFF;
+    SET IDENTITY_INSERT RechazoMuestra OFF;
+    SET IDENTITY_INSERT Reporte OFF;
+    SET IDENTITY_INSERT Entrega OFF;
+
+    THROW;
+END CATCH
+GO
+
+SET NOEXEC OFF;
+GO
+
+SELECT Estado, COUNT(*) AS Atenciones FROM Atencion GROUP BY Estado ORDER BY COUNT(*) DESC;
+GO

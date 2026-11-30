@@ -1,16 +1,9 @@
-﻿namespace CEIBIO.Presentacion.TomaMuestras
+namespace CEIBIO.Presentacion.TomaMuestras
 {
     partial class FrmRechazoMuestra
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,213 +15,160 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            panel1 = new Panel();
-            label1 = new Label();
-            flowLayoutPanel1 = new FlowLayoutPanel();
-            button1 = new Button();
-            button2 = new Button();
-            groupBox1 = new GroupBox();
-            textBox3 = new TextBox();
-            label6 = new Label();
-            comboBox1 = new ComboBox();
-            label5 = new Label();
-            textBox2 = new TextBox();
-            label4 = new Label();
-            textBox1 = new TextBox();
-            label3 = new Label();
-            panel1.SuspendLayout();
-            flowLayoutPanel1.SuspendLayout();
-            groupBox1.SuspendLayout();
+            pnlEncabezado = new Panel();
+            lblTitulo = new Label();
+            flpBotones = new FlowLayoutPanel();
+            grpRechazo = new GroupBox();
+            lblMuestraEtiqueta = new Label();
+            txtMuestra = new TextBox();
+            lblMotivoEtiqueta = new Label();
+            cboMotivo = new ComboBox();
+            lblObservacionEtiqueta = new Label();
+            txtObservacion = new TextBox();
+            btnAceptar = new Button();
+            btnCancelar = new Button();
+            pnlEncabezado.SuspendLayout();
+            flpBotones.SuspendLayout();
+            grpRechazo.SuspendLayout();
             SuspendLayout();
             // 
-            // panel1
+            // pnlEncabezado
             // 
-            panel1.BackColor = Color.FromArgb(11, 61, 110);
-            panel1.Controls.Add(label1);
-            panel1.Dock = DockStyle.Top;
-            panel1.Location = new Point(0, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(504, 46);
-            panel1.TabIndex = 0;
+            pnlEncabezado.BackColor = Color.FromArgb(11, 61, 110);
+            pnlEncabezado.Controls.Add(lblTitulo);
+            pnlEncabezado.Dock = DockStyle.Top;
+            pnlEncabezado.Location = new Point(0, 0);
+            pnlEncabezado.Name = "pnlEncabezado";
+            pnlEncabezado.Size = new Size(560, 50);
             // 
-            // label1
+            // lblTitulo
             // 
-            label1.AutoSize = true;
-            label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(12, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(231, 21);
-            label1.TabIndex = 1;
-            label1.Text = "Registrar rechazo de muestra";
+            lblTitulo.AutoSize = true;
+            lblTitulo.BackColor = Color.Transparent;
+            lblTitulo.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
+            lblTitulo.ForeColor = Color.White;
+            lblTitulo.Location = new Point(20, 12);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Text = "Rechazo de muestra";
             // 
-            // flowLayoutPanel1
+            // grpRechazo
             // 
-            flowLayoutPanel1.Controls.Add(button1);
-            flowLayoutPanel1.Controls.Add(button2);
-            flowLayoutPanel1.Dock = DockStyle.Bottom;
-            flowLayoutPanel1.FlowDirection = FlowDirection.RightToLeft;
-            flowLayoutPanel1.Location = new Point(0, 283);
-            flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Padding = new Padding(10, 12, 10, 12);
-            flowLayoutPanel1.Size = new Size(504, 60);
-            flowLayoutPanel1.TabIndex = 2;
-            flowLayoutPanel1.WrapContents = false;
+            grpRechazo.Font = new Font("Segoe UI", 10F);
+            grpRechazo.ForeColor = Color.FromArgb(11, 61, 110);
+            grpRechazo.Location = new Point(20, 64);
+            grpRechazo.Name = "grpRechazo";
+            grpRechazo.Text = "Datos del rechazo";
+            grpRechazo.Padding = new Padding(10, 6, 10, 10);
+            grpRechazo.Size = new Size(520, 208);
             // 
-            // button1
+            // lblMuestraEtiqueta
             // 
-            button1.BackColor = Color.FromArgb(229, 231, 235);
-            button1.Cursor = Cursors.Hand;
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            button1.ForeColor = Color.FromArgb(31, 35, 40);
-            button1.Location = new Point(351, 15);
-            button1.Name = "button1";
-            button1.Size = new Size(130, 36);
-            button1.TabIndex = 3;
-            button1.Text = "Cancelar";
-            button1.UseVisualStyleBackColor = false;
+            lblMuestraEtiqueta.AutoSize = true;
+            lblMuestraEtiqueta.ForeColor = Color.FromArgb(31, 35, 40);
+            lblMuestraEtiqueta.Location = new Point(15, 34);
+            lblMuestraEtiqueta.Name = "lblMuestraEtiqueta";
+            lblMuestraEtiqueta.Text = "Muestra";
+            grpRechazo.Controls.Add(lblMuestraEtiqueta);
             // 
-            // button2
+            // txtMuestra
             // 
-            button2.BackColor = Color.FromArgb(180, 35, 24);
-            button2.Cursor = Cursors.Hand;
-            button2.FlatAppearance.BorderSize = 0;
-            button2.FlatAppearance.MouseOverBackColor = Color.FromArgb(143, 28, 19);
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(135, 15);
-            button2.Name = "button2";
-            button2.Size = new Size(210, 36);
-            button2.TabIndex = 3;
-            button2.Text = "Registrar y reimprimir";
-            button2.UseVisualStyleBackColor = false;
+            txtMuestra.BorderStyle = BorderStyle.FixedSingle;
+            txtMuestra.Location = new Point(125, 30);
+            txtMuestra.Name = "txtMuestra";
+            txtMuestra.Size = new Size(370, 30);
+            txtMuestra.ReadOnly = true;
+            txtMuestra.BackColor = Color.FromArgb(243, 244, 246);
+            txtMuestra.TabStop = false;
+            grpRechazo.Controls.Add(txtMuestra);
             // 
-            // groupBox1
+            // lblMotivoEtiqueta
             // 
-            groupBox1.AutoSize = true;
-            groupBox1.BackColor = Color.Transparent;
-            groupBox1.Controls.Add(textBox3);
-            groupBox1.Controls.Add(label6);
-            groupBox1.Controls.Add(comboBox1);
-            groupBox1.Controls.Add(label5);
-            groupBox1.Controls.Add(textBox2);
-            groupBox1.Controls.Add(label4);
-            groupBox1.Controls.Add(textBox1);
-            groupBox1.Controls.Add(label3);
-            groupBox1.Font = new Font("Segoe UI", 10F);
-            groupBox1.ForeColor = Color.FromArgb(31, 35, 40);
-            groupBox1.Location = new Point(12, 52);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(480, 230);
-            groupBox1.TabIndex = 3;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "Rechazo de muestra";
+            lblMotivoEtiqueta.AutoSize = true;
+            lblMotivoEtiqueta.ForeColor = Color.FromArgb(31, 35, 40);
+            lblMotivoEtiqueta.Location = new Point(15, 74);
+            lblMotivoEtiqueta.Name = "lblMotivoEtiqueta";
+            lblMotivoEtiqueta.Text = "Motivo";
+            grpRechazo.Controls.Add(lblMotivoEtiqueta);
             // 
-            // textBox3
+            // cboMotivo
             // 
-            textBox3.BackColor = Color.White;
-            textBox3.BorderStyle = BorderStyle.FixedSingle;
-            textBox3.ForeColor = Color.FromArgb(31, 35, 40);
-            textBox3.Location = new Point(166, 146);
-            textBox3.Multiline = true;
-            textBox3.Name = "textBox3";
-            textBox3.ScrollBars = ScrollBars.Vertical;
-            textBox3.Size = new Size(260, 60);
-            textBox3.TabIndex = 7;
+            cboMotivo.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboMotivo.FormattingEnabled = true;
+            cboMotivo.Location = new Point(125, 70);
+            cboMotivo.Name = "cboMotivo";
+            cboMotivo.Size = new Size(370, 31);
+            grpRechazo.Controls.Add(cboMotivo);
             // 
-            // label6
+            // lblObservacionEtiqueta
             // 
-            label6.AutoSize = true;
-            label6.Location = new Point(15, 149);
-            label6.Name = "label6";
-            label6.Size = new Size(89, 19);
-            label6.TabIndex = 6;
-            label6.Text = " Observación";
+            lblObservacionEtiqueta.AutoSize = true;
+            lblObservacionEtiqueta.ForeColor = Color.FromArgb(31, 35, 40);
+            lblObservacionEtiqueta.Location = new Point(15, 114);
+            lblObservacionEtiqueta.Name = "lblObservacionEtiqueta";
+            lblObservacionEtiqueta.Text = "Observación";
+            grpRechazo.Controls.Add(lblObservacionEtiqueta);
             // 
-            // comboBox1
+            // txtObservacion
             // 
-            comboBox1.BackColor = Color.White;
-            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBox1.FlatStyle = FlatStyle.Flat;
-            comboBox1.ForeColor = Color.FromArgb(31, 35, 40);
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "Hemólisis", "Volumen insuficiente", "Coagulada", "Otro" });
-            comboBox1.Location = new Point(166, 108);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(260, 25);
-            comboBox1.TabIndex = 5;
+            txtObservacion.BorderStyle = BorderStyle.FixedSingle;
+            txtObservacion.Location = new Point(125, 110);
+            txtObservacion.Name = "txtObservacion";
+            txtObservacion.Multiline = true;
+            txtObservacion.ScrollBars = ScrollBars.Vertical;
+            txtObservacion.Size = new Size(370, 80);
+            grpRechazo.Controls.Add(txtObservacion);
             // 
-            // label5
+            // btnAceptar
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(15, 111);
-            label5.Name = "label5";
-            label5.Size = new Size(63, 19);
-            label5.TabIndex = 4;
-            label5.Text = "Motivo *";
+            btnAceptar.Cursor = Cursors.Hand;
+            btnAceptar.FlatStyle = FlatStyle.Flat;
+            btnAceptar.Name = "btnAceptar";
+            btnAceptar.Size = new Size(160, 36);
+            btnAceptar.Text = "Registrar rechazo";
+            btnAceptar.UseVisualStyleBackColor = false;
+            btnAceptar.Margin = new Padding(6, 0, 0, 0);
+            btnAceptar.BackColor = Color.FromArgb(180, 35, 24);
+            btnAceptar.ForeColor = Color.White;
+            btnAceptar.FlatAppearance.BorderSize = 0;
+            btnAceptar.FlatAppearance.MouseOverBackColor = Color.FromArgb(143, 28, 19);
             // 
-            // textBox2
+            // btnCancelar
             // 
-            textBox2.BackColor = Color.FromArgb(233, 238, 243);
-            textBox2.BorderStyle = BorderStyle.FixedSingle;
-            textBox2.ForeColor = Color.FromArgb(31, 35, 40);
-            textBox2.Location = new Point(166, 70);
-            textBox2.Name = "textBox2";
-            textBox2.ReadOnly = true;
-            textBox2.Size = new Size(260, 25);
-            textBox2.TabIndex = 3;
-            textBox2.TabStop = false;
+            btnCancelar.Cursor = Cursors.Hand;
+            btnCancelar.FlatStyle = FlatStyle.Flat;
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(110, 36);
+            btnCancelar.Text = "Cancelar";
+            btnCancelar.UseVisualStyleBackColor = false;
+            btnCancelar.Margin = new Padding(6, 0, 0, 0);
+            btnCancelar.BackColor = Color.FromArgb(229, 231, 235);
+            btnCancelar.ForeColor = Color.FromArgb(31, 35, 40);
+            btnCancelar.FlatAppearance.BorderSize = 0;
+            btnCancelar.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
             // 
-            // label4
+            // flpBotones
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(15, 73);
-            label4.Name = "label4";
-            label4.Size = new Size(112, 19);
-            label4.TabIndex = 2;
-            label4.Text = "Tubo / recipiente";
-            // 
-            // textBox1
-            // 
-            textBox1.BackColor = Color.FromArgb(233, 238, 243);
-            textBox1.BorderStyle = BorderStyle.FixedSingle;
-            textBox1.ForeColor = Color.FromArgb(31, 35, 40);
-            textBox1.Location = new Point(166, 32);
-            textBox1.Name = "textBox1";
-            textBox1.ReadOnly = true;
-            textBox1.Size = new Size(260, 25);
-            textBox1.TabIndex = 1;
-            textBox1.TabStop = false;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(15, 35);
-            label3.Name = "label3";
-            label3.Size = new Size(56, 19);
-            label3.TabIndex = 0;
-            label3.Text = "Examen";
+            flpBotones.BackColor = Color.White;
+            flpBotones.Controls.Add(btnCancelar);
+            flpBotones.Controls.Add(btnAceptar);
+            flpBotones.Dock = DockStyle.Bottom;
+            flpBotones.FlowDirection = FlowDirection.RightToLeft;
+            flpBotones.Name = "flpBotones";
+            flpBotones.Padding = new Padding(10, 12, 14, 12);
+            flpBotones.Size = new Size(560, 62);
+            flpBotones.WrapContents = false;
             // 
             // FrmRechazoMuestra
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(244, 246, 249);
-            ClientSize = new Size(504, 343);
-            Controls.Add(groupBox1);
-            Controls.Add(flowLayoutPanel1);
-            Controls.Add(panel1);
+            BackColor = Color.FromArgb(249, 250, 251);
+            ClientSize = new Size(560, 348);
+            Controls.Add(grpRechazo);
+            Controls.Add(flpBotones);
+            Controls.Add(pnlEncabezado);
             Font = new Font("Segoe UI", 10F);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -236,31 +176,28 @@
             Name = "FrmRechazoMuestra";
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Registrar rechazo de muestra";
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            flowLayoutPanel1.ResumeLayout(false);
-            groupBox1.ResumeLayout(false);
-            groupBox1.PerformLayout();
+            Text = "Rechazo de muestra";
+            pnlEncabezado.ResumeLayout(false);
+            pnlEncabezado.PerformLayout();
+            flpBotones.ResumeLayout(false);
+            grpRechazo.ResumeLayout(false);
+            grpRechazo.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
-        private Panel panel1;
-        private Label label1;
-        private FlowLayoutPanel flowLayoutPanel1;
-        private Button button1;
-        private Button button2;
-        private GroupBox groupBox1;
-        private TextBox textBox1;
-        private Label label3;
-        private ComboBox comboBox1;
-        private Label label5;
-        private TextBox textBox2;
-        private Label label4;
-        private TextBox textBox3;
-        private Label label6;
+        private Panel pnlEncabezado;
+        private Label lblTitulo;
+        private FlowLayoutPanel flpBotones;
+        private GroupBox grpRechazo;
+        private Label lblMuestraEtiqueta;
+        private TextBox txtMuestra;
+        private Label lblMotivoEtiqueta;
+        private ComboBox cboMotivo;
+        private Label lblObservacionEtiqueta;
+        private TextBox txtObservacion;
+        private Button btnAceptar;
+        private Button btnCancelar;
     }
 }

@@ -27,5 +27,7 @@ namespace CEIBIO.Negocio
         }
 
         public static string? TextoONulo(string? texto) => Vacio(texto) ? null : texto!.Trim();
+
+        public static bool Excede(string? texto, int maximo) => (texto?.Trim().Length ?? 0) > maximo;
     }
 }

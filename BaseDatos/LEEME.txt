@@ -1,0 +1,19 @@
+CEIBIO - Base de datos nueva (sin inicio de sesión)
+
+Ejecutar en SQL Server Management Studio, en este orden:
+
+1. 01_CEIBIO_Tablas.sql         Borra CEIBIO_DB si existe y la crea de nuevo con sus tablas.
+2. 02_CEIBIO_Procedimientos.sql Crea las vistas y los procedimientos almacenados (se puede volver a ejecutar).
+3. 03_CEIBIO_Analisis.sql       Carga los 8 tubos, los 119 análisis, sus 223 parámetros y los equipos de cada análisis.
+4. 04_CEIBIO_Pacientes.sql      (Opcional) Carga 100 pacientes con 117 atenciones de prueba en todos los estados.
+
+Los scripts 03 y 04 se cargan completos o no se cargan: si algo falla, no se guarda nada
+y aparece un mensaje en rojo que dice qué script falta ejecutar.
+El 04 solo se puede ejecutar sobre una base recién creada con 01, 02 y 03.
+Las horas de "hoy" del 04 se ajustan a la hora en que se ejecuta, para que ningún dato quede en el futuro.
+
+Si quiere volver a empezar desde cero, ejecute otra vez los cuatro en el mismo orden.
+
+Cadena de conexión (CEIBIO.Datos\Conexion.cs):
+Server=localhost;Database=CEIBIO_DB;Integrated Security=True;TrustServerCertificate=True;
+Si usa SQL Server Express cambie Server=localhost por Server=localhost\SQLEXPRESS.

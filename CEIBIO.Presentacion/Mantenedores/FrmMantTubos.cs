@@ -6,92 +6,119 @@ namespace CEIBIO.Presentacion.Mantenedores
     public partial class FrmMantTubos : Form
     {
         private readonly TuboNegocio negocio = new();
-        private readonly Mantenedor m;
+        private readonly Mantenedor mant;
 
         public FrmMantTubos()
         {
             InitializeComponent();
-            numericUpDown1.Minimum = 0;
-            numericUpDown1.Maximum = 60;
-            clbExamenes.CheckOnClick = true;
-            m = new Mantenedor(grpDatos, btnNuevo, btnEditar, button4, button2, btnInhabilitar, dataGridView1);
-            button3.Click += (s, e) => Buscar();
-            btnNuevo.Click += (s, e) => { m.Nuevo(); textBox1.Focus(); };
-            btnEditar.Click += BtnEditar_Click;
-            button4.Click += BtnGuardar_Click;
-            button2.Click += (s, e) => m.Cancelar();
-            btnInhabilitar.Click += BtnInhabilitar_Click;
-            button1.Click += (s, e) => Close();
-            Ui.AlPresionarEnter(txtBuscar, Buscar);
-            Ui.AlDobleClic(dataGridView1, () => BtnEditar_Click(null, EventArgs.Empty));
-            Ui.AlSeleccionar(dataGridView1, MostrarEstado);
+            Ui.Preparar(this);
+            mant = new Mantenedor(grpDatos, btnNuevo, btnEditar, btnGuardar, btnCancelar, btnInhabilitar, dgvTubos);
+            btnBuscar.Click += (s, e) => Ui.Intentar(() => Cargar(0));
+            Ui.AlPresionarEnter(txtBuscar, () => Cargar(0));
+            Ui.AlSeleccionar(dgvTubos, Mostrar);
+            Ui.AlDobleClic(dgvTubos, Editar);
+            btnNuevo.Click += (s, e) => Ui.Intentar(Nuevo);
+            btnEditar.Click += (s, e) => Ui.Intentar(Editar);
+            btnGuardar.Click += (s, e) => Ui.Intentar(Guardar);
+            btnCancelar.Click += (s, e) => Ui.Intentar(Cancelar);
+            btnInhabilitar.Click += (s, e) => Ui.Intentar(CambiarEstado);
+            btnCerrar.Click += (s, e) => Close();
+            FormClosing += (s, e) =>
+            {
+                if (mant.Editando && !Ui.Confirmar("Hay cambios sin guardar. ¿Desea cerrar de todos modos?")) e.Cancel = true;
+            };
             Load += (s, e) => Ui.Intentar(() =>
             {
-                clbExamenes.Items.Clear();
-                foreach (var ex in new ExamenNegocio().ListarHabilitados()) clbExamenes.Items.Add(ex);
-                Buscar();
+                Cargar(0);
             });
         }
 
-        private void MostrarEstado() => m.Estado(Ui.Seleccionado<Tubo>(dataGridView1)?.Habilitado);
-
-        private void Buscar()
+        private void Cargar(int id)
         {
-            Ui.Intentar(() => Ui.Llenar(dataGridView1, negocio.Listar(txtBuscar.Text), x => new object?[]
+            var lista = negocio.Listar(txtBuscar.Text);
+            Ui.Llenar(dgvTubos, lista, x => new object?[] { x.Nombre, x.ColorTapa, x.Aditivo, x.MinutosCentrifugacion > 0 ? x.MinutosCentrifugacion.ToString() : "No", x.EstadoTexto });
+            if (id > 0 && !Ui.Seleccionar<Tubo>(dgvTubos, x => x.IdTubo == id) && txtBuscar.Text.Length > 0)
             {
-                x.Tipo, x.ColorTapa, x.Aditivo, x.MinutosCentrifugacion, x.EstadoTexto
-            }));
-            MostrarEstado();
+                txtBuscar.Clear();
+                Cargar(id);
+                return;
+            }
+            Mostrar();
         }
 
-        private void BtnEditar_Click(object? sender, EventArgs e)
+        private void Mostrar()
         {
-            var sel = Ui.Seleccionado<Tubo>(dataGridView1);
-            if (sel == null) { Ui.Aviso("Seleccione un registro."); return; }
-            Ui.Intentar(() =>
-            {
-                var x = negocio.ObtenerPorId(sel.IdTubo);
-                if (x == null) return;
-                m.Editar(x.IdTubo);
-                textBox1.Text = x.Tipo;
-                textBox2.Text = x.ColorTapa;
-                textBox3.Text = x.Aditivo ?? "";
-                numericUpDown1.Value = Math.Min(numericUpDown1.Maximum, x.MinutosCentrifugacion);
-                for (int i = 0; i < clbExamenes.Items.Count; i++)
-                    clbExamenes.SetItemChecked(i, clbExamenes.Items[i] is Examen ex && x.IdExamenes.Contains(ex.IdExamen));
-            });
+            if (mant.Editando) return;
+            var x = Ui.Seleccionado<Tubo>(dgvTubos);
+            Ui.Limpiar(grpDatos);
+            mant.Estado(x?.Habilitado);
+            btnEditar.Enabled = x != null;
+            btnInhabilitar.Enabled = x != null;
+            if (x == null) return;
+            txtNombre.Text = x.Nombre;
+            txtColor.Text = x.ColorTapa;
+            txtAditivo.Text = x.Aditivo ?? "";
+            nudMinutos.Value = Math.Min(nudMinutos.Maximum, x.MinutosCentrifugacion);
         }
 
-        private void BtnGuardar_Click(object? sender, EventArgs e)
+        private void Nuevo()
+        {
+            mant.Nuevo();
+            txtNombre.Focus();
+        }
+
+        private void Editar()
+        {
+            var x = Ui.Seleccionado<Tubo>(dgvTubos);
+            if (x == null)
+            {
+                Ui.Aviso("Seleccione el registro que desea editar.");
+                return;
+            }
+            mant.Editar(x.IdTubo);
+            txtNombre.Focus();
+        }
+
+        private void Guardar()
         {
             var x = new Tubo
             {
-                IdTubo = m.Id,
-                Tipo = textBox1.Text,
-                ColorTapa = textBox2.Text,
-                Aditivo = textBox3.Text,
-                MinutosCentrifugacion = (int)numericUpDown1.Value,
-                IdExamenes = clbExamenes.CheckedItems.OfType<Examen>().Select(ex => ex.IdExamen).ToList()
+                IdTubo = mant.Id,
+                Nombre = txtNombre.Text,
+                ColorTapa = txtColor.Text,
+                Aditivo = txtAditivo.Text,
+                MinutosCentrifugacion = (int)nudMinutos.Value
             };
-            if (!Ui.Mostrar(negocio.Guardar(x))) return;
-            m.Cancelar();
-            Buscar();
+            var r = negocio.Guardar(x);
+            if (!Ui.Mostrar(r)) return;
+            mant.Cancelar();
+            Cargar(r.Id);
         }
 
-        private void BtnInhabilitar_Click(object? sender, EventArgs e)
+        private void Cancelar()
         {
-            var x = Ui.Seleccionado<Tubo>(dataGridView1);
-            if (x == null) { Ui.Aviso("Seleccione un registro."); return; }
+            mant.Cancelar();
+            Mostrar();
+        }
+
+        private void CambiarEstado()
+        {
+            var x = Ui.Seleccionado<Tubo>(dgvTubos);
+            if (x == null)
+            {
+                Ui.Aviso("Seleccione un registro.");
+                return;
+            }
             if (x.Habilitado)
             {
-                if (!Ui.Confirmar("¿Desea inhabilitar " + "el tubo " + x.Tipo + "?")) return;
-                if (Ui.Mostrar(negocio.Inhabilitar(x.IdTubo))) Buscar();
+                if (!Ui.Confirmar("¿Inhabilitar " + x.Nombre + "? Ya no aparecerá en las listas de selección.")) return;
+                Ui.Correcto(negocio.Inhabilitar(x.IdTubo));
             }
             else
             {
-                if (!Ui.Confirmar("¿Desea habilitar nuevamente " + "el tubo " + x.Tipo + "?")) return;
-                if (Ui.Mostrar(negocio.Habilitar(x.IdTubo))) Buscar();
+                Ui.Mostrar(negocio.Habilitar(x.IdTubo));
             }
+            Cargar(x.IdTubo);
         }
     }
 }

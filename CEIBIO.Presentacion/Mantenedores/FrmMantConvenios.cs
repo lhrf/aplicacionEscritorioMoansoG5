@@ -6,79 +6,120 @@ namespace CEIBIO.Presentacion.Mantenedores
     public partial class FrmMantConvenios : Form
     {
         private readonly ConvenioNegocio negocio = new();
-        private readonly Mantenedor m;
+        private readonly Mantenedor mant;
 
         public FrmMantConvenios()
         {
             InitializeComponent();
-            nudDescuento.DecimalPlaces = 2;
-            nudDescuento.Minimum = 0;
-            nudDescuento.Maximum = 100;
-            m = new Mantenedor(grpDatos, btnNuevo, btnEditar, btnGuardar, btnCancelar, btnInhabilitar, dgvRegistros);
-            btnBuscar.Click += (s, e) => Buscar();
-            btnNuevo.Click += (s, e) => { m.Nuevo(); dtpFin.Value = DateTime.Today.AddYears(1); txtInstitucion.Focus(); };
-            btnEditar.Click += BtnEditar_Click;
-            btnGuardar.Click += BtnGuardar_Click;
-            btnCancelar.Click += (s, e) => m.Cancelar();
-            btnInhabilitar.Click += BtnInhabilitar_Click;
+            Ui.Preparar(this);
+            mant = new Mantenedor(grpDatos, btnNuevo, btnEditar, btnGuardar, btnCancelar, btnInhabilitar, dgvConvenios);
+            btnBuscar.Click += (s, e) => Ui.Intentar(() => Cargar(0));
+            Ui.AlPresionarEnter(txtBuscar, () => Cargar(0));
+            Ui.AlSeleccionar(dgvConvenios, Mostrar);
+            Ui.AlDobleClic(dgvConvenios, Editar);
+            btnNuevo.Click += (s, e) => Ui.Intentar(Nuevo);
+            btnEditar.Click += (s, e) => Ui.Intentar(Editar);
+            btnGuardar.Click += (s, e) => Ui.Intentar(Guardar);
+            btnCancelar.Click += (s, e) => Ui.Intentar(Cancelar);
+            btnInhabilitar.Click += (s, e) => Ui.Intentar(CambiarEstado);
             btnCerrar.Click += (s, e) => Close();
-            Ui.AlPresionarEnter(txtBuscar, Buscar);
-            Ui.AlDobleClic(dgvRegistros, () => BtnEditar_Click(null, EventArgs.Empty));
-            Ui.AlSeleccionar(dgvRegistros, MostrarEstado);
-            Load += (s, e) => Buscar();
-        }
-
-        private void MostrarEstado() => m.Estado(Ui.Seleccionado<Convenio>(dgvRegistros)?.Habilitado);
-
-        private void Buscar()
-        {
-            Ui.Intentar(() => Ui.Llenar(dgvRegistros, negocio.Listar(txtBuscar.Text), x => new object?[]
+            FormClosing += (s, e) =>
             {
-                x.Institucion, x.PorcentajeDescuento.ToString("0.##"), Ui.Fecha(x.FechaInicio), Ui.Fecha(x.FechaFin), x.EstadoTexto
-            }));
-            MostrarEstado();
+                if (mant.Editando && !Ui.Confirmar("Hay cambios sin guardar. ¿Desea cerrar de todos modos?")) e.Cancel = true;
+            };
+            Load += (s, e) => Ui.Intentar(() =>
+            {
+                Cargar(0);
+            });
         }
 
-        private void BtnEditar_Click(object? sender, EventArgs e)
+        private void Cargar(int id)
         {
-            var x = Ui.Seleccionado<Convenio>(dgvRegistros);
-            if (x == null) { Ui.Aviso("Seleccione un registro."); return; }
-            m.Editar(x.IdConvenio);
+            var lista = negocio.Listar(txtBuscar.Text);
+            Ui.Llenar(dgvConvenios, lista, x => new object?[] { x.Institucion, x.PorcentajeDescuento.ToString("0.##") + " %", Ui.Fecha(x.FechaInicio), Ui.Fecha(x.FechaFin), x.EstadoTexto });
+            if (id > 0 && !Ui.Seleccionar<Convenio>(dgvConvenios, x => x.IdConvenio == id) && txtBuscar.Text.Length > 0)
+            {
+                txtBuscar.Clear();
+                Cargar(id);
+                return;
+            }
+            Mostrar();
+        }
+
+        private void Mostrar()
+        {
+            if (mant.Editando) return;
+            var x = Ui.Seleccionado<Convenio>(dgvConvenios);
+            Ui.Limpiar(grpDatos);
+            mant.Estado(x?.Habilitado);
+            btnEditar.Enabled = x != null;
+            btnInhabilitar.Enabled = x != null;
+            if (x == null) return;
             txtInstitucion.Text = x.Institucion;
-            nudDescuento.Value = x.PorcentajeDescuento;
+            nudDescuento.Value = Math.Min(nudDescuento.Maximum, x.PorcentajeDescuento);
             dtpInicio.Value = x.FechaInicio;
             dtpFin.Value = x.FechaFin;
         }
 
-        private void BtnGuardar_Click(object? sender, EventArgs e)
+        private void Nuevo()
+        {
+            mant.Nuevo();
+            dtpFin.Value = DateTime.Today.AddYears(1);
+            txtInstitucion.Focus();
+        }
+
+        private void Editar()
+        {
+            var x = Ui.Seleccionado<Convenio>(dgvConvenios);
+            if (x == null)
+            {
+                Ui.Aviso("Seleccione el registro que desea editar.");
+                return;
+            }
+            mant.Editar(x.IdConvenio);
+            txtInstitucion.Focus();
+        }
+
+        private void Guardar()
         {
             var x = new Convenio
             {
-                IdConvenio = m.Id,
+                IdConvenio = mant.Id,
                 Institucion = txtInstitucion.Text,
                 PorcentajeDescuento = nudDescuento.Value,
                 FechaInicio = dtpInicio.Value.Date,
                 FechaFin = dtpFin.Value.Date
             };
-            if (!Ui.Mostrar(negocio.Guardar(x))) return;
-            m.Cancelar();
-            Buscar();
+            var r = negocio.Guardar(x);
+            if (!Ui.Mostrar(r)) return;
+            mant.Cancelar();
+            Cargar(r.Id);
         }
 
-        private void BtnInhabilitar_Click(object? sender, EventArgs e)
+        private void Cancelar()
         {
-            var x = Ui.Seleccionado<Convenio>(dgvRegistros);
-            if (x == null) { Ui.Aviso("Seleccione un registro."); return; }
+            mant.Cancelar();
+            Mostrar();
+        }
+
+        private void CambiarEstado()
+        {
+            var x = Ui.Seleccionado<Convenio>(dgvConvenios);
+            if (x == null)
+            {
+                Ui.Aviso("Seleccione un registro.");
+                return;
+            }
             if (x.Habilitado)
             {
-                if (!Ui.Confirmar("¿Desea inhabilitar " + "el convenio con " + x.Institucion + "?")) return;
-                if (Ui.Mostrar(negocio.Inhabilitar(x.IdConvenio))) Buscar();
+                if (!Ui.Confirmar("¿Inhabilitar " + x.Institucion + "? Ya no aparecerá en las listas de selección.")) return;
+                Ui.Correcto(negocio.Inhabilitar(x.IdConvenio));
             }
             else
             {
-                if (!Ui.Confirmar("¿Desea habilitar nuevamente " + "el convenio con " + x.Institucion + "?")) return;
-                if (Ui.Mostrar(negocio.Habilitar(x.IdConvenio))) Buscar();
+                Ui.Mostrar(negocio.Habilitar(x.IdConvenio));
             }
+            Cargar(x.IdConvenio);
         }
     }
 }
